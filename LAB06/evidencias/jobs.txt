@@ -1,0 +1,40 @@
+dado atrasado .......... 1.591 corridas da madrugada de 2026-11-25
+                         saíram de dt=2026-11-25/ e chegaram em dt=2026-11-28/parte-0002-atrasadas.json
+reentrega .............. 17.280 corridas de 2026-11-23 chegaram de novo em dt=2026-11-24/parte-0002-reenvio.json
+
+as linhas para o Athena, prontas para copiar:
+    WHERE dt >= '2026-11-22'          -- os últimos 7 dias
+    WHERE dt = '2026-11-25'      -- o dia da madrugada atrasada
+
+>> sincronizando com s3://eda-a29-lake-grupo05/raw/
+Total Objects: 32
+   Total Size: 121577638
+hoje=2026-11-28  desde=2026-11-22
+>> disparando eda-a29-grupo05-trusted
+12:20:32  SUCCEEDED
+{
+  "tabela": "corridas",
+  "modo": "sobrescrever",
+  "janela": 3,
+  "dias": "todos",
+  "chave": "corrida_id",
+  "linhas_lidas_da_raw": 535680,
+  "fora_da_janela": 0,
+  "duplicatas_removidas": 17280,
+  "linhas_gravadas_neste_run": 518400,
+  "dias_gravados_neste_run": 30,
+  "linhas_na_tabela": 518400,
+  "corridas_distintas_na_tabela": 518400
+}>> disparando eda-a29-grupo05-refined
+12:21:48  SUCCEEDED
+{
+  "tabela": "madrugada_bairro",
+  "dias": "todos",
+  "corridas_lidas_da_trusted": 518400,
+  "corridas_da_madrugada": 47730,
+  "linhas_gravadas_neste_run": 660,
+  "dias_gravados_neste_run": 30,
+  "linhas_na_tabela": 660,
+  "bairros_na_tabela": 22,
+  "corridas_somadas_na_tabela": 47730
+}

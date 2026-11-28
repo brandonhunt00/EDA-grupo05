@@ -1,0 +1,10 @@
+# DECISÃO 01: uma tabela nova (tabela_nova_d01) criada na refined depois do apply, com os mesmos dados da madrugada_bairro
+### prefeitura: SELECT sum(corridas) FROM eda_a29_grupo05_refined.tabela_nova_d01 WHERE dt >= '2026-11-22'
+RECUSADO: TABLE_NOT_FOUND: line 1:27: Table 'awsdatacatalog.eda_a29_grupo05_refined.tabela_nova_d01' does not exist
+
+### analista: SELECT sum(corridas) FROM eda_a29_grupo05_refined.tabela_nova_d01 WHERE dt >= '2026-11-22'
+_col0
+11137
+Data scanned: 996 bytes
+
+# tabela_nova_d01 apagada logo depois (aws glue delete-table)
