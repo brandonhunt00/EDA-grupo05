@@ -1,0 +1,35 @@
+### prefeitura: SELECT sum(corridas) FROM eda_a29_grupo05_refined.madrugada_bairro WHERE dt >= '2026-11-22'
+_col0
+11137
+Data scanned: 996 bytes
+
+### prefeitura: SELECT count(*) FROM eda_a29_grupo05_trusted.corridas WHERE dt = '2026-11-28'
+RECUSADO: Insufficient permissions to execute the query. Insufficient Lake Formation permission(s): Required Describe on eda_a29_grupo05_trusted 
+
+### prefeitura: SELECT count(*) FROM eda_a29_grupo05_raw.corridas WHERE dt = '2026-11-28'
+RECUSADO: Insufficient permissions to execute the query. Insufficient Lake Formation permission(s): Required Describe on eda_a29_grupo05_raw 
+
+### analista: SELECT passageiro_id FROM eda_a29_grupo05_trusted.corridas WHERE dt = '2026-11-28' LIMIT 1
+RECUSADO: COLUMN_NOT_FOUND: Column 'passageiro_id' cannot be resolved or requester is not authorized to access requested resources
+
+### analista: SELECT motorista_id FROM eda_a29_grupo05_trusted.corridas WHERE dt = '2026-11-28' LIMIT 1
+RECUSADO: COLUMN_NOT_FOUND: Column 'motorista_id' cannot be resolved or requester is not authorized to access requested resources
+
+### analista: SELECT count(bairro), count(DISTINCT corrida_id) FROM eda_a29_grupo05_trusted.corridas
+_col0	_col1
+518400	518400
+Data scanned: 2894649 bytes
+
+### analista: SELECT * FROM eda_a29_grupo05_trusted.corridas WHERE dt = '2026-11-28' LIMIT 1
+corrida_id	bairro	inicio	fim	distancia_km	duracao_min	valor	faixa_hora	chegada	dt
+c-00501121	Bongi	2026-11-28 00:47:19.000	2026-11-28 00:53:13.000	2.86	5.9	14.4	0	2026-11-28	2026-11-28
+Data scanned: 460870 bytes
+
+### analista: SELECT sum(corridas) FROM eda_a29_grupo05_refined.madrugada_bairro WHERE dt >= '2026-11-22'
+_col0
+11137
+Data scanned: 996 bytes
+
+### analista: SELECT count(*) FROM eda_a29_grupo05_raw.corridas WHERE dt = '2026-11-28'
+RECUSADO: Insufficient permissions to execute the query. Insufficient Lake Formation permission(s): Required Describe on eda_a29_grupo05_raw 
+
