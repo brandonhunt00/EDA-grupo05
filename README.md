@@ -600,3 +600,16 @@ eda2026-projeto-g05/
 - [x] Custo estimado registrado
 - [x] `terraform plan` retornando `No changes`
 - [x] `terraform destroy` validado sem recursos órfãos
+
+## Laboratórios da disciplina
+
+Os exercícios de laboratório ficam em pastas próprias na raiz e não fazem parte do que é avaliado no projeto. O resumo de cada um, com as convenções usadas, está em [LABS.md](LABS.md).
+
+| Pasta | Exercício | Tema |
+| ----- | --------- | ---- |
+| `LAB01/` | Exercício 01 (Aula 04) | Schema declarado no Glue Data Catalog, sem Crawler, em CloudFormation |
+| `LAB02/` | Exercício 02 (Aula 08) | O mesmo lake do zero em Terraform, com state local |
+| `LAB03/` | Exercício 03 (Aula 12) | Módulo, backend remoto S3 + DynamoDB e workspace |
+| `LAB04/` | Exercício 04 (Aula 21) | Trusted em Parquet particionado, com meta de custo |
+| `LAB05/` | Exercício 05 (Aula 25) | Pipeline idempotente com chave, janela de atraso e backfill |
+| `LAB06/` | Exercício 06 (Aula 29) | O lake em camadas, e quem lê cada uma |
