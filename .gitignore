@@ -16,3 +16,9 @@ Thumbs.db
 .terraform/
 plan*.txt
 
+
+# Parte 2: camada raw gerada por parte-2/dados/gerar_raw.py (o relatório fica versionado)
+parte-2/dados/saida/
+
+# plano salvo do Terraform sem extensão (embute o state inteiro)
+tfplan
