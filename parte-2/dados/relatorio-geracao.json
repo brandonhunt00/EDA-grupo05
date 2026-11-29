@@ -1,0 +1,397 @@
+{
+  "parametros": {
+    "agendamentos": 1000000,
+    "inicio": "2025-12-01",
+    "fim": "2026-11-30",
+    "seed": 42,
+    "pacientes": 250000,
+    "pct_pre_exportacao": 0.1,
+    "pct_invalidas": 0.005,
+    "reenvio": {
+      "sistema": "c",
+      "dt_origem": "2026-03-10",
+      "dt_destino": "2026-03-11"
+    },
+    "lote": {
+      "sistema": "b",
+      "unidade": "U003",
+      "mes": "2026-06",
+      "dt": "2026-07-15"
+    },
+    "formatos_data": {
+      "a": [
+        "yyyy-MM-dd"
+      ],
+      "b": [
+        "dd/MM/yyyy",
+        "dd-MM-yyyy"
+      ],
+      "c": [
+        "MM/dd/yyyy"
+      ]
+    },
+    "regra_dedup": "vence a última chegada: dt desc, nome do arquivo desc; validação depois da dedup"
+  },
+  "raw": {
+    "linhas_total": 1101161,
+    "linhas_sem_lote": 1098430,
+    "linhas_por_sistema": {
+      "a": 440612,
+      "b": 385147,
+      "c": 275402
+    },
+    "linhas_por_sistema_sem_lote": {
+      "a": 440612,
+      "b": 382416,
+      "c": 275402
+    },
+    "arquivos": 1276,
+    "bytes": 146145286,
+    "dt_min": "2025-10-02",
+    "dt_max": "2026-12-01"
+  },
+  "fechamento": {
+    "formula": "linhas_raw = agendamentos_distintos + reenvios + pre_exportacoes",
+    "agendamentos_distintos": 1000000,
+    "reenvios": 774,
+    "pre_exportacoes": 100387,
+    "linhas_raw": 1101161,
+    "fecha": true,
+    "sem_lote": {
+      "agendamentos_distintos": 997269,
+      "linhas_raw": 1098430,
+      "fecha": true
+    }
+  },
+  "dedup": {
+    "duplicatas_removidas": 101161,
+    "duplicatas_conteudo_igual": 1870,
+    "duplicatas_conteudo_diferente": 99291,
+    "regressoes_status_pelo_reenvio": 9
+  },
+  "quarentena": {
+    "total": 4993,
+    "por_motivo": {
+      "data_invalida": 1642,
+      "valor_invalido": 1672,
+      "status_desconhecido": 1629,
+      "idade_implausivel": 50
+    },
+    "plantados": [
+      "data_invalida",
+      "valor_invalido",
+      "status_desconhecido"
+    ],
+    "achados_da_checagem_de_faixa": [
+      "idade_implausivel"
+    ],
+    "invalidas_com_pre_exportacao_valida": 530
+  },
+  "trusted": {
+    "linhas": 995007,
+    "formula": "trusted + quarentena = agendamentos_distintos",
+    "por_sistema": {
+      "a": 398374,
+      "b": 348297,
+      "c": 248336
+    },
+    "status_final": {
+      "REALIZADO": 716918,
+      "NO_SHOW": 109873,
+      "CANCELADO": 99092,
+      "AGENDADO": 1878,
+      "CONFIRMADO": 67246
+    },
+    "antecedencia_zero": 79706
+  },
+  "lote_atrasado": {
+    "sistema": "b",
+    "unidade": "U003",
+    "mes_consulta": "2026-06",
+    "dt": "2026-07-15",
+    "arquivo": "agendamentos/sistema=b/dt=2026-07-15/parte-0002-atrasado.csv",
+    "linhas": 2731,
+    "particao_trusted": "ano=2026/mes=06",
+    "trusted_mes_antes": 79036,
+    "trusted_mes_depois": 81767
+  },
+  "pergunta_principal": {
+    "consultas": 826791,
+    "no_shows": 109873,
+    "taxa_no_show_pct": 13.2891,
+    "impacto_financeiro": "31459799.07"
+  },
+  "por_mes": {
+    "2025-12": {
+      "trusted": 84801,
+      "trusted_sem_lote": 84801,
+      "consultas": 73032,
+      "no_shows": 11933,
+      "taxa_no_show_pct": 16.3394,
+      "impacto_financeiro": "3413332.37",
+      "sem_lote": {
+        "consultas": 73032,
+        "no_shows": 11933,
+        "taxa_no_show_pct": 16.3394,
+        "impacto_financeiro": "3413332.37"
+      }
+    },
+    "2026-01": {
+      "trusted": 84442,
+      "trusted_sem_lote": 84442,
+      "consultas": 69343,
+      "no_shows": 8498,
+      "taxa_no_show_pct": 12.255,
+      "impacto_financeiro": "2437272.55",
+      "sem_lote": {
+        "consultas": 69343,
+        "no_shows": 8498,
+        "taxa_no_show_pct": 12.255,
+        "impacto_financeiro": "2437272.55"
+      }
+    },
+    "2026-02": {
+      "trusted": 76195,
+      "trusted_sem_lote": 76195,
+      "consultas": 62542,
+      "no_shows": 7788,
+      "taxa_no_show_pct": 12.4524,
+      "impacto_financeiro": "2223993.11",
+      "sem_lote": {
+        "consultas": 62542,
+        "no_shows": 7788,
+        "taxa_no_show_pct": 12.4524,
+        "impacto_financeiro": "2223993.11"
+      }
+    },
+    "2026-03": {
+      "trusted": 84191,
+      "trusted_sem_lote": 84191,
+      "consultas": 69118,
+      "no_shows": 8647,
+      "taxa_no_show_pct": 12.5105,
+      "impacto_financeiro": "2465483.78",
+      "sem_lote": {
+        "consultas": 69118,
+        "no_shows": 8647,
+        "taxa_no_show_pct": 12.5105,
+        "impacto_financeiro": "2465483.78"
+      }
+    },
+    "2026-04": {
+      "trusted": 82014,
+      "trusted_sem_lote": 82014,
+      "consultas": 67629,
+      "no_shows": 8358,
+      "taxa_no_show_pct": 12.3586,
+      "impacto_financeiro": "2389319.85",
+      "sem_lote": {
+        "consultas": 67629,
+        "no_shows": 8358,
+        "taxa_no_show_pct": 12.3586,
+        "impacto_financeiro": "2389319.85"
+      }
+    },
+    "2026-05": {
+      "trusted": 85072,
+      "trusted_sem_lote": 85072,
+      "consultas": 70238,
+      "no_shows": 8822,
+      "taxa_no_show_pct": 12.5602,
+      "impacto_financeiro": "2524110.00",
+      "sem_lote": {
+        "consultas": 70238,
+        "no_shows": 8822,
+        "taxa_no_show_pct": 12.5602,
+        "impacto_financeiro": "2524110.00"
+      }
+    },
+    "2026-06": {
+      "trusted": 81767,
+      "trusted_sem_lote": 79036,
+      "consultas": 67284,
+      "no_shows": 8484,
+      "taxa_no_show_pct": 12.6092,
+      "impacto_financeiro": "2437069.03",
+      "sem_lote": {
+        "consultas": 65004,
+        "no_shows": 8205,
+        "taxa_no_show_pct": 12.6223,
+        "impacto_financeiro": "2358389.50"
+      }
+    },
+    "2026-07": {
+      "trusted": 84172,
+      "trusted_sem_lote": 84172,
+      "consultas": 72839,
+      "no_shows": 12166,
+      "taxa_no_show_pct": 16.7026,
+      "impacto_financeiro": "3488680.89",
+      "sem_lote": {
+        "consultas": 72839,
+        "no_shows": 12166,
+        "taxa_no_show_pct": 16.7026,
+        "impacto_financeiro": "3488680.89"
+      }
+    },
+    "2026-08": {
+      "trusted": 84796,
+      "trusted_sem_lote": 84796,
+      "consultas": 69987,
+      "no_shows": 8861,
+      "taxa_no_show_pct": 12.6609,
+      "impacto_financeiro": "2543927.47",
+      "sem_lote": {
+        "consultas": 69987,
+        "no_shows": 8861,
+        "taxa_no_show_pct": 12.6609,
+        "impacto_financeiro": "2543927.47"
+      }
+    },
+    "2026-09": {
+      "trusted": 81330,
+      "trusted_sem_lote": 81330,
+      "consultas": 67261,
+      "no_shows": 8552,
+      "taxa_no_show_pct": 12.7146,
+      "impacto_financeiro": "2454285.00",
+      "sem_lote": {
+        "consultas": 67261,
+        "no_shows": 8552,
+        "taxa_no_show_pct": 12.7146,
+        "impacto_financeiro": "2454285.00"
+      }
+    },
+    "2026-10": {
+      "trusted": 84454,
+      "trusted_sem_lote": 84454,
+      "consultas": 69790,
+      "no_shows": 9009,
+      "taxa_no_show_pct": 12.9087,
+      "impacto_financeiro": "2581044.22",
+      "sem_lote": {
+        "consultas": 69790,
+        "no_shows": 9009,
+        "taxa_no_show_pct": 12.9087,
+        "impacto_financeiro": "2581044.22"
+      }
+    },
+    "2026-11": {
+      "trusted": 81773,
+      "trusted_sem_lote": 81773,
+      "consultas": 67728,
+      "no_shows": 8755,
+      "taxa_no_show_pct": 12.9267,
+      "impacto_financeiro": "2501280.80",
+      "sem_lote": {
+        "consultas": 67728,
+        "no_shows": 8755,
+        "taxa_no_show_pct": 12.9267,
+        "impacto_financeiro": "2501280.80"
+      }
+    }
+  },
+  "taxa_por_reincidencia": {
+    "0": {
+      "consultas": 667693,
+      "no_shows": 85654,
+      "taxa_no_show_pct": 12.8284,
+      "impacto_financeiro": "24520942.55"
+    },
+    "1": {
+      "consultas": 133745,
+      "no_shows": 19728,
+      "taxa_no_show_pct": 14.7505,
+      "impacto_financeiro": "5653005.28"
+    },
+    "2": {
+      "consultas": 21626,
+      "no_shows": 3752,
+      "taxa_no_show_pct": 17.3495,
+      "impacto_financeiro": "1072459.70"
+    },
+    "3+": {
+      "consultas": 3727,
+      "no_shows": 739,
+      "taxa_no_show_pct": 19.8283,
+      "impacto_financeiro": "213391.54"
+    }
+  },
+  "taxa_por_canal": {
+    "APP": {
+      "consultas": 209242,
+      "no_shows": 30299,
+      "taxa_no_show_pct": 14.4804,
+      "impacto_financeiro": "8676937.96"
+    },
+    "SITE": {
+      "consultas": 205905,
+      "no_shows": 26480,
+      "taxa_no_show_pct": 12.8603,
+      "impacto_financeiro": "7571913.49"
+    },
+    "TELEFONE": {
+      "consultas": 205191,
+      "no_shows": 26623,
+      "taxa_no_show_pct": 12.9747,
+      "impacto_financeiro": "7626447.98"
+    },
+    "PRESENCIAL": {
+      "consultas": 206453,
+      "no_shows": 26471,
+      "taxa_no_show_pct": 12.8218,
+      "impacto_financeiro": "7584499.64"
+    }
+  },
+  "taxa_por_antecedencia": {
+    "0": {
+      "consultas": 65955,
+      "no_shows": 8607,
+      "taxa_no_show_pct": 13.0498,
+      "impacto_financeiro": "2461232.41"
+    },
+    "1-3": {
+      "consultas": 123554,
+      "no_shows": 15953,
+      "taxa_no_show_pct": 12.9118,
+      "impacto_financeiro": "4564634.89"
+    },
+    "4-7": {
+      "consultas": 140033,
+      "no_shows": 18218,
+      "taxa_no_show_pct": 13.0098,
+      "impacto_financeiro": "5205930.11"
+    },
+    "8-14": {
+      "consultas": 181433,
+      "no_shows": 23658,
+      "taxa_no_show_pct": 13.0395,
+      "impacto_financeiro": "6778767.91"
+    },
+    "15-30": {
+      "consultas": 197883,
+      "no_shows": 25697,
+      "taxa_no_show_pct": 12.986,
+      "impacto_financeiro": "7370304.46"
+    },
+    "31+": {
+      "consultas": 117933,
+      "no_shows": 17740,
+      "taxa_no_show_pct": 15.0424,
+      "impacto_financeiro": "5078929.29"
+    }
+  },
+  "concentracao_faltas": {
+    "pacientes": 250000,
+    "pacientes_com_falta": 85654,
+    "faltas": 109873,
+    "pct_pacientes_com_falta_para_50pct_das_faltas": 35.8629,
+    "pct_pacientes_com_falta_para_80pct_das_faltas": 74.3456,
+    "pct_faltas_nos_10pct_mais_faltosos": 19.6782
+  },
+  "sistema_c_regra_antiga": {
+    "linhas_c_na_trusted": 248336,
+    "linhas_com_alguma_data_trocada": 179612,
+    "consultas_que_mudariam_de_mes": 90086
+  }
+}

@@ -1,0 +1,15 @@
+{
+    "DataLakeSettings": {
+        "DataLakeAdmins": [],
+        "ReadOnlyAdmins": [],
+        "CreateDatabaseDefaultPermissions": [],
+        "CreateTableDefaultPermissions": [],
+        "Parameters": {
+            "CROSS_ACCOUNT_VERSION": "1",
+            "SET_CONTEXT": "TRUE"
+        },
+        "TrustedResourceOwners": [],
+        "AllowExternalDataFiltering": false,
+        "ExternalDataFilteringAllowList": []
+    }
+}

@@ -1,0 +1,92 @@
+# terraform apply de parte-2, workspace dev - saida resumida (account id mascarado)
+
+module.pipeline.aws_cloudwatch_log_group.jobs: Creation complete after 3s [id=eda262-g05-glue-jobs]
+module.lake.aws_glue_catalog_database.camada["raw"]: Creation complete after 4s [id=<conta>:eda262_g05_clinica_raw]
+module.governanca.aws_iam_role.perfil["analista"]: Creation complete after 4s [id=eda262-g05-analista]
+module.lake.aws_glue_catalog_database.camada["refined"]: Creation complete after 4s [id=<conta>:eda262_g05_clinica_refined]
+module.lake.aws_glue_catalog_database.camada["trusted"]: Creation complete after 4s [id=<conta>:eda262_g05_clinica_trusted]
+module.pipeline.aws_iam_role.glue_job: Creation complete after 4s [id=eda262-g05-glue-job]
+module.governanca.aws_iam_role.lf: Creation complete after 4s [id=eda262-g05-lf]
+module.governanca.aws_iam_role.perfil["gestor"]: Creation complete after 1s [id=eda262-g05-gestor]
+module.pipeline.aws_iam_role_policy_attachment.glue_service: Creation complete after 1s [id=eda262-g05-glue-job-<conta><conta>01]
+module.governanca.aws_iam_role.perfil["engenharia"]: Creation complete after 1s [id=eda262-g05-engenharia]
+module.lake.aws_s3_bucket.b["raw"]: Creation complete after 6s [id=eda262-g05-lake-raw]
+module.lake.aws_s3_bucket.b["trusted"]: Creation complete after 7s [id=eda262-g05-lake-trusted]
+module.lake.aws_s3_bucket.b["athena_results"]: Creation complete after 7s [id=eda262-g05-athena-results]
+module.lake.aws_glue_catalog_table.raw["c"]: Creation complete after 1s [id=<conta>:eda262_g05_clinica_raw:sistema_c]
+module.lake.aws_glue_catalog_table.raw["b"]: Creation complete after 1s [id=<conta>:eda262_g05_clinica_raw:sistema_b]
+module.lake.aws_glue_catalog_table.raw["a"]: Creation complete after 1s [id=<conta>:eda262_g05_clinica_raw:sistema_a]
+module.lake.aws_s3_bucket.b["refined"]: Creation complete after 6s [id=eda262-g05-lake-refined]
+module.lake.aws_athena_workgroup.wg: Creation complete after 3s [id=eda262-g05-athena]
+module.lake.aws_s3_bucket.b["pipeline"]: Creation complete after 7s [id=eda262-g05-pipeline]
+module.lake.aws_s3_bucket_public_access_block.b["raw"]: Creation complete after 1s [id=eda262-g05-lake-raw]
+module.lake.aws_s3_bucket_public_access_block.b["refined"]: Creation complete after 1s [id=eda262-g05-lake-refined]
+module.lake.aws_glue_catalog_table.parquet["refined_no_show_comportamento_mensal"]: Creation complete after 1s [id=<conta>:eda262_g05_clinica_refined:no_show_comportamento_mensal]
+module.lake.aws_glue_catalog_table.parquet["refined_no_show_mensal"]: Creation complete after 1s [id=<conta>:eda262_g05_clinica_refined:no_show_mensal]
+module.lake.aws_glue_catalog_table.parquet["trusted_agendamentos"]: Creation complete after 1s [id=<conta>:eda262_g05_clinica_trusted:agendamentos]
+module.governanca.terraform_data.revoga_iam_allowed (local-exec): Executing: ["bash" "-c" "modules/governanca/revoga_iam_allowed.sh"]
+module.lake.aws_s3_bucket_public_access_block.b["athena_results"]: Creation complete after 0s [id=eda262-g05-athena-results]
+module.pipeline.aws_iam_role_policy.glue_job_s3: Creation complete after 0s [id=eda262-g05-glue-job:eda262-g05-glue-job-s3]
+module.lake.aws_s3_bucket_public_access_block.b["trusted"]: Creation complete after 2s [id=eda262-g05-lake-trusted]
+module.governanca.aws_iam_role_policy.lf_s3: Creation complete after 1s [id=eda262-g05-lf:eda262-g05-lf-s3]
+module.governanca.aws_iam_policy.consumo: Creation complete after 1s [id=arn:aws:iam::<conta>:policy/eda262-g05-consumo]
+module.governanca.aws_iam_role_policy_attachment.perfil["analista"]: Creation complete after 0s [id=eda262-g05-analista-<conta><conta>02]
+module.governanca.aws_iam_role_policy_attachment.perfil["gestor"]: Creation complete after 0s [id=eda262-g05-gestor-<conta><conta>03]
+module.governanca.aws_iam_role_policy_attachment.perfil["engenharia"]: Creation complete after 0s [id=eda262-g05-engenharia-<conta><conta>04]
+module.lake.aws_s3_bucket_public_access_block.b["pipeline"]: Creation complete after 4s [id=eda262-g05-pipeline]
+module.governanca.terraform_data.revoga_iam_allowed (local-exec): IAMAllowedPrincipals em eda262_g05_clinica_raw: nada a revogar
+module.pipeline.aws_s3_object.script["regras.py"]: Creation complete after 4s [id=scripts/regras.py]
+module.pipeline.aws_s3_object.script["pipeline_trusted.py"]: Creation complete after 4s [id=scripts/pipeline_trusted.py]
+module.pipeline.aws_s3_object.script["pipeline_refined.py"]: Creation complete after 4s [id=scripts/pipeline_refined.py]
+module.governanca.terraform_data.revoga_iam_allowed (local-exec): IAMAllowedPrincipals em eda262_g05_clinica_refined: nada a revogar
+module.pipeline.aws_glue_job.trusted: Creation complete after 0s [id=eda262-g05-raw-para-trusted]
+module.governanca.aws_lakeformation_resource.camada["raw"]: Creation complete after 3s [id=arn:aws:s3:::eda262-g05-lake-raw]
+module.governanca.aws_lakeformation_resource.camada["trusted"]: Creation complete after 3s [id=arn:aws:s3:::eda262-g05-lake-trusted]
+module.governanca.aws_lakeformation_resource.camada["refined"]: Creation complete after 3s [id=arn:aws:s3:::eda262-g05-lake-refined]
+module.pipeline.aws_glue_job.refined: Creation complete after 1s [id=eda262-g05-trusted-para-refined]
+module.governanca.terraform_data.revoga_iam_allowed (local-exec): IAMAllowedPrincipals em eda262_g05_clinica_trusted: nada a revogar
+module.governanca.terraform_data.revoga_iam_allowed (local-exec): IAMAllowedPrincipals em eda262_g05_clinica_raw.sistema_a: nada a revogar
+module.governanca.terraform_data.revoga_iam_allowed (local-exec): IAMAllowedPrincipals em eda262_g05_clinica_raw.sistema_b: nada a revogar
+module.governanca.terraform_data.revoga_iam_allowed (local-exec): IAMAllowedPrincipals em eda262_g05_clinica_raw.sistema_c: nada a revogar
+module.governanca.terraform_data.revoga_iam_allowed (local-exec): IAMAllowedPrincipals em eda262_g05_clinica_trusted.agendamentos: nada a revogar
+module.governanca.terraform_data.revoga_iam_allowed (local-exec): IAMAllowedPrincipals em eda262_g05_clinica_refined.no_show_mensal: nada a revogar
+module.governanca.terraform_data.revoga_iam_allowed (local-exec): IAMAllowedPrincipals em eda262_g05_clinica_refined.no_show_comportamento_mensal: nada a revogar
+module.governanca.terraform_data.revoga_iam_allowed: Creation complete after 11s [id=e51252c8-288a-93a3-fbc0-0f9634292ac0]
+module.governanca.aws_lakeformation_permissions.ver_banco["engenharia-refined"]: Creation complete after 0s [id=2665353744]
+module.governanca.aws_lakeformation_permissions.ver_banco["gestor-refined"]: Creation complete after 0s [id=2782895370]
+module.governanca.aws_lakeformation_permissions.ver_banco["engenharia-raw"]: Creation complete after 0s [id=2561746234]
+module.governanca.aws_lakeformation_permissions.ler_tabela["gestor-eda262_g05_clinica_refined.no_show_comportamento_mensal"]: Creation complete after 0s [id=3829373874]
+module.governanca.aws_lakeformation_permissions.analista_trusted: Creation complete after 1s [id=32235502]
+module.governanca.aws_lakeformation_permissions.ler_tabela["engenharia-eda262_g05_clinica_raw.sistema_c"]: Creation complete after 1s [id=867393970]
+module.governanca.aws_lakeformation_permissions.ler_tabela["engenharia-eda262_g05_clinica_raw.sistema_a"]: Creation complete after 1s [id=3537741087]
+module.governanca.aws_lakeformation_permissions.ver_banco["engenharia-trusted"]: Creation complete after 1s [id=2957868136]
+module.governanca.aws_lakeformation_permissions.ler_tabela["engenharia-eda262_g05_clinica_refined.no_show_comportamento_mensal"]: Creation complete after 1s [id=1395016898]
+module.governanca.aws_lakeformation_permissions.ler_tabela["engenharia-eda262_g05_clinica_raw.sistema_b"]: Creation complete after 1s [id=2931589316]
+module.governanca.aws_lakeformation_permissions.ver_banco["analista-trusted"]: Creation complete after 1s [id=4179512247]
+module.governanca.aws_lakeformation_permissions.ler_tabela["gestor-eda262_g05_clinica_refined.no_show_mensal"]: Creation complete after 1s [id=1748849475]
+module.governanca.aws_lakeformation_permissions.ler_tabela["engenharia-eda262_g05_clinica_refined.no_show_mensal"]: Creation complete after 1s [id=4081740182]
+module.governanca.aws_lakeformation_permissions.ler_tabela["analista-eda262_g05_clinica_refined.no_show_mensal"]: Creation complete after 0s [id=1395602610]
+module.governanca.aws_lakeformation_permissions.ler_tabela["analista-eda262_g05_clinica_refined.no_show_comportamento_mensal"]: Creation complete after 1s [id=2294564190]
+module.governanca.aws_lakeformation_permissions.ver_banco["analista-refined"]: Creation complete after 0s [id=3616351695]
+module.governanca.aws_lakeformation_permissions.ler_tabela["engenharia-eda262_g05_clinica_trusted.agendamentos"]: Creation complete after 0s [id=904339109]
+Apply complete! Resources: 59 added, 0 changed, 0 destroyed.
+Outputs:
+bucket_athena_results = "eda262-g05-athena-results"
+bucket_pipeline = "eda262-g05-pipeline"
+bucket_raw = "eda262-g05-lake-raw"
+bucket_refined = "eda262-g05-lake-refined"
+bucket_trusted = "eda262-g05-lake-trusted"
+database_raw = "eda262_g05_clinica_raw"
+database_refined = "eda262_g05_clinica_refined"
+database_trusted = "eda262_g05_clinica_trusted"
+job_refined = "eda262-g05-trusted-para-refined"
+job_trusted = "eda262-g05-raw-para-trusted"
+log_group_jobs = "eda262-g05-glue-jobs"
+meta_custo_bytes = 524288
+papel_analista = "arn:aws:iam::<conta>:role/eda262-g05-analista"
+papel_engenharia = "arn:aws:iam::<conta>:role/eda262-g05-engenharia"
+papel_gestor = "arn:aws:iam::<conta>:role/eda262-g05-gestor"
+periodo = {
+teto_workgroup_bytes = 67108864
+workgroup = "eda262-g05-athena"
+workspace = "dev"

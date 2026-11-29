@@ -1,0 +1,6 @@
+# Copie para terraform.tfvars (NÃO vai para o repositório) e preencha.
+# Os valores abaixo FALHAM de propósito: a meta de custo e o teto são declarados pelo grupo
+# ANTES de qualquer medição, com a origem registrada no PLANO-PARTE-2.md (escolha 32), e
+# não mudam depois que a consulta é medida.
+meta_custo_bytes     = 0 # bytes que a pergunta principal pode ler na refined
+teto_workgroup_bytes = 0 # freio do workgroup; o Athena exige pelo menos 10485760

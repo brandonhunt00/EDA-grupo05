@@ -1,0 +1,42 @@
+linhas lidas da raw: 1101161 (gabarito 1101161)
+
+== regra certa (formato do próprio sistema) contra o gabarito
+   data_invalida                       1642  (gabarito 1642)
+   valor_invalido                      1672  (gabarito 1672)
+   status_desconhecido                 1629  (gabarito 1629)
+   sexo_desconhecido                      0  (gabarito 0)
+   canal_desconhecido                     0  (gabarito 0)
+   especialidade_desconhecida             0  (gabarito 0)
+   unidade_desconhecida                   0  (gabarito 0)
+   antecedencia_negativa                  0  (gabarito 0)
+   marcacao_posterior_a_consulta          0  (gabarito 0)
+   consulta_fora_do_periodo               0  (gabarito 0)
+   valor_fora_da_faixa                    0  (gabarito 0)
+   idade_implausivel                     50  (gabarito 50)
+PASSA  linhas lidas = gabarito
+PASSA  os três motivos plantados batem com o gabarito
+PASSA  as 12 regras batem com o gabarito, inclusive as que dão zero
+   idade_implausivel (achado da checagem de faixa, D25): 50 agendamentos com consulta antes do nascimento (ex.: [('A0000076', '2025-12-17', '2025-12-01'), ('A0000256', '2025-12-14', '2025-12-01'), ('A0001555', '2025-12-26', '2025-12-01')])
+PASSA  trusted = gabarito: 995007 (gabarito 995007)
+PASSA  linhas, consultas, no-shows e impacto por mês iguais ao gabarito: 12 de 12
+
+== erro da AV1 injetado: sistema C lido com dd/MM/yyyy antes de MM/dd/yyyy (o parse_date da Parte 1)
+   antecedencia_negativa              60605  (com a regra certa: 0)
+   consulta_fora_do_periodo            9866  (com a regra certa: 0)
+   idade_implausivel                     44  (com a regra certa: 50)
+PASSA  a checagem de faixa acusa: 70465 linhas a mais na quarentena (data impossível, antecedência negativa, consulta fora do período ou idade)
+PASSA  a contagem por mês acusa: 12 de 12 meses com linhas diferentes
+   2025-12: certo  84801  com o erro  77363  (-7438)
+   2026-01: certo  84442  com o erro  74232  (-10210)
+   2026-02: certo  76195  com o erro  66783  (-9412)
+   2026-03: certo  84191  com o erro  75425  (-8766)
+   2026-04: certo  82014  com o erro  74459  (-7555)
+   2026-05: certo  85072  com o erro  78457  (-6615)
+   2026-06: certo  81767  com o erro  75951  (-5816)
+   2026-07: certo  84172  com o erro  79718  (-4454)
+   2026-08: certo  84796  com o erro  80989  (-3807)
+   2026-09: certo  81330  com o erro  78072  (-3258)
+   2026-10: certo  84454  com o erro  82568  (-1886)
+   2026-11: certo  81773  com o erro  80525  (-1248)
+
+tudo confere
