@@ -17,6 +17,7 @@ recomputação total.
 | `terraform plan` depois do apply | `No changes` (código 0) | `verifica-saida.txt`, critério 27 |
 | Configuração do Lake Formation, antes → depois do bootstrap | `DataLakeAdmins` 0 → 1; nenhum outro campo mudou | `lf-settings-antes-20261129-231736.json`, `lf-settings-depois-20261129-231736.json` |
 | `IAMAllowedPrincipals` nos 3 databases e 6 tabelas | 0 permissões (o apply revogou: "nada a revogar" nesta conta) | `apply.txt`; `verifica-saida.txt`, critério 20 |
+| Teste manual da revogação (extra 2) | grant manual de `ALL` a `IAM_ALLOWED_PRINCIPALS` em `trusted.agendamentos` → a analista lê `paciente_id` (`cf245637…`); o plan comum acusa 2 permissões a recriar (código 2); `apply -replace` revoga ("revogado (ALL)") → a analista é recusada de novo (`b7b09b09…`); plan `No changes` (código 0) | `teste-iam-allowed.txt` |
 | Crawlers nossos | 0 | `verifica-saida.txt`, critério 5 |
 | Teto do workgroup | 67.108.864 bytes, `enforce = true` | `verifica-saida.txt`, critério 16 |
 

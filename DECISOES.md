@@ -369,11 +369,20 @@ R$ 31.459.799,07 sobre 1.000.000. Duas coisas mudaram:
 - **O que aceitamos perder:**
   - o provider 5.100.0 não expressa um `create_table_default_permission` vazio (o bloco só vai para a API
     com pelo menos um item), por isso tudo vai no `terraform_data`;
-  - um grant recolocado à mão depois do apply não é revertido por um apply comum; quem o pega é o
-    critério 20, e a correção é `terraform apply -replace=module.governanca.terraform_data.revoga_iam_allowed`;
+  - um grant recolocado à mão depois do apply não é revogado por um apply comum. O plan comum acusa
+    diferença (código 2), porque o provider passa a ler de outro jeito duas permissões da tabela, a
+    `table_with_columns` da analista e o SELECT da engenharia, e propõe recriá-las; mas recriá-las não tira
+    o grant. Quem pega o grant são os critérios 20 e 27, e a correção é
+    `terraform apply -replace=module.governanca.terraform_data.revoga_iam_allowed`;
   - numa conta limpa, uma tabela criada depois, fora do Terraform, herda o padrão do database.
 - **Número:** 0 permissões de `IAM_ALLOWED_PRINCIPALS` nos nossos 9 recursos (`apply.txt`; critério 20).
   Nesta conta, o padrão já estava vazio, então o apply registrou "nada a revogar".
+  - **Teste manual** (`teste-iam-allowed.txt`):
+    1. Concedemos `ALL` a `IAM_ALLOWED_PRINCIPALS` só em `trusted.agendamentos`. A analista passou a ler
+       `paciente_id` (`cf245637…`): é o furo.
+    2. O plan comum acusou 2 permissões a recriar.
+    3. O `apply -replace` revogou o grant ("revogado (ALL)").
+    4. A analista voltou a ser recusada (`b7b09b09…`), e o plan voltou a `No changes`.
 
 ### D21 · Custo total da execução
 
@@ -480,9 +489,10 @@ R$ 31.459.799,07 sobre 1.000.000. Duas coisas mudaram:
 - **Resultados do Athena compartilhados entre os perfis** (D26).
 - **A quarentena não é consultável pelo Athena** (D23).
 - **Revogação do `IAMAllowedPrincipals`:**
-  - não é refeita por um apply comum depois de um grant manual;
+  - não é refeita por um apply comum depois de um grant manual; é preciso o `-replace`;
   - não alcança tabelas criadas fora do Terraform (D20);
-  - nesta conta, o caminho de revogação de verdade não foi exercitado, porque o padrão já estava vazio.
+  - o caminho da tabela foi exercitado no teste manual; o do database, não, porque o padrão da conta já
+    estava vazio.
 - **A role dos jobs passa por fora do Lake Formation** (D15).
 - **O administrador do Lake Formation acrescentado fica depois do destroy** (D19).
 - **Os grupos de log do próprio Glue continuam:** o job grava o log contínuo em `eda262-g05-glue-jobs`, mas
