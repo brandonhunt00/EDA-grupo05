@@ -86,7 +86,7 @@ button{border:0;background:var(--ink);color:#fff;padding:9px 13px;font-weight:70
 <div class="grid three">
 <div class="card"><h3>Regra da taxa</h3><p>NO_SHOW ÷ (REALIZADO + NO_SHOW). Cancelado não entra.</p></div>
 <div class="card"><h3>O que mudou da AV1</h3><p>De 10.000 para 1.000.000 de agendamentos, em camadas na AWS, com o formato de data decidido pelo sistema.</p></div>
-<div class="card accent"><h3>Por que os números mudaram</h3><p>A AV1 lia as datas do sistema C com dia e mês trocados: 449 consultas no mês errado. 14,51% virou 13,29%.</p></div>
+<div class="card accent"><h3>Por que os números mudaram</h3><p>Dados novos: 1.000.000 de agendamentos e datas do sistema C lidas no formato certo. Os números da AV1 não são comparáveis.</p></div>
 </div>
 </div><div class="footer"><span>Pergunta de negócio</span><span>02 / 12</span></div>
 </section>
@@ -170,7 +170,7 @@ verificacao/verifica.sh   →   uma linha por critério, PASSA ou FALHA, com o n
 <div class="card accent"><h3>Backfill de 2026-06</h3><div class="big o">79.036 → 81.767</div><div class="sub">+2.731 linhas, exatamente o lote do gabarito</div>
 <ul style="margin-top:14px"><li>11 de 12 partições com o mesmo ETag</li><li>backfill repetido: nada muda</li><li>refined = recomputação total: 0 divergências</li></ul></div>
 <div class="card"><h3>Idempotência</h3><div class="big">2 runs, 1 resultado</div><div class="sub">mesma raw, jobs rodados de novo</div>
-<ul style="margin-top:14px"><li>992.276 linhas e distintos nos dois</li><li>checksum igual nas 12 partições</li><li>12 arquivos na trusted, 24 na refined</li></ul></div>
+<ul style="margin-top:14px"><li>992.276 linhas e distintos nos dois, antes do lote</li><li>checksum igual nas 12 partições</li><li>12 arquivos na trusted, 24 na refined</li></ul></div>
 </div>
 </div><div class="footer"><span>evidencias/parte-2/backfill.txt · idempotencia.txt</span><span>07 / 12</span></div>
 </section>
@@ -196,7 +196,7 @@ verificacao/verifica.sh   →   uma linha por critério, PASSA ou FALHA, com o n
 <div class="grid five">
 <div class="card accent"><h3>Grão</h3><div class="big" style="font-size:30px">995.007</div><div class="sub">linhas = agendamentos distintos na trusted</div></div>
 <div class="card accent"><h3>Chave</h3><div class="big" style="font-size:30px">99.291</div><div class="sub">duplicatas de conteúdo diferente; vence a última chegada</div></div>
-<div class="card accent"><h3>Partição</h3><div class="big" style="font-size:30px">1 de 12</div><div class="sub">partições regravadas pelo backfill</div></div>
+<div class="card accent"><h3>Partição</h3><div class="big" style="font-size:30px">293.057</div><div class="sub">bytes num mês filtrando a partição, contra 293.777 filtrando data_consulta</div></div>
 <div class="card accent"><h3>Formato</h3><div class="big" style="font-size:30px">13,5%</div><div class="sub">Parquet Snappy: 146,1 MB → 19,8 MB</div></div>
 <div class="card accent"><h3>Custo</h3><div class="big" style="font-size:30px">11,49%</div><div class="sub">da meta de 524.288 bytes</div></div>
 </div>
