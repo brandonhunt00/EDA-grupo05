@@ -105,17 +105,17 @@ if [[ "$MODO" == pos-destroy ]]; then
   p1() { local b achou=(); for b in "${BUCKETS[@]}"; do
            aws s3api head-bucket --bucket "$PREFIXO-$b" >/dev/null 2>&1 && achou+=("$PREFIXO-$b"); done
          echo "buckets restantes: ${achou[*]:-nenhum} (de ${#BUCKETS[@]} procurados: ${BUCKETS[*]})"; [[ ${#achou[@]} -eq 0 ]]; }
-  p2() { local n; n=$(aws glue get-databases --query "length(DatabaseList[?starts_with(Name,'$PREFIXO_DB')])" --output text) || return 1
+  p2() { local n; n=$(aws glue get-databases --query "length(DatabaseList[?starts_with(Name,'$PREFIXO_DB')])" --output text | awk '{for(i=1;i<=NF;i++) s+=$i} END {print s+0}') || return 1
          echo "databases $PREFIXO_DB*: $n"; [[ "$n" == 0 ]]; }
   p3() { local j r p w
-         j=$(aws glue get-jobs --query "length(Jobs[?starts_with(Name,'$PREFIXO-')])" --output text) || return 1
-         r=$(aws iam list-roles --query "length(Roles[?starts_with(RoleName,'$PREFIXO-')])" --output text) || return 1
-         p=$(aws iam list-policies --scope Local --query "length(Policies[?starts_with(PolicyName,'$PREFIXO-')])" --output text) || return 1
-         w=$(aws athena list-work-groups --query "length(WorkGroups[?starts_with(Name,'$PREFIXO-')])" --output text) || return 1
+         j=$(aws glue get-jobs --query "length(Jobs[?starts_with(Name,'$PREFIXO-')])" --output text | awk '{for(i=1;i<=NF;i++) s+=$i} END {print s+0}') || return 1
+         r=$(aws iam list-roles --query "length(Roles[?starts_with(RoleName,'$PREFIXO-')])" --output text | awk '{for(i=1;i<=NF;i++) s+=$i} END {print s+0}') || return 1
+         p=$(aws iam list-policies --scope Local --query "length(Policies[?starts_with(PolicyName,'$PREFIXO-')])" --output text | awk '{for(i=1;i<=NF;i++) s+=$i} END {print s+0}') || return 1
+         w=$(aws athena list-work-groups --query "length(WorkGroups[?starts_with(Name,'$PREFIXO-')])" --output text | awk '{for(i=1;i<=NF;i++) s+=$i} END {print s+0}') || return 1
          echo "jobs=$j papéis=$r políticas=$p workgroups=$w"; [[ "$j$r$p$w" == 0000 ]]; }
-  p4() { local n; n=$(aws lakeformation list-resources --query "length(ResourceInfoList[?contains(ResourceArn,':::$PREFIXO-lake-')])" --output text) || return 1
+  p4() { local n; n=$(aws lakeformation list-resources --query "length(ResourceInfoList[?contains(ResourceArn,':::$PREFIXO-lake-')])" --output text | awk '{for(i=1;i<=NF;i++) s+=$i} END {print s+0}') || return 1
          echo "localizações registradas $PREFIXO-lake-*: $n"; [[ "$n" == 0 ]]; }
-  p5() { local n; n=$(aws lakeformation list-permissions --query "length(PrincipalResourcePermissions[?contains(Principal.DataLakePrincipalIdentifier,':role/$PREFIXO-')])" --output text) || return 1
+  p5() { local n; n=$(aws lakeformation list-permissions --query "length(PrincipalResourcePermissions[?contains(Principal.DataLakePrincipalIdentifier,':role/$PREFIXO-')])" --output text | awk '{for(i=1;i<=NF;i++) s+=$i} END {print s+0}') || return 1
          echo "permissões LF para papéis $PREFIXO-*: $n"; [[ "$n" == 0 ]]; }
   p6() { local n; n=$(tf state list 2>/dev/null | wc -l | tr -d ' '); echo "terraform state list (workspace $(tf workspace show)): $n recursos"; [[ "$n" == 0 ]]; }
   p8() { local arns resto
@@ -124,7 +124,7 @@ if [[ "$MODO" == pos-destroy ]]; then
          resto=$(printf '%s\n' "$arns" | grep -v -E ":::$PREFIXO-tfstate$|:table/$PREFIXO-tflock$" | sed '/^$/d' || true)
          echo "recursos com turma=eda262 e grupo=g05 (Tagging API): $(printf '%s\n' "$arns" | sed '/^$/d' | wc -l | tr -d ' '); fora o backend: ${resto:-nenhum}"
          [[ -z "$resto" ]]; }
-  e7() { local n; n=$(aws logs describe-log-groups --log-group-name-prefix "$PREFIXO-" --query 'length(logGroups)' --output text) || return 1
+  e7() { local n; n=$(aws logs describe-log-groups --log-group-name-prefix "$PREFIXO-" --query 'length(logGroups)' --output text | awk '{for(i=1;i<=NF;i++) s+=$i} END {print s+0}') || return 1
          echo "grupos de logs $PREFIXO-*: $n"; [[ "$n" == 0 ]]; }
   x2() { local antes; antes=$(ls -1 "$EVID"/lf-settings-antes-*.json 2>/dev/null | head -1)
          aws lakeformation get-data-lake-settings --output json > "$TMP/lf.json"
@@ -392,7 +392,7 @@ c20() { local alvo n tot=0
               "{\"Table\":{\"DatabaseName\":\"$DB_RAW\",\"Name\":\"sistema_c\"}}" "{\"Table\":{\"DatabaseName\":\"$DB_TRU\",\"Name\":\"agendamentos\"}}" \
               "{\"Table\":{\"DatabaseName\":\"$DB_REF\",\"Name\":\"no_show_mensal\"}}" "{\"Table\":{\"DatabaseName\":\"$DB_REF\",\"Name\":\"no_show_comportamento_mensal\"}}"; do
     n=$(aws lakeformation list-permissions --principal DataLakePrincipalIdentifier=IAM_ALLOWED_PRINCIPALS --resource "$alvo" \
-        --query 'length(PrincipalResourcePermissions)' --output text) || return 1
+        --query 'length(PrincipalResourcePermissions)' --output text | awk '{for(i=1;i<=NF;i++) s+=$i} END {print s+0}') || return 1
     tot=$((tot + n))
   done; echo "permissões de IAM_ALLOWED_PRINCIPALS nos 3 databases e nas 6 tabelas: $tot"; [[ $tot -eq 0 ]]; }
 recusa() {   # $1 perfil, $2 sql: 0 se o Athena recusou por permissão
@@ -441,7 +441,7 @@ e3() { local ok vis
   vis=$(athena analista "SELECT * FROM $DB_TRU.agendamentos LIMIT 1" > /dev/null && echo "SELECT * responde, sem a coluna" || echo "SELECT * recusado")
   echo "analista: SELECT paciente_id $ok; $vis"; [[ $ok == recusado ]]; }
 e4() { reconciliar no_show_comportamento_mensal; }
-e5() { local n; n=$(aws logs describe-log-streams --log-group-name "$LOGS" --query 'length(logStreams)' --output text 2>&1)
+e5() { local n; n=$(aws logs describe-log-streams --log-group-name "$LOGS" --query 'length(logStreams)' --output text 2>&1 | awk '{for(i=1;i<=NF;i++) s+=$i} END {print s+0}')
   echo "streams no grupo $LOGS: $n"; [[ "$n" =~ ^[0-9]+$ && "$n" -gt 0 ]]; }
 
 echo "== requisitos [R] e lições da AV1 [L]"

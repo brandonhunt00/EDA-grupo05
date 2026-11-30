@@ -140,3 +140,13 @@ meses); `no_show_comportamento_mensal` 1.075 (de 1.152 combinações possíveis)
 | Erro de datas da AV1, medido nos CSVs do main | 1.122 das 2.460 linhas do sistema C com alguma data trocada (449 na data da consulta, 444 na de marcação, 442 na de nascimento); 408 antecedências negativas; 255 consultas em 31/12 | `PLANO-PARTE-2.md`, seção 1 (leitura local de `dados/`, 28/11) |
 | Etapa 1: taxa por dia da semana e por turno na primeira geração | 13,10% a 13,38% por dia; 13,23% manhã e 13,33% tarde | `PLANO-PARTE-2.md`, seção 6 (o motivo do corte da escolha 29) |
 | Etapa 1: geração e conferência | 20,3 s e 38,6 MB de pico na geração; 12,7 s e 52 MB na conferência | idem |
+
+## 11. Ensaio de conta limpa (fase 4)
+
+| Medida | Valor | Origem |
+|---|---|---|
+| `terraform plan -destroy` | 0 to add, 0 to change, 59 to destroy; todos com o prefixo | sessão de 29/11, antes do destroy |
+| `terraform destroy` | 59 destroyed | `destroy.txt` |
+| `verifica.sh --pos-destroy` | 7 de 7 requisitos em PASSA e 1 de 1 extra; pela Tagging API, só o backend (2 recursos) com as tags do projeto | `verifica-pos-destroy.txt` |
+| Deploy do zero pelo README | `terraform init` com `.terraform/` apagado; plan 59 to add; apply 59 added; plan seguinte `No changes` | `ensaio-deploy.txt` |
+| `bootstrap-lakeformation.sh` na segunda vez | "já é administrador do Lake Formation: nada a fazer" | `ensaio-deploy.txt` |

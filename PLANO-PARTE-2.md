@@ -16,6 +16,19 @@ Escrito em 28/11/2026 (sábado) no worktree `~/EDA-grupo05-parte-2`, branch `par
 
 **Revisão 8 (29/11/2026):** escolhas 34 a 36. O achado `idade_implausivel` entra no gabarito sem regenerar a raw (trusted esperada 995.007); um workgroup só, com a limitação dos resultados compartilhados declarada e o workgroup por perfil como último extra; as três divergências da etapa 2 aprovadas. O primeiro passo da etapa 2 mostrou que o provider não expressa `create_table_default_permission` vazio (escolha 18, seção 2).
 
+**Revisão 8, execução (29/11/2026):** etapas 2 a 4 executadas. Decisões tomadas na execução, sem mudar requisito:
+- **Lugar dos scripts:** `rodar-job.sh`, `consultas/` e `MEDICOES-PARTE-2.md` ficam em `parte-2/`, como o `como.sh` e os testes (escolha 36 c).
+- **Credenciais do Terraform:** com `aws login`, o Terraform não lê a sessão. Os scripts usam um `tf()` que exporta a credencial com `aws configure export-credentials` só para cada chamada.
+- **Glue `--JOB_RUN_ID`:** o `getResolvedOptions` já reserva `--JOB_RUN_ID`; os jobs passam a lê-lo do mesmo dicionário. O primeiro run falhou por isso.
+- **Log contínuo (escolha 30):** o Glue chama `logs:CreateLogGroup` mesmo com o grupo existente e desliga o log contínuo se for negado. A role ganhou `CreateLogGroup` só no grupo `eda262-g05-glue-jobs`. Os grupos `/aws-glue/jobs/output` e `/error` continuam sendo escritos pelo serviço: limitação declarada.
+- **Critério 7:** sem o lote, a trusted tem 992.276 linhas, e não 995.007.
+- **Prova de idempotência:** é pelo checksum de todas as colunas. O ETag muda a cada regravação da partição, porque a ordem das linhas no arquivo muda. O ETag só prova onde a partição não é regravada (backfill).
+- **Critério 3:** lista explícita de 23 recursos (os 21 taggeáveis do Terraform mais o bucket de state e a tabela de lock).
+- **`--pos-destroy`:** ganhou o critério P8, por tag (Tagging API), além dos critérios por nome.
+- **Ensaio:** o `gerar_raw.py` não roda de novo, porque a raw em disco é a da etapa 1, com o mesmo `sha256`. O ensaio apaga `parte-2/.terraform/` para simular um clone novo.
+- **Apresentação:** mantém a estrutura da AV1 (eyebrow, título, cards, KPIs, rodapé com página, controles), mas troca a paleta verde por cinza com acento laranja, sem sombra, em Arial, pela diretriz da CESAR. Onde as duas conflitam, vale a diretriz.
+- **D11:** a medida "linhas da `no_show_comportamento_mensal` que mudaram de faixa nos meses seguintes ao backfill" não foi tirada. Ficou só a prova de 0 divergências contra a recomputação total.
+
 Fontes lidas por inteiro:
 - `parte-1/` (raiz, `modules/lake`, `bootstrap`), `dados/gerar_agendamentos.py`, `dados/normalizar_agendamentos.py`, `consultas/*.sql`, `verificacao/verifica.sh`, `README.md`, `DECISOES.md`;
 - `LAB03/terraform/`;

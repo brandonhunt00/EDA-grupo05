@@ -1,0 +1,28 @@
+verifica.sh --pos-destroy  2026-11-29 22:30 -03  conta <conta>  quem roda arn:aws:iam::<conta>:user/eda-grupo05
+
+== requisitos
+PASSA  [R] P1  Nenhum dos 5 buckets eda262-g05-*
+       buckets restantes: nenhum (de 5 procurados: lake-raw lake-trusted lake-refined athena-results pipeline)
+PASSA  [R] P2  Nenhum database eda262_g05*
+       databases eda262_g05*: 0
+PASSA  [R] P3  Nenhum job, papel, política nem workgroup eda262-g05-*
+       jobs=0 papéis=0 políticas=0 workgroups=0
+PASSA  [R] P4  Nenhuma localização registrada no LF dos três buckets das camadas
+       localizações registradas eda262-g05-lake-*: 0
+PASSA  [R] P5  Nenhuma permissão LF para os papéis eda262-g05-*
+       permissões LF para papéis eda262-g05-*: 0
+PASSA  [R] P6  terraform state list vazio
+       terraform state list (workspace dev): 0 recursos
+PASSA  [R] P8  Por tag: nada com turma=eda262 e grupo=g05 além do backend
+       recursos com turma=eda262 e grupo=g05 (Tagging API): 2; fora o backend: nenhum
+
+== extras
+PASSA  [E] P7  Nenhum grupo de logs eda262-g05-* (escolha 30)
+       grupos de logs eda262-g05-*: 0
+
+== exceções declaradas (informativo)
+backend: bucket eda262-g05-tfstate versionamento=Enabled; tabela eda262-g05-tflock ACTIVE
+admins do LF agora: 1; os 0 de antes do bootstrap continuam: True; o acrescentado pelo bootstrap-lakeformation.sh fica (exceção declarada)
+
+RESULTADO pos-destroy: 7/7 requisitos em PASSA; extras 1/1
+código de saída 0

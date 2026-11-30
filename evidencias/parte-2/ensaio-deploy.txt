@@ -1,0 +1,53 @@
+# Ensaio de conta limpa (fase 4): deploy seguindo só o README, 29/11/2026 22:31 -03
+$ cp backend.hcl.example backend.hcl
+$ ./bootstrap-backend.sh
+{
+    "BucketArn": "arn:aws:s3:::eda262-g05-tfstate",
+    "BucketRegion": "us-east-1",
+    "AccessPointAlias": false
+}
+bucket eda262-g05-tfstate já existe nesta conta: não recria
+bucket eda262-g05-tfstate: versionamento=Enabled, tags ok
+tabela eda262-g05-tflock já existe: não recria
+tabela eda262-g05-tflock: tags ok
+$ cp terraform.tfvars.example terraform.tfvars  (já preenchido localmente com 524288 e 67108864; não sobrescrito)
+meta_custo_bytes     = 524288
+teto_workgroup_bytes = 67108864
+$ ./bootstrap-lakeformation.sh
+arn:aws:iam::<conta>:user/eda-grupo05 já é administrador do Lake Formation: nada a fazer
+rc=0
+$ terraform init -backend-config=backend.hcl
+Initializing the backend...
+Successfully configured the backend "s3"! Terraform will automatically
+Initializing modules...
+Initializing provider plugins...
+$ terraform workspace select dev
+
+Warning: Deprecated Parameter
+
+The parameter "dynamodb_table" is deprecated. Use parameter "use_lockfile"
+instead.
+
+Switched to workspace "dev".
+$ terraform plan
+Plan: 59 to add, 0 to change, 0 to destroy.
+$ terraform apply
+  # module.governanca.terraform_data.revoga_iam_allowed will be created
+  + resource "terraform_data" "revoga_iam_allowed" {
+module.governanca.terraform_data.revoga_iam_allowed: Creating...
+module.governanca.terraform_data.revoga_iam_allowed: Provisioning with 'local-exec'...
+module.governanca.terraform_data.revoga_iam_allowed (local-exec): Executing: ["bash" "-c" "modules/governanca/revoga_iam_allowed.sh"]
+module.governanca.terraform_data.revoga_iam_allowed (local-exec): IAMAllowedPrincipals em eda262_g05_clinica_raw: nada a revogar
+module.governanca.terraform_data.revoga_iam_allowed (local-exec): IAMAllowedPrincipals em eda262_g05_clinica_refined: nada a revogar
+module.governanca.terraform_data.revoga_iam_allowed (local-exec): IAMAllowedPrincipals em eda262_g05_clinica_trusted: nada a revogar
+module.governanca.terraform_data.revoga_iam_allowed (local-exec): IAMAllowedPrincipals em eda262_g05_clinica_raw.sistema_a: nada a revogar
+module.governanca.terraform_data.revoga_iam_allowed (local-exec): IAMAllowedPrincipals em eda262_g05_clinica_raw.sistema_b: nada a revogar
+module.governanca.terraform_data.revoga_iam_allowed (local-exec): IAMAllowedPrincipals em eda262_g05_clinica_raw.sistema_c: nada a revogar
+module.governanca.terraform_data.revoga_iam_allowed (local-exec): IAMAllowedPrincipals em eda262_g05_clinica_trusted.agendamentos: nada a revogar
+module.governanca.terraform_data.revoga_iam_allowed (local-exec): IAMAllowedPrincipals em eda262_g05_clinica_refined.no_show_mensal: nada a revogar
+module.governanca.terraform_data.revoga_iam_allowed (local-exec): IAMAllowedPrincipals em eda262_g05_clinica_refined.no_show_comportamento_mensal: nada a revogar
+module.governanca.terraform_data.revoga_iam_allowed: Creation complete after 8s [id=f25a68bd-d637-c013-0bf6-a88b148a313c]
+Apply complete! Resources: 59 added, 0 changed, 0 destroyed.
+$ terraform plan
+No changes. Your infrastructure matches the configuration.
+rc=0
