@@ -1,0 +1,41 @@
+# Backfill (passo 10): o lote atrasado do sistema B (U003, consultas de 2026-06) chega em dt=2026-07-15
+# 1) parte-2/dados/carregar-raw.sh atrasado: 1 arquivo, 2.731 linhas; a raw passa a 1.276 objetos, 146.145.286 bytes
+# 2) parte-2/rodar-job.sh MESES=2026-06   (trusted jr_700f66e0..., 81.767 linhas gravadas; refined jr_0b1a8033...)
+# 3) o mesmo backfill de novo              (trusted jr_7f7be66d..., 81.767 linhas gravadas; refined jr_beb06d01...)
+# 4) recomputação total MESES=todos        (trusted jr_5b1fef9a..., 995.007 linhas gravadas; refined jr_5762cd6e...)
+# Fonte: s3api list-objects-v2 (ETag) e Athena como eda262-g05-engenharia (linhas e checksum de todas as colunas)
+
+partição         |                    antes do lote |               depois do backfill |                backfill repetido | ETag igual antes->depois->repetido
+ano=2025/mes=12  |  84801 1E0CDEA203379592 b15d9fac |  84801 1E0CDEA203379592 b15d9fac |  84801 1E0CDEA203379592 b15d9fac | sim / sim
+ano=2026/mes=01  |  84442 48409EBA761ED05B 401c28e7 |  84442 48409EBA761ED05B 401c28e7 |  84442 48409EBA761ED05B 401c28e7 | sim / sim
+ano=2026/mes=02  |  76195 7BB4E5224A36283C ad619a3d |  76195 7BB4E5224A36283C ad619a3d |  76195 7BB4E5224A36283C ad619a3d | sim / sim
+ano=2026/mes=03  |  84191 7912B96407CFB25C f7e27f4e |  84191 7912B96407CFB25C f7e27f4e |  84191 7912B96407CFB25C f7e27f4e | sim / sim
+ano=2026/mes=04  |  82014 FC35B617C1FE8B36 427668be |  82014 FC35B617C1FE8B36 427668be |  82014 FC35B617C1FE8B36 427668be | sim / sim
+ano=2026/mes=05  |  85072 7950213866137261 1bd621fd |  85072 7950213866137261 1bd621fd |  85072 7950213866137261 1bd621fd | sim / sim
+ano=2026/mes=06  |  79036 06EF0906A3AD1CF6 a582be06 |  81767 B0C5B5741ED90A11 01a96a6d |  81767 B0C5B5741ED90A11 7390b0d2 | não / não
+ano=2026/mes=07  |  84172 EFD39F4187B86EF7 7f6b00ce |  84172 EFD39F4187B86EF7 7f6b00ce |  84172 EFD39F4187B86EF7 7f6b00ce | sim / sim
+ano=2026/mes=08  |  84796 AD3ECEAAC75011C4 66ebdfd5 |  84796 AD3ECEAAC75011C4 66ebdfd5 |  84796 AD3ECEAAC75011C4 66ebdfd5 | sim / sim
+ano=2026/mes=09  |  81330 A4838D73E742FD53 44e135a0 |  81330 A4838D73E742FD53 44e135a0 |  81330 A4838D73E742FD53 44e135a0 | sim / sim
+ano=2026/mes=10  |  84454 20D1E3332245ADA7 eee24074 |  84454 20D1E3332245ADA7 eee24074 |  84454 20D1E3332245ADA7 eee24074 | sim / sim
+ano=2026/mes=11  |  81773 B729827405739505 73323802 |  81773 B729827405739505 73323802 |  81773 B729827405739505 73323802 | sim / sim
+
+(coluna: linhas, checksum do conteúdo, início do ETag)
+
+backfill: partições regravadas = ['ano=2026/mes=06']; as outras 11 com o mesmo objeto (chave, tamanho e ETag)
+ano=2026/mes=06: 79036 -> 81767 (+2731); gabarito 79.036 -> 81.767 (+2.731, o lote)
+backfill repetido: partições regravadas = ['ano=2026/mes=06'] (o mesmo mês); linhas e checksum de 2026-06 iguais: True; as outras 11 com o mesmo ETag
+trusted total: 995007 linhas = gabarito 995.007
+
+## refined: depois do backfill x recomputação total (zero divergências)
+backfill : no_show_comportamento_mensal  1075  826791  109873  31459799.07  F892A16554612D8E
+MESES=todos: no_show_comportamento_mensal  1075  826791  109873  31459799.07  F892A16554612D8E
+
+backfill : no_show_mensal  7200  826791  109873  31459799.07  1126AD7EF667205B
+MESES=todos: no_show_mensal  7200  826791  109873  31459799.07  1126AD7EF667205B
+
+trusted por partição, backfill x MESES=todos: IGUAIS (linhas e checksum nos 12 meses)
+refined, backfill x MESES=todos: IGUAIS (linhas, somas e checksum nas duas tabelas): 0 divergências
+
+antes do lote, a refined tinha: no_show_comportamento_mensal  1075  824511  109594  31381119.54  C858F9988795865A | no_show_mensal  7200  824511  109594  31381119.54  63B909429C09100C
+
+QueryExecutionIds: antes 5625ca27-85f1-4a43-ba0a-ea8e95f25907, 54d797a4-7767-4162-98fd-9ad65343f022, 835b97fc-9329-421d-a710-f81a9a06e3af; backfill 591329a7-0a14-4e3c-bd3a-81a565658d0c, 815f663e-9154-4605-9236-18957a2b56dd, e1b909f5-e29d-4ef0-b7c3-eac58abc14ff; repetido 59cbb83a-ac21-4a28-9c2a-af4baf65420d, 283cd40b-d8a5-4d13-85ad-d49f3036199f, 9b8c1e71-e74f-42bf-a95e-d7c5138bc414; todos 22dfc667-6aac-4050-9cb2-29df12ffcd2f, fa8ced76-8e2e-4e7f-9634-4bb4fb9c6a63, 05d54987-9cb4-46ee-8745-ba3596dfc99e

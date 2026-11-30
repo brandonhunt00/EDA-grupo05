@@ -1,0 +1,60 @@
+## objetos da trusted (agendamentos/): partição  arquivo  tamanho  ETag
+ano=2025/mes=12  part-00000-b3881933-7e8a-4919-9a0a-c67fbdcaeb65.c000.snappy.parquet  1677269  cb0b284f7de99414fde1607a5f827900-1
+ano=2026/mes=01  part-00002-b3881933-7e8a-4919-9a0a-c67fbdcaeb65.c000.snappy.parquet  1677829  6d17199fe4693b66a0a589e70eaedc46-1
+ano=2026/mes=02  part-00000-b3881933-7e8a-4919-9a0a-c67fbdcaeb65.c000.snappy.parquet  1520959  9abad8a37fb97664bd2b076c7e8ceb5c-1
+ano=2026/mes=03  part-00001-b3881933-7e8a-4919-9a0a-c67fbdcaeb65.c000.snappy.parquet  1674829  8878476049bf3ea68e3c01e974666499-1
+ano=2026/mes=04  part-00002-b3881933-7e8a-4919-9a0a-c67fbdcaeb65.c000.snappy.parquet  1632078  451d3115f31fa0ae8d63efd2557cd991-1
+ano=2026/mes=05  part-00002-b3881933-7e8a-4919-9a0a-c67fbdcaeb65.c000.snappy.parquet  1688502  0ab1b6aa643da0a245a24ac784615165-1
+ano=2026/mes=06  part-00002-b3881933-7e8a-4919-9a0a-c67fbdcaeb65.c000.snappy.parquet  1576715  a2c961222fe7b5d228b690af5a0dd53c-1
+ano=2026/mes=07  part-00000-b3881933-7e8a-4919-9a0a-c67fbdcaeb65.c000.snappy.parquet  1664979  f1b89012426499e30f0a7b0f82e3c030-1
+ano=2026/mes=08  part-00000-b3881933-7e8a-4919-9a0a-c67fbdcaeb65.c000.snappy.parquet  1683891  bc75b353fc9143ac9adc899d2ecc5ff0-1
+ano=2026/mes=09  part-00001-b3881933-7e8a-4919-9a0a-c67fbdcaeb65.c000.snappy.parquet  1619715  2dc90e89a3f7446eb5fea0dec46c8c0d-1
+ano=2026/mes=10  part-00001-b3881933-7e8a-4919-9a0a-c67fbdcaeb65.c000.snappy.parquet  1678141  bd8f6c6164bebd97711c0f349c2bc072-1
+ano=2026/mes=11  part-00001-b3881933-7e8a-4919-9a0a-c67fbdcaeb65.c000.snappy.parquet  1627656  739dc0f3d4cfc12624b788cc26687245-1
+## objetos da refined: tabela/partição  arquivo  tamanho  ETag
+no_show_comportamento_mensal/ano=2025/mes=12  part-00000-e059eba5-4ed2-4974-8e79-02090353d9fa.c000.snappy.parquet  3016  93253c3e4fde8432465d831a4ff2d334-1
+no_show_comportamento_mensal/ano=2026/mes=01  part-00000-e059eba5-4ed2-4974-8e79-02090353d9fa.c000.snappy.parquet  3108  3482dc2339c237a4735d7c72153ce33b-1
+no_show_comportamento_mensal/ano=2026/mes=02  part-00000-e059eba5-4ed2-4974-8e79-02090353d9fa.c000.snappy.parquet  3191  784a28397e6702de77874a9e02211c25-1
+no_show_comportamento_mensal/ano=2026/mes=03  part-00000-e059eba5-4ed2-4974-8e79-02090353d9fa.c000.snappy.parquet  3361  b43a8f46e93a0efc19c3d483d8f8e2ea-1
+no_show_comportamento_mensal/ano=2026/mes=04  part-00000-e059eba5-4ed2-4974-8e79-02090353d9fa.c000.snappy.parquet  3352  845261225441fad08ced137f1517fe1a-1
+no_show_comportamento_mensal/ano=2026/mes=05  part-00000-e059eba5-4ed2-4974-8e79-02090353d9fa.c000.snappy.parquet  3436  bcc9cbec6ec5c426db4d89910e2e3772-1
+no_show_comportamento_mensal/ano=2026/mes=06  part-00000-e059eba5-4ed2-4974-8e79-02090353d9fa.c000.snappy.parquet  3437  9321eeab05b9ae48743d3ab11430371e-1
+no_show_comportamento_mensal/ano=2026/mes=07  part-00000-e059eba5-4ed2-4974-8e79-02090353d9fa.c000.snappy.parquet  3507  7b38557d4822ba8f582e371837d6d2e8-1
+no_show_comportamento_mensal/ano=2026/mes=08  part-00000-e059eba5-4ed2-4974-8e79-02090353d9fa.c000.snappy.parquet  3544  adfb88e10665ed25bd35230db3ee118a-1
+no_show_comportamento_mensal/ano=2026/mes=09  part-00000-e059eba5-4ed2-4974-8e79-02090353d9fa.c000.snappy.parquet  3438  a86d123f409148d5f2fec629f70dffa7-1
+no_show_comportamento_mensal/ano=2026/mes=10  part-00000-e059eba5-4ed2-4974-8e79-02090353d9fa.c000.snappy.parquet  3453  a0f2637a7ef37e727a22983c1b0a94fc-1
+no_show_comportamento_mensal/ano=2026/mes=11  part-00000-e059eba5-4ed2-4974-8e79-02090353d9fa.c000.snappy.parquet  3472  6b02cb0e44fbea8c22b79e9111ae5ad0-1
+no_show_mensal/ano=2025/mes=12  part-00000-ed64cd6c-a662-45d9-8c85-755a524a85a7.c000.snappy.parquet  8225  2232d85b18b97b13d7c8b50006c01ad4-1
+no_show_mensal/ano=2026/mes=01  part-00000-ed64cd6c-a662-45d9-8c85-755a524a85a7.c000.snappy.parquet  8165  be09b88a4ef1c5dc090a3f22b72646bb-1
+no_show_mensal/ano=2026/mes=02  part-00000-ed64cd6c-a662-45d9-8c85-755a524a85a7.c000.snappy.parquet  8049  bb35520edd08e1dd7a19fc19a5f447ad-1
+no_show_mensal/ano=2026/mes=03  part-00000-ed64cd6c-a662-45d9-8c85-755a524a85a7.c000.snappy.parquet  8148  cbd6a2f8ce5da648d46b41cee0ae2b68-1
+no_show_mensal/ano=2026/mes=04  part-00000-ed64cd6c-a662-45d9-8c85-755a524a85a7.c000.snappy.parquet  8167  ca5460df7d65fb1a093f29952cf5742e-1
+no_show_mensal/ano=2026/mes=05  part-00000-ed64cd6c-a662-45d9-8c85-755a524a85a7.c000.snappy.parquet  8162  8e16f00cd359cfb098cfbc9e9179886e-1
+no_show_mensal/ano=2026/mes=06  part-00000-ed64cd6c-a662-45d9-8c85-755a524a85a7.c000.snappy.parquet  8149  8320b764f1c9fde3babd74806f9a40f5-1
+no_show_mensal/ano=2026/mes=07  part-00000-ed64cd6c-a662-45d9-8c85-755a524a85a7.c000.snappy.parquet  8242  64b946c6d9e60e5b958a4e0f70c441d5-1
+no_show_mensal/ano=2026/mes=08  part-00000-ed64cd6c-a662-45d9-8c85-755a524a85a7.c000.snappy.parquet  8176  87a031603985bb072f0b772921c147c4-1
+no_show_mensal/ano=2026/mes=09  part-00000-ed64cd6c-a662-45d9-8c85-755a524a85a7.c000.snappy.parquet  8151  95593275a16d27d48295b60c95523308-1
+no_show_mensal/ano=2026/mes=10  part-00000-ed64cd6c-a662-45d9-8c85-755a524a85a7.c000.snappy.parquet  8187  35fbfe39182c79f59d566dfad29a345b-1
+no_show_mensal/ano=2026/mes=11  part-00000-ed64cd6c-a662-45d9-8c85-755a524a85a7.c000.snappy.parquet  8165  3e90cd9ca208724a860afe304594473d-1
+## contagens e checksums (Athena, engenharia)
+ano	mes	linhas	distintos	checksum
+2025	12	84801	84801	1E0CDEA203379592
+2026	01	84442	84442	48409EBA761ED05B
+2026	02	76195	76195	7BB4E5224A36283C
+2026	03	84191	84191	7912B96407CFB25C
+2026	04	82014	82014	FC35B617C1FE8B36
+2026	05	85072	85072	7950213866137261
+2026	06	79036	79036	06EF0906A3AD1CF6
+2026	07	84172	84172	EFD39F4187B86EF7
+2026	08	84796	84796	AD3ECEAAC75011C4
+2026	09	81330	81330	A4838D73E742FD53
+2026	10	84454	84454	20D1E3332245ADA7
+2026	11	81773	81773	B729827405739505
+Data scanned: 19637847 bytes  (QueryExecutionId 82256591-df93-446c-95b4-6752ae06a67f)
+linhas	distintos
+992276	992276
+Data scanned: 4482055 bytes  (QueryExecutionId 2fcce0c1-e8f1-458d-a9ef-6ba4a701f2f1)
+tabela	linhas	consultas	no_shows	impacto	checksum
+no_show_comportamento_mensal	1075	824511	109594	31381119.54	C858F9988795865A
+no_show_mensal	7200	824511	109594	31381119.54	63B909429C09100C
+Data scanned: 95513 bytes  (QueryExecutionId dff2f0ab-fb29-411e-aacb-62254d716e65)

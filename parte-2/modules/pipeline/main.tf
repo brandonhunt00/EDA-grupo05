@@ -42,6 +42,10 @@ resource "aws_iam_role_policy" "glue_job_s3" {
       { Effect = "Allow", Action = ["s3:PutObject"], Resource = ["${var.bucket_arns["pipeline"]}/relatorios/*"] },
       { Effect = "Allow", Action = ["logs:CreateLogStream", "logs:PutLogEvents", "logs:DescribeLogStreams"],
       Resource = ["${aws_cloudwatch_log_group.jobs.arn}:*"] },
+      # O Glue chama CreateLogGroup no grupo do --continuous-log-logGroup mesmo quando ele já existe;
+      # sem isso, desliga o log contínuo ("Problem while creating the logGroup"). Só no nosso grupo.
+      { Effect = "Allow", Action = ["logs:CreateLogGroup"],
+      Resource = [aws_cloudwatch_log_group.jobs.arn, "${aws_cloudwatch_log_group.jobs.arn}:*"] },
     ]
   })
 }

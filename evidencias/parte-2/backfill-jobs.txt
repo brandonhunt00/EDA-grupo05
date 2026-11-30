@@ -1,0 +1,598 @@
+>> modo atrasado: 1 arquivo(s), 2731 linhas, para s3://eda262-g05-lake-raw/agendamentos/
+Total Objects: 1276
+   Total Size: 146145286
+esperado: o total anterior + 1 objeto (o lote em agendamentos/sistema=b/dt=2026-07-15/parte-0002-atrasado.csv)
+>> eda262-g05-raw-para-trusted ({"--MESES":"2026-06"}): run jr_700f66e0563ae8054df6c3095696a3066d9fd2777cec5e1b8b0989331cf1fe78
+{
+    "estado": "SUCCEEDED",
+    "segundos": 192,
+    "dpu_segundos": 384.0,
+    "workers": 2,
+    "tipo": "G.1X"
+}
+{
+  "job": "eda262-g05-raw-para-trusted",
+  "run_id": "jr_700f66e0563ae8054df6c3095696a3066d9fd2777cec5e1b8b0989331cf1fe78",
+  "quando": "2026-11-30T00:17:49+00:00",
+  "meses": "2026-06",
+  "periodo": [
+    "2025-12-01",
+    "2026-11-30"
+  ],
+  "regra_dedup": "dt desc, arquivo desc",
+  "linhas_lidas_da_raw": 1101161,
+  "linhas_por_sistema": {
+    "a": 440612,
+    "b": 385147,
+    "c": 275402
+  },
+  "agendamentos_distintos": 1000000,
+  "duplicatas_removidas": 101161,
+  "duplicatas_conteudo_diferente": 99291,
+  "quarentena_por_motivo": {
+    "data_invalida": 1642,
+    "valor_invalido": 1672,
+    "status_desconhecido": 1629,
+    "sexo_desconhecido": 0,
+    "canal_desconhecido": 0,
+    "especialidade_desconhecida": 0,
+    "unidade_desconhecida": 0,
+    "antecedencia_negativa": 0,
+    "marcacao_posterior_a_consulta": 0,
+    "consulta_fora_do_periodo": 0,
+    "valor_fora_da_faixa": 0,
+    "idade_implausivel": 50
+  },
+  "quarentena_total": 4993,
+  "trusted_validas_na_raw": 995007,
+  "linhas_gravadas_neste_run": 81767,
+  "linhas_na_tabela": 995007,
+  "agendamentos_distintos_na_tabela": 995007,
+  "por_mes": {
+    "2025-12": {
+      "linhas": 84801,
+      "consultas": 73032,
+      "no_shows": 11933,
+      "impacto_financeiro": "3413332.37"
+    },
+    "2026-01": {
+      "linhas": 84442,
+      "consultas": 69343,
+      "no_shows": 8498,
+      "impacto_financeiro": "2437272.55"
+    },
+    "2026-02": {
+      "linhas": 76195,
+      "consultas": 62542,
+      "no_shows": 7788,
+      "impacto_financeiro": "2223993.11"
+    },
+    "2026-03": {
+      "linhas": 84191,
+      "consultas": 69118,
+      "no_shows": 8647,
+      "impacto_financeiro": "2465483.78"
+    },
+    "2026-04": {
+      "linhas": 82014,
+      "consultas": 67629,
+      "no_shows": 8358,
+      "impacto_financeiro": "2389319.85"
+    },
+    "2026-05": {
+      "linhas": 85072,
+      "consultas": 70238,
+      "no_shows": 8822,
+      "impacto_financeiro": "2524110.00"
+    },
+    "2026-06": {
+      "linhas": 81767,
+      "consultas": 67284,
+      "no_shows": 8484,
+      "impacto_financeiro": "2437069.03"
+    },
+    "2026-07": {
+      "linhas": 84172,
+      "consultas": 72839,
+      "no_shows": 12166,
+      "impacto_financeiro": "3488680.89"
+    },
+    "2026-08": {
+      "linhas": 84796,
+      "consultas": 69987,
+      "no_shows": 8861,
+      "impacto_financeiro": "2543927.47"
+    },
+    "2026-09": {
+      "linhas": 81330,
+      "consultas": 67261,
+      "no_shows": 8552,
+      "impacto_financeiro": "2454285.00"
+    },
+    "2026-10": {
+      "linhas": 84454,
+      "consultas": 69790,
+      "no_shows": 9009,
+      "impacto_financeiro": "2581044.22"
+    },
+    "2026-11": {
+      "linhas": 81773,
+      "consultas": 67728,
+      "no_shows": 8755,
+      "impacto_financeiro": "2501280.80"
+    }
+  },
+  "sistema_c_regra_antiga": {
+    "linhas_c_na_trusted": 248336,
+    "com_alguma_data_trocada": 179612,
+    "consultas_que_mudariam_de_mes": 90086
+  }
+}>> eda262-g05-trusted-para-refined ({}): run jr_0b1a8033c54682ec10df35a58bf2710f0239f2369fdd4be212f6d8662282be39
+{
+    "estado": "SUCCEEDED",
+    "segundos": 92,
+    "dpu_segundos": 184.0,
+    "workers": 2,
+    "tipo": "G.1X"
+}
+{
+  "job": "eda262-g05-trusted-para-refined",
+  "run_id": "jr_0b1a8033c54682ec10df35a58bf2710f0239f2369fdd4be212f6d8662282be39",
+  "quando": "2026-11-30T00:19:38+00:00",
+  "linhas_lidas_da_trusted": 995007,
+  "consultas_com_resultado": 826791,
+  "tabelas": {
+    "no_show_mensal": {
+      "linhas": 7200,
+      "consultas": 826791,
+      "no_shows": 109873,
+      "impacto_financeiro": "31459799.07",
+      "colunas": [
+        "unidade_id",
+        "especialidade",
+        "faixa_etaria",
+        "sexo",
+        "total_consultas",
+        "total_no_shows",
+        "impacto_financeiro",
+        "ano",
+        "mes"
+      ]
+    },
+    "no_show_comportamento_mensal": {
+      "linhas": 1075,
+      "consultas": 826791,
+      "no_shows": 109873,
+      "impacto_financeiro": "31459799.07",
+      "colunas": [
+        "canal_agendamento",
+        "faixa_antecedencia",
+        "faixa_reincidencia",
+        "total_consultas",
+        "total_no_shows",
+        "impacto_financeiro",
+        "ano",
+        "mes"
+      ]
+    }
+  },
+  "taxa_por_reincidencia": {
+    "0": {
+      "consultas": 667693,
+      "no_shows": 85654,
+      "taxa_no_show_pct": 12.8284
+    },
+    "1": {
+      "consultas": 133745,
+      "no_shows": 19728,
+      "taxa_no_show_pct": 14.7505
+    },
+    "2": {
+      "consultas": 21626,
+      "no_shows": 3752,
+      "taxa_no_show_pct": 17.3495
+    },
+    "3+": {
+      "consultas": 3727,
+      "no_shows": 739,
+      "taxa_no_show_pct": 19.8283
+    }
+  },
+  "colunas_por_paciente_na_refined": []
+}>> pronto: MESES=2026-06
+>> eda262-g05-raw-para-trusted ({"--MESES":"2026-06"}): run jr_7f7be66d0bef769c3b736f6ffbca2d3a93cb3f6e3900ae3b6c92e03cfcff6667
+{
+    "estado": "SUCCEEDED",
+    "segundos": 204,
+    "dpu_segundos": 408.0,
+    "workers": 2,
+    "tipo": "G.1X"
+}
+{
+  "job": "eda262-g05-raw-para-trusted",
+  "run_id": "jr_7f7be66d0bef769c3b736f6ffbca2d3a93cb3f6e3900ae3b6c92e03cfcff6667",
+  "quando": "2026-11-30T00:25:49+00:00",
+  "meses": "2026-06",
+  "periodo": [
+    "2025-12-01",
+    "2026-11-30"
+  ],
+  "regra_dedup": "dt desc, arquivo desc",
+  "linhas_lidas_da_raw": 1101161,
+  "linhas_por_sistema": {
+    "a": 440612,
+    "b": 385147,
+    "c": 275402
+  },
+  "agendamentos_distintos": 1000000,
+  "duplicatas_removidas": 101161,
+  "duplicatas_conteudo_diferente": 99291,
+  "quarentena_por_motivo": {
+    "data_invalida": 1642,
+    "valor_invalido": 1672,
+    "status_desconhecido": 1629,
+    "sexo_desconhecido": 0,
+    "canal_desconhecido": 0,
+    "especialidade_desconhecida": 0,
+    "unidade_desconhecida": 0,
+    "antecedencia_negativa": 0,
+    "marcacao_posterior_a_consulta": 0,
+    "consulta_fora_do_periodo": 0,
+    "valor_fora_da_faixa": 0,
+    "idade_implausivel": 50
+  },
+  "quarentena_total": 4993,
+  "trusted_validas_na_raw": 995007,
+  "linhas_gravadas_neste_run": 81767,
+  "linhas_na_tabela": 995007,
+  "agendamentos_distintos_na_tabela": 995007,
+  "por_mes": {
+    "2025-12": {
+      "linhas": 84801,
+      "consultas": 73032,
+      "no_shows": 11933,
+      "impacto_financeiro": "3413332.37"
+    },
+    "2026-01": {
+      "linhas": 84442,
+      "consultas": 69343,
+      "no_shows": 8498,
+      "impacto_financeiro": "2437272.55"
+    },
+    "2026-02": {
+      "linhas": 76195,
+      "consultas": 62542,
+      "no_shows": 7788,
+      "impacto_financeiro": "2223993.11"
+    },
+    "2026-03": {
+      "linhas": 84191,
+      "consultas": 69118,
+      "no_shows": 8647,
+      "impacto_financeiro": "2465483.78"
+    },
+    "2026-04": {
+      "linhas": 82014,
+      "consultas": 67629,
+      "no_shows": 8358,
+      "impacto_financeiro": "2389319.85"
+    },
+    "2026-05": {
+      "linhas": 85072,
+      "consultas": 70238,
+      "no_shows": 8822,
+      "impacto_financeiro": "2524110.00"
+    },
+    "2026-06": {
+      "linhas": 81767,
+      "consultas": 67284,
+      "no_shows": 8484,
+      "impacto_financeiro": "2437069.03"
+    },
+    "2026-07": {
+      "linhas": 84172,
+      "consultas": 72839,
+      "no_shows": 12166,
+      "impacto_financeiro": "3488680.89"
+    },
+    "2026-08": {
+      "linhas": 84796,
+      "consultas": 69987,
+      "no_shows": 8861,
+      "impacto_financeiro": "2543927.47"
+    },
+    "2026-09": {
+      "linhas": 81330,
+      "consultas": 67261,
+      "no_shows": 8552,
+      "impacto_financeiro": "2454285.00"
+    },
+    "2026-10": {
+      "linhas": 84454,
+      "consultas": 69790,
+      "no_shows": 9009,
+      "impacto_financeiro": "2581044.22"
+    },
+    "2026-11": {
+      "linhas": 81773,
+      "consultas": 67728,
+      "no_shows": 8755,
+      "impacto_financeiro": "2501280.80"
+    }
+  },
+  "sistema_c_regra_antiga": {
+    "linhas_c_na_trusted": 248336,
+    "com_alguma_data_trocada": 179612,
+    "consultas_que_mudariam_de_mes": 90086
+  }
+}>> eda262-g05-trusted-para-refined ({}): run jr_beb06d01bc0c5c71e402b116ce5fb184a9066f938326db690a49a9cd0764df63
+{
+    "estado": "SUCCEEDED",
+    "segundos": 74,
+    "dpu_segundos": 148.0,
+    "workers": 2,
+    "tipo": "G.1X"
+}
+{
+  "job": "eda262-g05-trusted-para-refined",
+  "run_id": "jr_beb06d01bc0c5c71e402b116ce5fb184a9066f938326db690a49a9cd0764df63",
+  "quando": "2026-11-30T00:27:14+00:00",
+  "linhas_lidas_da_trusted": 995007,
+  "consultas_com_resultado": 826791,
+  "tabelas": {
+    "no_show_mensal": {
+      "linhas": 7200,
+      "consultas": 826791,
+      "no_shows": 109873,
+      "impacto_financeiro": "31459799.07",
+      "colunas": [
+        "unidade_id",
+        "especialidade",
+        "faixa_etaria",
+        "sexo",
+        "total_consultas",
+        "total_no_shows",
+        "impacto_financeiro",
+        "ano",
+        "mes"
+      ]
+    },
+    "no_show_comportamento_mensal": {
+      "linhas": 1075,
+      "consultas": 826791,
+      "no_shows": 109873,
+      "impacto_financeiro": "31459799.07",
+      "colunas": [
+        "canal_agendamento",
+        "faixa_antecedencia",
+        "faixa_reincidencia",
+        "total_consultas",
+        "total_no_shows",
+        "impacto_financeiro",
+        "ano",
+        "mes"
+      ]
+    }
+  },
+  "taxa_por_reincidencia": {
+    "0": {
+      "consultas": 667693,
+      "no_shows": 85654,
+      "taxa_no_show_pct": 12.8284
+    },
+    "1": {
+      "consultas": 133745,
+      "no_shows": 19728,
+      "taxa_no_show_pct": 14.7505
+    },
+    "2": {
+      "consultas": 21626,
+      "no_shows": 3752,
+      "taxa_no_show_pct": 17.3495
+    },
+    "3+": {
+      "consultas": 3727,
+      "no_shows": 739,
+      "taxa_no_show_pct": 19.8283
+    }
+  },
+  "colunas_por_paciente_na_refined": []
+}>> pronto: MESES=2026-06
+>> eda262-g05-raw-para-trusted ({"--MESES":"todos"}): run jr_5b1fef9abffc564bdfc911ec2e1468332c32169c3956190b59ffa7de22799db8
+{
+    "estado": "SUCCEEDED",
+    "segundos": 205,
+    "dpu_segundos": 410.0,
+    "workers": 2,
+    "tipo": "G.1X"
+}
+{
+  "job": "eda262-g05-raw-para-trusted",
+  "run_id": "jr_5b1fef9abffc564bdfc911ec2e1468332c32169c3956190b59ffa7de22799db8",
+  "quando": "2026-11-30T00:33:17+00:00",
+  "meses": "todos",
+  "periodo": [
+    "2025-12-01",
+    "2026-11-30"
+  ],
+  "regra_dedup": "dt desc, arquivo desc",
+  "linhas_lidas_da_raw": 1101161,
+  "linhas_por_sistema": {
+    "a": 440612,
+    "b": 385147,
+    "c": 275402
+  },
+  "agendamentos_distintos": 1000000,
+  "duplicatas_removidas": 101161,
+  "duplicatas_conteudo_diferente": 99291,
+  "quarentena_por_motivo": {
+    "data_invalida": 1642,
+    "valor_invalido": 1672,
+    "status_desconhecido": 1629,
+    "sexo_desconhecido": 0,
+    "canal_desconhecido": 0,
+    "especialidade_desconhecida": 0,
+    "unidade_desconhecida": 0,
+    "antecedencia_negativa": 0,
+    "marcacao_posterior_a_consulta": 0,
+    "consulta_fora_do_periodo": 0,
+    "valor_fora_da_faixa": 0,
+    "idade_implausivel": 50
+  },
+  "quarentena_total": 4993,
+  "trusted_validas_na_raw": 995007,
+  "linhas_gravadas_neste_run": 995007,
+  "linhas_na_tabela": 995007,
+  "agendamentos_distintos_na_tabela": 995007,
+  "por_mes": {
+    "2025-12": {
+      "linhas": 84801,
+      "consultas": 73032,
+      "no_shows": 11933,
+      "impacto_financeiro": "3413332.37"
+    },
+    "2026-01": {
+      "linhas": 84442,
+      "consultas": 69343,
+      "no_shows": 8498,
+      "impacto_financeiro": "2437272.55"
+    },
+    "2026-02": {
+      "linhas": 76195,
+      "consultas": 62542,
+      "no_shows": 7788,
+      "impacto_financeiro": "2223993.11"
+    },
+    "2026-03": {
+      "linhas": 84191,
+      "consultas": 69118,
+      "no_shows": 8647,
+      "impacto_financeiro": "2465483.78"
+    },
+    "2026-04": {
+      "linhas": 82014,
+      "consultas": 67629,
+      "no_shows": 8358,
+      "impacto_financeiro": "2389319.85"
+    },
+    "2026-05": {
+      "linhas": 85072,
+      "consultas": 70238,
+      "no_shows": 8822,
+      "impacto_financeiro": "2524110.00"
+    },
+    "2026-06": {
+      "linhas": 81767,
+      "consultas": 67284,
+      "no_shows": 8484,
+      "impacto_financeiro": "2437069.03"
+    },
+    "2026-07": {
+      "linhas": 84172,
+      "consultas": 72839,
+      "no_shows": 12166,
+      "impacto_financeiro": "3488680.89"
+    },
+    "2026-08": {
+      "linhas": 84796,
+      "consultas": 69987,
+      "no_shows": 8861,
+      "impacto_financeiro": "2543927.47"
+    },
+    "2026-09": {
+      "linhas": 81330,
+      "consultas": 67261,
+      "no_shows": 8552,
+      "impacto_financeiro": "2454285.00"
+    },
+    "2026-10": {
+      "linhas": 84454,
+      "consultas": 69790,
+      "no_shows": 9009,
+      "impacto_financeiro": "2581044.22"
+    },
+    "2026-11": {
+      "linhas": 81773,
+      "consultas": 67728,
+      "no_shows": 8755,
+      "impacto_financeiro": "2501280.80"
+    }
+  },
+  "sistema_c_regra_antiga": {
+    "linhas_c_na_trusted": 248336,
+    "com_alguma_data_trocada": 179612,
+    "consultas_que_mudariam_de_mes": 90086
+  }
+}>> eda262-g05-trusted-para-refined ({}): run jr_5762cd6ea3102e0f83b9c4a0a1d33f5c6fee3e8e64f7f9593048cf766cd2f214
+{
+    "estado": "SUCCEEDED",
+    "segundos": 80,
+    "dpu_segundos": 160.0,
+    "workers": 2,
+    "tipo": "G.1X"
+}
+{
+  "job": "eda262-g05-trusted-para-refined",
+  "run_id": "jr_5762cd6ea3102e0f83b9c4a0a1d33f5c6fee3e8e64f7f9593048cf766cd2f214",
+  "quando": "2026-11-30T00:34:44+00:00",
+  "linhas_lidas_da_trusted": 995007,
+  "consultas_com_resultado": 826791,
+  "tabelas": {
+    "no_show_mensal": {
+      "linhas": 7200,
+      "consultas": 826791,
+      "no_shows": 109873,
+      "impacto_financeiro": "31459799.07",
+      "colunas": [
+        "unidade_id",
+        "especialidade",
+        "faixa_etaria",
+        "sexo",
+        "total_consultas",
+        "total_no_shows",
+        "impacto_financeiro",
+        "ano",
+        "mes"
+      ]
+    },
+    "no_show_comportamento_mensal": {
+      "linhas": 1075,
+      "consultas": 826791,
+      "no_shows": 109873,
+      "impacto_financeiro": "31459799.07",
+      "colunas": [
+        "canal_agendamento",
+        "faixa_antecedencia",
+        "faixa_reincidencia",
+        "total_consultas",
+        "total_no_shows",
+        "impacto_financeiro",
+        "ano",
+        "mes"
+      ]
+    }
+  },
+  "taxa_por_reincidencia": {
+    "0": {
+      "consultas": 667693,
+      "no_shows": 85654,
+      "taxa_no_show_pct": 12.8284
+    },
+    "1": {
+      "consultas": 133745,
+      "no_shows": 19728,
+      "taxa_no_show_pct": 14.7505
+    },
+    "2": {
+      "consultas": 21626,
+      "no_shows": 3752,
+      "taxa_no_show_pct": 17.3495
+    },
+    "3+": {
+      "consultas": 3727,
+      "no_shows": 739,
+      "taxa_no_show_pct": 19.8283
+    }
+  },
+  "colunas_por_paciente_na_refined": []
+}>> pronto: MESES=todos

@@ -33,7 +33,7 @@ import regras as R
 
 args = getResolvedOptions(sys.argv, ["BUCKET_RAW", "BUCKET_TRUSTED", "BUCKET_PIPELINE",
                                      "MESES", "PERIODO_INICIO", "PERIODO_FIM"])
-RUN_ID = getResolvedOptions(sys.argv, ["JOB_RUN_ID"])["JOB_RUN_ID"] if "--JOB_RUN_ID" in sys.argv else "local"
+RUN_ID = args.get("JOB_RUN_ID", "local")   # o Glue já reserva --JOB_RUN_ID e o devolve no mesmo dicionário
 MESES = args["MESES"].strip()
 INICIO = date.fromisoformat(args["PERIODO_INICIO"])
 FIM = date.fromisoformat(args["PERIODO_FIM"])

@@ -28,7 +28,7 @@ from pyspark.sql import types as T
 import regras as R
 
 args = getResolvedOptions(sys.argv, ["BUCKET_TRUSTED", "BUCKET_REFINED", "BUCKET_PIPELINE"])
-RUN_ID = getResolvedOptions(sys.argv, ["JOB_RUN_ID"])["JOB_RUN_ID"] if "--JOB_RUN_ID" in sys.argv else "local"
+RUN_ID = args.get("JOB_RUN_ID", "local")   # o Glue já reserva --JOB_RUN_ID e o devolve no mesmo dicionário
 ORIGEM = f"s3://{args['BUCKET_TRUSTED']}/agendamentos/"
 DESTINO = f"s3://{args['BUCKET_REFINED']}/"
 

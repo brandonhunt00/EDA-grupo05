@@ -29,7 +29,9 @@ esac
 [[ -d "$ORIGEM/agendamentos" ]] || { echo "não achei $ORIGEM/agendamentos: rode python3 $AQUI/gerar_raw.py antes" >&2; exit 2; }
 [[ -f "$REL" ]] || { echo "não achei $REL" >&2; exit 2; }
 
-BUCKET="$(terraform -chdir="$TF" output -raw bucket_raw 2>/dev/null)" \
+# terraform com as credenciais da sessão corrente (funciona também com `aws login`, que o terraform não lê).
+tf() { ( eval "$(aws configure export-credentials --format env 2>/dev/null)"; terraform "$@" ); }
+BUCKET="$(tf -chdir="$TF" output -raw bucket_raw 2>/dev/null)" \
   || { echo "sem o output bucket_raw: rode terraform apply em $TF antes" >&2; exit 2; }
 
 # Linhas no disco (sem cabeçalho) x o que o gabarito espera para este modo.

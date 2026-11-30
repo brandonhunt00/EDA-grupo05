@@ -468,7 +468,7 @@ O modo normal assume cada perfil como no LAB06, imprime `PASSA`/`FALHA` com peso
 | 4 | [R] | Existem os 3 databases `eda262_g05_clinica_*`, 3 tabelas raw só com `string` e a trusted e as 2 refined em Parquet com projeção `ano`/`mes` (2025-2026); a raw com projeção `dt` de 2025-10-01 a 2026-12-01 |
 | 5 | [R] | Não há Crawler nos databases nem `aws_glue_crawler` no IaC |
 | 6 | [R] | Contagens da raw iguais ao gabarito: linhas = distintos + reenvios + pré-exportações (1.101.161 com o lote) |
-| 7 | [R] | Grão da trusted: `count(*)` = `count(DISTINCT agendamento_id)` = `trusted.linhas` do gabarito (995.007 sem o lote; com o lote, o mesmo número, porque o lote só tira linhas da carga normal) |
+| 7 | [R] | Grão da trusted: `count(*)` = `count(DISTINCT agendamento_id)` = `trusted.linhas` do gabarito: 995.007 com o lote; antes dele, 992.276 (= 995.007 − 2.731, porque o lote tira esses agendamentos inteiros da carga normal) |
 | 8 | [L] | **Domínio fechado** na trusted: status, sexo, canal e especialidade só com os valores canônicos; `unidade_id` de U001 a U010; `faixa_etaria` no conjunto de 6 faixas |
 | 9 | [L] | **Checagem de faixa** na trusted, por Athena, com 0 violações em cada regra: `dias_antecedencia ≥ 0`; `data_agendamento ≤ data_consulta`; `data_consulta` entre 2025-12-01 e 2026-11-30; `valor_consulta` dentro da faixa da especialidade; idade (pela faixa etária) plausível; nenhuma `data_consulta` nula |
 | 10 | [L] | O relatório do job raw → trusted traz a contagem de **cada** regra de faixa e de domínio, inclusive as que deram zero, e ela é igual ao gabarito: 1.642 `data_invalida`, 1.672 `valor_invalido`, 1.629 `status_desconhecido`, 50 `idade_implausivel` e 0 nas demais |
