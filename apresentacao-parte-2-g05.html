@@ -103,7 +103,7 @@ button{border:0;background:var(--ink);color:#fff;padding:9px 13px;font-weight:70
 <div class="node">refined<small>2 tabelas Parquet<br>138 KB</small></div>
 </div>
 <div class="grid three">
-<div class="card"><h3>Terraform</h3><ul><li>3 módulos, 59 recursos</li><li>schema declarado, sem Crawler</li></ul></div>
+<div class="card"><h3>Terraform</h3><ul><li>3 módulos, 63 recursos</li><li>schema declarado, sem Crawler</li></ul></div>
 <div class="card"><h3>Backend</h3><ul><li>S3 + lock DynamoDB</li><li>workspace dev</li></ul></div>
 <div class="card"><h3>Lake Formation</h3><ul><li>3 buckets registrados</li><li>3 perfis, permissão por camada</li></ul></div>
 </div>
@@ -122,7 +122,7 @@ button{border:0;background:var(--ink);color:#fff;padding:9px 13px;font-weight:70
 </table>
 <div class="grid two" style="margin-top:20px">
 <div class="card accent"><h3>LGPD</h3><p>Dado de saúde é sensível. O paciente_id sai da analista e a refined só tem agregados.</p></div>
-<div class="card"><h3>Sem atalho</h3><p>S3 direto recusado para os três perfis. IAMAllowedPrincipals: 0 permissões nos nossos 9 recursos.</p></div>
+<div class="card"><h3>Sem atalho</h3><p>S3 direto recusado para os três perfis; um workgroup por perfil, e o gestor não lê o resultado da engenharia.</p></div>
 </div>
 </div><div class="footer"><span>evidencias/parte-2/lake-formation.txt</span><span>04 / 12</span></div>
 </section>
@@ -132,10 +132,10 @@ button{border:0;background:var(--ink);color:#fff;padding:9px 13px;font-weight:70
 <div class="eyebrow">04 · Demonstração · apply e aceite</div>
 <h2>Sobe do zero só com o README</h2>
 <div class="kpis">
-<div class="kpi"><div class="big o">59</div><div class="sub">recursos criados pelo apply</div></div>
+<div class="kpi"><div class="big o">63</div><div class="sub">recursos criados pelo apply</div></div>
 <div class="kpi"><div class="big" style="font-size:34px">No changes</div><div class="sub">plan logo depois do apply</div></div>
 <div class="kpi"><div class="big o">27 / 27</div><div class="sub">critérios de requisito e de lição em PASSA</div></div>
-<div class="kpi"><div class="big">5 / 5</div><div class="sub">extras em PASSA</div></div>
+<div class="kpi"><div class="big">6 / 6</div><div class="sub">extras em PASSA</div></div>
 </div>
 <div class="code" style="margin-top:22px">./bootstrap-backend.sh  ·  ./bootstrap-lakeformation.sh  ·  terraform init  ·  workspace dev  ·  apply
 dados/carregar-raw.sh  ·  rodar-job.sh  ·  carregar-raw.sh atrasado  ·  rodar-job.sh MESES=2026-06
@@ -180,7 +180,7 @@ verificacao/verifica.sh   →   uma linha por critério, PASSA ou FALHA, com o n
 <div class="eyebrow">07 · Demonstração · destroy</div>
 <h2>Destroy sem órfão, conferido por nome e por tag</h2>
 <div class="kpis">
-<div class="kpi"><div class="big o">59</div><div class="sub">recursos destruídos</div></div>
+<div class="kpi"><div class="big o">63</div><div class="sub">recursos destruídos</div></div>
 <div class="kpi"><div class="big">7 / 7</div><div class="sub">critérios do --pos-destroy em PASSA</div></div>
 <div class="kpi"><div class="big">0</div><div class="sub">buckets, databases, papéis e permissões LF nossos</div></div>
 <div class="kpi"><div class="big">2</div><div class="sub">recursos com as tags depois: só o backend</div></div>

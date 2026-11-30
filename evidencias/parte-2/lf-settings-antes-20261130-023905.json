@@ -1,0 +1,19 @@
+{
+    "DataLakeSettings": {
+        "DataLakeAdmins": [
+            {
+                "DataLakePrincipalIdentifier": "arn:aws:iam::<account_id>:user/eda-grupo05"
+            }
+        ],
+        "ReadOnlyAdmins": [],
+        "CreateDatabaseDefaultPermissions": [],
+        "CreateTableDefaultPermissions": [],
+        "Parameters": {
+            "CROSS_ACCOUNT_VERSION": "1",
+            "SET_CONTEXT": "TRUE"
+        },
+        "TrustedResourceOwners": [],
+        "AllowExternalDataFiltering": false,
+        "ExternalDataFilteringAllowList": []
+    }
+}

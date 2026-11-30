@@ -49,6 +49,7 @@ rodar() {   # $1 = job, $2 = argumentos JSON, $3 = relatório
     --query 'JobRun.{estado:JobRunState,segundos:ExecutionTime,dpu_segundos:DPUSeconds,workers:NumberOfWorkers,tipo:WorkerType}' \
     --output json
   aws s3 cp "s3://$PIPE/relatorios/execucoes/$relatorio-$id.json" -
+  echo
 }
 
 rodar "$JOB_T" "{\"--MESES\":\"$MESES\"}" raw-para-trusted

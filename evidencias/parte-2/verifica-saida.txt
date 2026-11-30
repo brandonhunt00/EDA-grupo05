@@ -1,9 +1,9 @@
-verifica.sh (rapido)  2026-11-29 23:32 -03  conta <conta>  quem roda arn:aws:iam::<conta>:user/eda-grupo05
+verifica.sh (completo)  2026-11-29 23:55 -03  conta <conta>  quem roda arn:aws:iam::<conta>:user/eda-grupo05
 estado da raw: com o lote atrasado (agendamentos/sistema=b/dt=2026-07-15/parte-0002-atrasado.csv); meta=524288 bytes; teto=67108864 bytes
 
 == requisitos [R] e lições da AV1 [L]
 PASSA  [R] 1   Backend S3 com lock DynamoDB, state remoto existe, workspace dev (eliminatório)
-       backend=s3 bucket=eda262-g05-tfstate (versionamento Enabled), lock=eda262-g05-tflock (ACTIVE), state=env:/dev/parte-2/terraform.tfstate (129721 bytes), workspace=dev
+       backend=s3 bucket=eda262-g05-tfstate (versionamento Enabled), lock=eda262-g05-tflock (ACTIVE), state=env:/dev/parte-2/terraform.tfstate (127790 bytes), workspace=dev
 PASSA  [R] 2   Os 5 buckets existem com public access block
        5 de 5 buckets com public access block completo: eda262-g05-lake-raw, eda262-g05-lake-trusted, eda262-g05-lake-refined, eda262-g05-athena-results, eda262-g05-pipeline
 PASSA  [R] 3   As três tags em todo recurso que aceita tag (lista explícita)
@@ -15,25 +15,25 @@ PASSA  [R] 5   Nenhum Crawler; nenhum aws_glue_crawler nem aws_lakeformation_dat
 PASSA  [R] 6   Contagens da raw iguais ao gabarito (Athena, por sistema)
        raw por Athena: sistema_a=440612 (gabarito 440612) sistema_b=385147 (gabarito 385147) sistema_c=275402 (gabarito 275402); total 1101161 (gabarito 1101161 = distintos + reenvios + pré-exportações, com o lote)
 PASSA  [R] 7   Grão da trusted: count(*) = distintos = gabarito
-       count(*)=995007, distintos=995007, gabarito=995007 (com o lote); QueryExecutionId f8c8c27d-f3e6-4402-81ba-bc3fb1bae720, 4495150 bytes
+       count(*)=995007, distintos=995007, gabarito=995007 (com o lote); QueryExecutionId 26a16f8a-ea6a-4244-953c-b7873cb35bf6, 4495150 bytes
 PASSA  [L] 8   Domínio fechado na trusted
-       fora do domínio: status=0 sexo=0 canal=0 especialidade=0 unidade=0 faixa_etaria=0; QueryExecutionId f6a1fdc9-d5af-4e55-be27-79cd3c3a6c3a, 1979005 bytes
+       fora do domínio: status=0 sexo=0 canal=0 especialidade=0 unidade=0 faixa_etaria=0; QueryExecutionId e7760752-9fad-40e1-a0da-5c5cfea5898a, 1979005 bytes
 PASSA  [L] 9   Checagem de faixa na trusted: 0 violações em cada regra
-       violações: antecedência negativa=0, marcação depois da consulta=0, consulta fora de 2025-12-01..2026-11-30=0, valor fora da faixa=0, data ou valor nulo=0 (idade: faixa_etaria no critério 8); QueryExecutionId 12aeda8b-b52b-4c56-8b63-7ac03bf6a992, 5240309 bytes
+       violações: antecedência negativa=0, marcação depois da consulta=0, consulta fora de 2025-12-01..2026-11-30=0, valor fora da faixa=0, data ou valor nulo=0 (idade: faixa_etaria no critério 8); QueryExecutionId 73e60dbe-d328-4d4b-b5f6-14fb440e3c81, 5240309 bytes
 PASSA  [L] 10  Relatório do job com a contagem de cada regra, inclusive zero, igual ao gabarito
-       relatório raw-para-trusted (MESES=todos): 12 regras no relatório, 8 com zero; data_invalida=1642, valor_invalido=1672, status_desconhecido=1629, idade_implausivel=50
+       relatório raw-para-trusted (MESES=2026-06): 12 regras no relatório, 8 com zero; data_invalida=1642, valor_invalido=1672, status_desconhecido=1629, idade_implausivel=50
 PASSA  [L] 11  Contagem por ano e mês da trusted igual ao gabarito (a checagem que pegaria o erro da AV1)
-       12 meses × (linhas, consultas, no-shows, impacto) da trusted contra o gabarito (com o lote): 12 meses lidos, 0 diferente(s); QueryExecutionId 20d08259-386b-4695-810e-c7652b3e8046, 3554006 bytes
+       12 meses × (linhas, consultas, no-shows, impacto) da trusted contra o gabarito (com o lote): 12 meses lidos, 0 diferente(s); QueryExecutionId 09457d71-3bc7-4f38-8c45-8413995744a9, 3554006 bytes
 PASSA  [R] 12  Trusted com as 12 partições ano/mes, Parquet Snappy, no máximo 2 arquivos por pasta
        12 partições (ano=2025/mes=12 a ano=2026/mes=11), no máximo 1 arquivo(s) por pasta, 12 arquivos Parquet Snappy, 19786028 bytes
 PASSA  [R] 13  Reconciliação da no_show_mensal com a trusted, mês a mês
-       no_show_mensal contra a trusted: 12 de 12 meses iguais em consultas, no-shows e impacto (total 109873 no-shows, R$ 31459799.07); QueryExecutionId ff9ace85-4eeb-4b0d-aec7-e081a67aefc8, 3614268 bytes
+       no_show_mensal contra a trusted: 12 de 12 meses iguais em consultas, no-shows e impacto (total 109873 no-shows, R$ 31459799.07); QueryExecutionId 5885e224-9cfa-4bb7-a0f9-c1a781ae3fa0, 3614268 bytes
 PASSA  [R] 14  Nenhuma coluna por paciente na refined
        colunas da refined (Glue): ano canal_agendamento especialidade faixa_antecedencia faixa_etaria faixa_reincidencia impacto_financeiro mes sexo total_consultas total_no_shows unidade_id - colunas por paciente: nenhuma
 PASSA  [R] 15  Meta de custo: a pergunta de negócio na refined lê no máximo meta_custo_bytes e dá o total esperado
-       pergunta de negócio (parte-2/consultas/pergunta_principal.sql) como gestor: 60262 bytes, meta 524288 (11.49% da meta); 826791 consultas, 109873 no-shows, R$ 31459799.07 (gabarito 826791, 109873, R$ 31459799.07); QueryExecutionId 21c7c899-24d1-4289-a44f-d2cca591b935, 60262 bytes
+       pergunta de negócio (parte-2/consultas/pergunta_principal.sql) como gestor: 60262 bytes, meta 524288 (11.49% da meta); 826791 consultas, 109873 no-shows, R$ 31459799.07 (gabarito 826791, 109873, R$ 31459799.07); QueryExecutionId 571f9931-ec9a-47ed-a8dc-4e29bd110ae4, 60262 bytes
 PASSA  [R] 16  Teto do workgroup com enforce barra a consulta larga
-       workgroups eda262-g05-athena, eda262-g05-athena-analista, eda262-g05-athena-gestor: enforce=True, teto=67108864 (variável 67108864); a pergunta sobre a raw inteira foi cortada com 67108864 bytes lidos: Bytes scanned limit was exceeded; QueryExecutionId 357d3297-7414-4caf-a5eb-b9867a723ece, 67108864 bytes
+       workgroups eda262-g05-athena, eda262-g05-athena-analista, eda262-g05-athena-gestor: enforce=True, teto=67108864 (variável 67108864); a pergunta sobre a raw inteira foi cortada com 67108864 bytes lidos: Bytes scanned limit was exceeded; QueryExecutionId d80c27d2-bd77-45ce-8d2c-d9dcea8f2d97, 67108864 bytes
 PASSA  [R] 20  IAMAllowedPrincipals sem permissão nos nossos databases e tabelas
        permissões de IAM_ALLOWED_PRINCIPALS nos 3 databases e nas 6 tabelas: 0
 PASSA  [R] 21  Gestor: refined responde; trusted, raw e S3 direto recusados
@@ -42,12 +42,12 @@ PASSA  [R] 22  Analista: trusted e refined respondem; raw recusada
        analista: trusted responde 995007 linhas (gabarito 995007); refined responde 109873 no-shows (gabarito 109873); raw recusada ("Insufficient permissions to execute the query. Insufficient Lake Formation permi")
 PASSA  [R] 23  Engenharia: raw, trusted e refined respondem
        engenharia: raw.sistema_c=275402 linhas (gabarito 275402); trusted com paciente_id: 245386 pacientes distintos; refined.no_show_mensal=7200 linhas
-PULADO [R] 17  Idempotência: rodar os dois jobs de novo não muda linhas, somas nem arquivos
-       --rapido: este critério dispara jobs Glue; rode sem --rapido para prová-lo
-PULADO [R] 18  Backfill do mês do lote: só a partição dele muda, na quantidade do gabarito; repetir não muda nada
-       --rapido: este critério dispara jobs Glue; rode sem --rapido para prová-lo
-PULADO [R] 19  Zero divergências entre o estado do backfill e um MESES=todos completo
-       --rapido: este critério dispara jobs Glue; rode sem --rapido para prová-lo
+PASSA  [R] 17  Idempotência: rodar os dois jobs de novo não muda linhas, somas nem arquivos
+       antes: trusted [linhas distintos checksum] 995007 995007 43567087D157886A | no_show_mensal [linhas no_shows checksum] 7200 109873 1126AD7EF667205B | comportamento 1075 109873 F892A16554612D8E | arquivos trusted=12 refined=24 || depois de rodar os dois jobs de novo: trusted [linhas distintos checksum] 995007 995007 43567087D157886A | no_show_mensal [linhas no_shows checksum] 7200 109873 1126AD7EF667205B | comportamento 1075 109873 F892A16554612D8E | arquivos trusted=12 refined=24
+PASSA  [R] 18  Backfill de 2026-06: só a partição dele muda, na quantidade do gabarito; repetir não muda nada
+       ano=2026/mes=06: sem o lote 79036 (gabarito 79036) -> lote chega e backfill MESES=2026-06: 81767 (gabarito 81767), +2731 (lote: 2731); backfill repetido: 81767; as outras 11 partições com o mesmo ETag nos três runs: sim
+PASSA  [R] 19  Zero divergências entre o estado do backfill e um MESES=todos completo
+       depois do backfill: trusted [linhas distintos checksum] 995007 995007 43567087D157886A | no_show_mensal [linhas no_shows checksum] 7200 109873 1126AD7EF667205B | comportamento 1075 109873 F892A16554612D8E | arquivos trusted=12 refined=24 || depois de um MESES=todos completo: trusted [linhas distintos checksum] 995007 995007 43567087D157886A | no_show_mensal [linhas no_shows checksum] 7200 109873 1126AD7EF667205B | comportamento 1075 109873 F892A16554612D8E | arquivos trusted=12 refined=24
 PASSA  [L] 25  Nenhum plan, state nem backend.hcl versionado
        arquivos de plan, state ou backend.hcl versionados: nenhum
 PASSA  [L] 26  DECISOES.md sem pendências, com D01 a D26
@@ -65,13 +65,12 @@ PASSA  [E] E2  Quarentena com motivo: trusted + quarentena = distintos
 PASSA  [E] E3  Analista: SELECT paciente_id recusado
        analista: SELECT paciente_id recusado; SELECT * responde, sem a coluna
 PASSA  [E] E4  Reconciliação da no_show_comportamento_mensal com a trusted
-       no_show_comportamento_mensal contra a trusted: 12 de 12 meses iguais em consultas, no-shows e impacto (total 109873 no-shows, R$ 31459799.07); QueryExecutionId 85d4a0c3-5d8a-4af5-9162-43295c64774c, 3570016 bytes
+       no_show_comportamento_mensal contra a trusted: 12 de 12 meses iguais em consultas, no-shows e impacto (total 109873 no-shows, R$ 31459799.07); QueryExecutionId 110d34c8-2871-4361-b339-ba941b14d1cc, 3570016 bytes
 PASSA  [E] E5  Streams dos jobs no grupo de logs próprio
        streams no grupo eda262-g05-glue-jobs: 36
 PASSA  [E] E6  Um workgroup por perfil: o gestor não lê o resultado da engenharia nem usa o workgroup dela
-       o gestor baixar pelo S3 o resultado de uma consulta da engenharia (resultados/engenharia/eec1abf2-6126-40e4-9de6-ffd32480addb.csv): recusado; o gestor usar o workgroup eda262-g05-athena: recusado
+       o gestor baixar pelo S3 o resultado de uma consulta da engenharia (resultados/engenharia/be879d3a-48e1-4d03-a47f-bdfeb0614934.csv): recusado; o gestor usar o workgroup eda262-g05-athena: recusado
 
-RESULTADO: 24/24 critérios [R]/[L] em PASSA; extras 6/6
-AVISO: --rapido pulou os critérios 17, 18 e 19 (disparam jobs)
+RESULTADO: 27/27 critérios [R]/[L] em PASSA; extras 6/6
 saída gravada em evidencias/parte-2/verifica-saida.txt
 código de saída 0

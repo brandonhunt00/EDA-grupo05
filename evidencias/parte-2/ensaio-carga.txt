@@ -1,7 +1,6 @@
-# Ensaio de conta limpa (fase 4): carga, jobs, lote, backfill e verifica, seguindo o README, 29/11/2026 22:34 -03
+# Ensaio de conta limpa com o código final: carga, jobs, lote e backfill seguindo o README, 29/11/2026 23:42 -03
 # (gerar_raw.py não foi rodado de novo: a raw em disco é a da etapa 1, com o mesmo sha256 que o gerador produz)
 $ python3 parte-2/dados/conferir_raw.py
-PASSA  agendamentos por mês da consulta = gabarito
 
 tudo confere
 $ parte-2/dados/carregar-raw.sh
@@ -10,59 +9,24 @@ Total Objects: 1275
    Total Size: 145777146
 esperado: Total Objects: 1275 (sem o lote atrasado)
 $ parte-2/rodar-job.sh
->> eda262-g05-raw-para-trusted ({"--MESES":"todos"}): run jr_9ceea37b8d0091959c<conta>d7af1746f8389807de15ca4b896adc49dd
+>> eda262-g05-raw-para-trusted ({"--MESES":"todos"}): run jr_0866aa88b956c9f409e7920e82cefdba297bf72796bbb8e72c3b7edd8500d001
     "estado": "SUCCEEDED",
-    "segundos": 195,
+    "segundos": 187,
   "quarentena_total": 4993,
   "linhas_na_tabela": 992276,
-      "no_shows": 11933,
-      "no_shows": 8498,
-      "no_shows": 7788,
-      "no_shows": 8647,
-      "no_shows": 8358,
-      "no_shows": 8822,
-      "no_shows": 8205,
-      "no_shows": 12166,
-      "no_shows": 8861,
-      "no_shows": 8552,
-      "no_shows": 9009,
-      "no_shows": 8755,
     "estado": "SUCCEEDED",
-    "segundos": 78,
-      "no_shows": 109594,
-      "no_shows": 109594,
-      "no_shows": 85496,
-      "no_shows": 19639,
-      "no_shows": 3724,
-      "no_shows": 735,
+    "segundos": 68,
 $ parte-2/dados/carregar-raw.sh atrasado
 >> modo atrasado: 1 arquivo(s), 2731 linhas, para s3://eda262-g05-lake-raw/agendamentos/
 Total Objects: 1276
    Total Size: 146145286
 esperado: o total anterior + 1 objeto (o lote em agendamentos/sistema=b/dt=2026-07-15/parte-0002-atrasado.csv)
 $ parte-2/rodar-job.sh MESES=2026-06
->> eda262-g05-raw-para-trusted ({"--MESES":"2026-06"}): run jr_a265e19d971d1aaf667930d3c0e5a6efb112394614db042e3e0d5e9526c0f4be
+>> eda262-g05-raw-para-trusted ({"--MESES":"2026-06"}): run jr_11e5f5641b8bd5b19112fae5f899707b1e1c23462dccda8769790d3fc58bb566
     "estado": "SUCCEEDED",
-    "segundos": 181,
+    "segundos": 167,
   "linhas_gravadas_neste_run": 81767,
   "linhas_na_tabela": 995007,
-      "no_shows": 11933,
-      "no_shows": 8498,
-      "no_shows": 7788,
-      "no_shows": 8647,
-      "no_shows": 8358,
-      "no_shows": 8822,
-      "no_shows": 8484,
-      "no_shows": 12166,
-      "no_shows": 8861,
-      "no_shows": 8552,
-      "no_shows": 9009,
-      "no_shows": 8755,
     "estado": "SUCCEEDED",
-    "segundos": 81,
-      "no_shows": 109873,
-      "no_shows": 109873,
-      "no_shows": 85654,
-      "no_shows": 19728,
-      "no_shows": 3752,
-      "no_shows": 739,
+    "segundos": 73,
+# Observação: a linha '>> pronto: MESES=2026-06' não aparece acima porque o rodar-job.sh, nesta execução, colava a mensagem final no fim do JSON do relatório (corrigido depois com um echo). Os dois runs do backfill terminaram SUCCEEDED.

@@ -1,4 +1,4 @@
-verifica.sh --pos-destroy  2026-11-29 22:30 -03  conta <conta>  quem roda arn:aws:iam::<conta>:user/eda-grupo05
+verifica.sh --pos-destroy  2026-11-29 23:38 -03  conta <conta>  quem roda arn:aws:iam::<conta>:user/eda-grupo05
 
 == requisitos
 PASSA  [R] P1  Nenhum dos 5 buckets eda262-g05-*

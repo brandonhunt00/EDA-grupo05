@@ -12,14 +12,15 @@ recomputação total.
 
 | Medida | Valor | Origem |
 |---|---|---|
-| Recursos que aceitam tag / não aceitam | 21 / 38 dos 59; com o bucket de state e a tabela de lock, 23 recursos na lista do critério 3 | `PLANO-PARTE-2.md`, seção 15; `verifica-saida.txt`, critério 3 |
-| Recursos criados pelo `terraform apply` | 59 (5 buckets, 5 public access blocks, 3 databases, 6 tabelas, 2 jobs, 3 scripts no S3, 5 papéis, 1 política gerenciada, 2 políticas inline, 4 anexos, 3 registros LF, 17 permissões LF, 1 workgroup, 1 grupo de logs, 1 `terraform_data`) | `apply.txt` |
+| Recursos que aceitam tag / não aceitam | 25 / 38 dos 63; com o bucket de state e a tabela de lock, 27 recursos na lista do critério 3 | `PLANO-PARTE-2.md`, seção 15; `verifica-saida.txt`, critério 3 |
+| Recursos criados pelo `terraform apply` (código final) | 63: 5 buckets, 5 public access blocks, 3 databases, 6 tabelas, 2 jobs, 3 scripts no S3, 5 papéis, 3 políticas de consumo (uma por perfil), 2 políticas inline, 4 anexos, 3 registros LF, 17 permissões LF, 3 workgroups (um por perfil), 1 grupo de logs, 1 `terraform_data`. Antes do extra 7 eram 59 | `ensaio-deploy.txt`; primeiro apply em `apply.txt` |
 | `terraform plan` depois do apply | `No changes` (código 0) | `verifica-saida.txt`, critério 27 |
 | Configuração do Lake Formation, antes → depois do bootstrap | `DataLakeAdmins` 0 → 1; nenhum outro campo mudou | `lf-settings-antes-20261129-231736.json`, `lf-settings-depois-20261129-231736.json` |
 | `IAMAllowedPrincipals` nos 3 databases e 6 tabelas | 0 permissões (o apply revogou: "nada a revogar" nesta conta) | `apply.txt`; `verifica-saida.txt`, critério 20 |
 | Teste manual da revogação (extra 2) | grant manual de `ALL` a `IAM_ALLOWED_PRINCIPALS` em `trusted.agendamentos` → a analista lê `paciente_id` (`cf245637…`); o plan comum acusa 2 permissões a recriar (código 2); `apply -replace` revoga ("revogado (ALL)") → a analista é recusada de novo (`b7b09b09…`); plan `No changes` (código 0) | `teste-iam-allowed.txt` |
 | Crawlers nossos | 0 | `verifica-saida.txt`, critério 5 |
-| Teto do workgroup | 67.108.864 bytes, `enforce = true` | `verifica-saida.txt`, critério 16 |
+| Teto dos workgroups | 67.108.864 bytes, `enforce = true` nos 3 workgroups | `verifica-saida.txt`, critério 16 |
+| Resultados do Athena por perfil (extra 7) | o gestor é recusado ao baixar pelo S3 o resultado de uma consulta da engenharia e ao usar o workgroup `eda262-g05-athena` | `verifica-saida.txt`, extra E6 |
 
 ## 2. Dados e gabarito
 
@@ -41,7 +42,7 @@ recomputação total.
 | Duplicatas removidas | 101.161 (gabarito 101.161) | `carga-jobs.txt` (`jr_f796c33b…`) |
 | Duplicatas de conteúdo diferente | 99.291 (gabarito 99.291) | idem |
 | Regressões de status pelo reenvio | 9 | **gabarito** (o job não as distingue) |
-| Quarentena por motivo | `data_invalida` 1.642, `valor_invalido` 1.672, `status_desconhecido` 1.629, `idade_implausivel` 50; as outras 8 regras com 0; total 4.993 | idem; `verifica-saida.txt`, critério 10 |
+| Quarentena por motivo | `data_invalida` 1.642, `valor_invalido` 1.672, `status_desconhecido` 1.629 (as 4.943 plantadas), `idade_implausivel` 50; as outras 8 regras com 0; total 4.993 | idem; `verifica-saida.txt`, critério 10 |
 | Agendamentos com pré-exportação válida que foram para a quarentena | 530 | **gabarito** |
 | Linhas do sistema C na trusted que a regra antiga (dd/MM antes de MM/dd) leria com alguma data trocada | 179.612 de 248.336 | `carga-jobs.txt` (`sistema_c_regra_antiga`) |
 | Delas, com a data da consulta trocada (mudaria o mês) | 90.086 | idem |
@@ -61,11 +62,11 @@ Trusted por mês (com o lote), linhas: 2025-12 84.801; 2026-01 84.442; 02 76.195
 
 | Camada | Arquivos | Bytes | Origem |
 |---|---|---|---|
-| raw (CSV) | 1.276 | 146.145.286 | `s3api list-objects-v2`, 29/11 |
-| trusted (Parquet Snappy) | 12, um por partição | 19.786.028 (13,5% da raw) | idem |
+| raw (CSV) | 1.276 | 146.145.286 (146,1 MB) | `s3api list-objects-v2`, 29/11 |
+| trusted (Parquet Snappy) | 12, um por partição | 19.786.028 (19,8 MB; 13,5% da raw) | idem |
 | quarentena (Parquet) | 1 | 197.353 | idem |
 | refined `no_show_mensal` | 12 | 97.951 | idem |
-| refined `no_show_comportamento_mensal` | 12 | 40.235 | idem |
+| refined `no_show_comportamento_mensal` | 12 | 40.235 (as duas tabelas da refined somam 138.186 bytes, 138 KB) | idem |
 
 Linhas da refined: `no_show_mensal` 7.200 (= 10 unidades × 5 especialidades × 6 faixas × 2 sexos × 12
 meses); `no_show_comportamento_mensal` 1.075 (de 1.152 combinações possíveis) (`backfill.txt`).
@@ -97,7 +98,7 @@ meses); `no_show_comportamento_mensal` 1.075 (de 1.152 combinações possíveis)
 |---|---|---|
 | Meta da pergunta de negócio | 524.288 bytes (declarada em 28/11/2026 16:25, antes de medir) | `PLANO-PARTE-2.md`, escolha 32 |
 | Bytes lidos pela pergunta na refined (gestor) | 60.262 bytes = 11,49% da meta; folga de 464.026 bytes | `pergunta-negocio.txt` (`9231ed5a…`) |
-| Custo a US$ 5/TB | US$ 0,000000274 pelos bytes; US$ 0,0000477 faturado (mínimo de 10 MB por consulta) | idem |
+| Custo a US$ 5/TB | US$ 0,000000274 pelos bytes; US$ 0,0000477 (cerca de US$ 0,00005) faturado, com o mínimo de 10 MB por consulta | idem |
 | A mesma pergunta na trusted | 3.554.006 bytes, mesmo resultado nos 12 meses | `comparacoes.txt` (`1f5df514…`) |
 | A mesma pergunta na raw | cortada pelo teto: "Bytes scanned limit was exceeded" com 67.108.864 bytes lidos | `comparacoes.txt` (`4e79bed1…`) |
 | Um mês na trusted, filtro por partição × por `data_consulta` | 293.057 × 293.777 bytes; o mesmo resultado (84.172 linhas, 12.166 no-shows, R$ 3.488.680,89) | `comparacoes.txt` (`3d6374ae…`, `fa9753f9…`) |
@@ -110,15 +111,16 @@ meses); `no_show_comportamento_mensal` 1.075 (de 1.152 combinações possíveis)
 | Consultas com resultado (REALIZADO + NO_SHOW) | 826.791 | `pergunta-negocio.txt` |
 | No-shows | 109.873 | idem |
 | Taxa de no-show | 13,29% | idem |
-| Impacto financeiro (12 meses) | R$ 31.459.799,07 | idem |
+| Impacto financeiro (12 meses) | R$ 31.459.799,07 (R$ 31,46 milhões) | idem |
+| Taxa por mês | 2025-12 16,34%; 2026-01 12,26%; 02 12,45%; 03 12,51%; 04 12,36%; 05 12,56%; 06 12,61%; 07 16,70%; 08 12,66%; 09 12,71%; 10 12,91%; 11 12,93% | `pergunta-negocio.txt` |
 | Picos | julho de 2026, 16,70% (R$ 3.488.680,89); dezembro de 2025, 16,34% (R$ 3.413.332,37) | `secundarias.txt` (`a9fec415…`) |
 | Mês mais baixo | janeiro de 2026, 12,26% | `pergunta-negocio.txt` |
 | Taxa por faltas anteriores do paciente | 0: 12,83%; 1: 14,75%; 2: 17,35%; 3+: 19,83% | `secundarias.txt` (`ffda3c45…`, 10.711 bytes) |
 | Taxa por canal | APP 14,48%; PRESENCIAL 12,82%; SITE 12,86%; TELEFONE 12,97% | `secundarias.txt` (`5ab7a042…`, 11.054 bytes) |
 | Taxa por antecedência | 0: 13,05%; 1-3: 12,91%; 4-7: 13,01%; 8-14: 13,04%; 15-30: 12,99%; 31+: 15,04% | `secundarias.txt` (`2b7d118f…`, 11.111 bytes) |
 | Concentração das faltas (engenharia, na trusted) | 85.654 pacientes com falta; 35,86% deles somam 50% das faltas e 74,35% somam 80%; os 10% mais faltosos têm 19,68% das faltas | `secundarias.txt` (`f98c1f1d…`, 6.119.060 bytes) |
-| Maior taxa por perfil | 22-30 masculino, 18,60% | `secundarias.txt` (`7cae17f6…`) |
-| Maior impacto por especialidade | Neurologia, R$ 8.168.295,00 (13,30%) | `secundarias.txt` (`c8b49ac5…`) |
+| Maior taxa por perfil | 22-30 masculino, 18,60% | `secundarias.txt` (`7cae17f6…`, 66.206 bytes) |
+| Taxa por especialidade | Neurologia 13,30% (maior impacto, R$ 8.168.295,00); Cardiologia 13,33%; Ortopedia 13,20%; Dermatologia 13,33%; Pediatria 13,29% | `secundarias.txt` (`c8b49ac5…`, 64.494 bytes) |
 | Maior impacto por unidade e especialidade | U002 Neurologia, R$ 842.717,70 (13,56%) | `secundarias.txt` (`1091ee1d…`) |
 
 ## 9. Permissões (assume-role)
@@ -142,12 +144,16 @@ meses); `no_show_comportamento_mensal` 1.075 (de 1.152 combinações possíveis)
 | Etapa 1: taxa por dia da semana e por turno na primeira geração | 13,10% a 13,38% por dia; 13,23% manhã e 13,33% tarde | `PLANO-PARTE-2.md`, seção 6 (o motivo do corte da escolha 29) |
 | Etapa 1: geração e conferência | 20,3 s e 38,6 MB de pico na geração; 12,7 s e 52 MB na conferência | idem |
 
-## 11. Ensaio de conta limpa (fase 4)
+## 11. Ensaio de conta limpa (fase 4), com o código final
+
+O primeiro ensaio rodou com 59 recursos, antes do extra 7, e passou inteiro (27/27 e 5/5); as evidências
+dele estão no commit `933a075`. Como o extra 7 mudou o código, o ensaio foi refeito com o código final:
 
 | Medida | Valor | Origem |
 |---|---|---|
-| `terraform plan -destroy` | 0 to add, 0 to change, 59 to destroy; todos com o prefixo | sessão de 29/11, antes do destroy |
-| `terraform destroy` | 59 destroyed | `destroy.txt` |
+| `terraform plan -destroy` | 0 to add, 0 to change, 63 to destroy; todos com o prefixo | sessão de 29/11, antes do destroy |
+| `terraform destroy` | 63 destroyed | `destroy.txt` |
 | `verifica.sh --pos-destroy` | 7 de 7 requisitos em PASSA e 1 de 1 extra; pela Tagging API, só o backend (2 recursos) com as tags do projeto | `verifica-pos-destroy.txt` |
-| Deploy do zero pelo README | `terraform init` com `.terraform/` apagado; plan 59 to add; apply 59 added; plan seguinte `No changes` | `ensaio-deploy.txt` |
-| `bootstrap-lakeformation.sh` na segunda vez | "já é administrador do Lake Formation: nada a fazer" | `ensaio-deploy.txt` |
+| Deploy do zero pelo README | `terraform init` com `.terraform/` apagado; plan 63 to add; apply 63 added; plan seguinte `No changes` (código 0) | `ensaio-deploy.txt` |
+| `bootstrap-lakeformation.sh` de novo | "já é administrador do Lake Formation: nada a fazer" | `ensaio-deploy.txt` |
+| Carga, jobs, lote e backfill pelo README | todos os runs SUCCEEDED; trusted 992.276 → 995.007; 81.767 linhas gravadas no backfill | `ensaio-carga.txt` |
