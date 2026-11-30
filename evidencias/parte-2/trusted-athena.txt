@@ -1,0 +1,58 @@
+# Passo 8: trusted e refined consultadas como eda262-g05-engenharia (carga sem o lote atrasado), 29/11/2026 20:57 -03
+
+-- total e distintos na trusted (gabarito sem o lote: 992276)
+   SELECT COUNT(*) AS linhas, COUNT(DISTINCT agendamento_id) AS distintos FROM eda262_g05_clinica_trusted.agendamentos
+linhas	distintos
+992276	992276
+Data scanned: 4482055 bytes  (QueryExecutionId af40d08d-75a7-4fd0-8e99-0e65bb5242ce)
+
+-- contagem por ano e mês
+   SELECT ano, mes, COUNT(*) AS linhas FROM eda262_g05_clinica_trusted.agendamentos GROUP BY ano, mes ORDER BY ano, mes
+ano	mes	linhas
+2025	12	84801
+2026	01	84442
+2026	02	76195
+2026	03	84191
+2026	04	82014
+2026	05	85072
+2026	06	79036
+2026	07	84172
+2026	08	84796
+2026	09	81330
+2026	10	84454
+2026	11	81773
+Data scanned: 0 bytes  (QueryExecutionId 1d0dfb24-169f-424e-a50a-9087ec005cb4)
+
+-- contagem por status
+   SELECT status, COUNT(*) AS linhas FROM eda262_g05_clinica_trusted.agendamentos GROUP BY status ORDER BY status
+status	linhas
+AGENDADO	1873
+CANCELADO	98817
+CONFIRMADO	67075
+NO_SHOW	109594
+REALIZADO	714917
+Data scanned: 333914 bytes  (QueryExecutionId eb495a86-f336-4616-bec1-0916765a43c5)
+
+-- taxa de no-show e impacto (REALIZADO + NO_SHOW)
+   SELECT COUNT_IF(status IN ('REALIZADO','NO_SHOW')) AS consultas, COUNT_IF(status='NO_SHOW') AS no_shows, ROUND(100.0*COUNT_IF(status='NO_SHOW')/COUNT_IF(status IN ('REALIZADO','NO_SHOW')),2) AS taxa_pct, SUM(CASE WHEN status='NO_SHOW' THEN valor_consulta END) AS impacto FROM eda262_g05_clinica_trusted.agendamentos
+consultas	no_shows	taxa_pct	impacto
+824511	109594	13.29	31381119.54
+Data scanned: 3547302 bytes  (QueryExecutionId b82c7235-0ea1-479d-acc2-24cd0d05a585)
+
+-- antecedência negativa e consulta fora do período (esperado 0 e 0)
+   SELECT COUNT_IF(dias_antecedencia < 0) AS antecedencia_negativa, COUNT_IF(data_consulta NOT BETWEEN DATE '2025-12-01' AND DATE '2026-11-30') AS fora_do_periodo, MIN(data_consulta) AS primeira, MAX(data_consulta) AS ultima, MIN(dias_antecedencia) AS antec_min, MAX(dias_antecedencia) AS antec_max FROM eda262_g05_clinica_trusted.agendamentos
+antecedencia_negativa	fora_do_periodo	primeira	ultima	antec_min	antec_max
+0	0	2025-12-01	2026-11-30	0	60
+Data scanned: 760351 bytes  (QueryExecutionId c795631b-6b2d-4faa-8342-879f64251fde)
+
+-- valores distintos de cada coluna de domínio
+   SELECT 'status' AS coluna, array_join(array_sort(array_agg(DISTINCT status)), ',') AS valores FROM eda262_g05_clinica_trusted.agendamentos UNION ALL SELECT 'sexo', array_join(array_sort(array_agg(DISTINCT sexo)), ',') FROM eda262_g05_clinica_trusted.agendamentos UNION ALL SELECT 'canal', array_join(array_sort(array_agg(DISTINCT canal_agendamento)), ',') FROM eda262_g05_clinica_trusted.agendamentos UNION ALL SELECT 'especialidade', array_join(array_sort(array_agg(DISTINCT especialidade)), ',') FROM eda262_g05_clinica_trusted.agendamentos UNION ALL SELECT 'unidade', array_join(array_sort(array_agg(DISTINCT unidade_id)), ',') FROM eda262_g05_clinica_trusted.agendamentos UNION ALL SELECT 'faixa_etaria', array_join(array_sort(array_agg(DISTINCT faixa_etaria)), ',') FROM eda262_g05_clinica_trusted.agendamentos UNION ALL SELECT 'tipo_consulta', array_join(array_sort(array_agg(DISTINCT tipo_consulta)), ',') FROM eda262_g05_clinica_trusted.agendamentos
+coluna	valores
+canal	APP,PRESENCIAL,SITE,TELEFONE
+unidade	U001,U002,U003,U004,U005,U006,U007,U008,U009,U010
+sexo	FEMININO,MASCULINO
+status	AGENDADO,CANCELADO,CONFIRMADO,NO_SHOW,REALIZADO
+especialidade	Cardiologia,Dermatologia,Neurologia,Ortopedia,Pediatria
+tipo_consulta	PRIMEIRA_CONSULTA,RETORNO,ROTINA
+faixa_etaria	0-17,18-21,22-30,31-45,46-60,61+
+Data scanned: 2226872 bytes  (QueryExecutionId 3314b548-5680-430f-a7cf-da66c676dc1e)

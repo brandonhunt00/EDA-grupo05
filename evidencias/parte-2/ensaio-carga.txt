@@ -1,0 +1,32 @@
+# Ensaio de conta limpa com o código final: carga, jobs, lote e backfill seguindo o README, 29/11/2026 23:42 -03
+# (gerar_raw.py não foi rodado de novo: a raw em disco é a da etapa 1, com o mesmo sha256 que o gerador produz)
+$ python3 parte-2/dados/conferir_raw.py
+
+tudo confere
+$ parte-2/dados/carregar-raw.sh
+>> modo normal: 1275 arquivo(s), 1098430 linhas, para s3://eda262-g05-lake-raw/agendamentos/
+Total Objects: 1275
+   Total Size: 145777146
+esperado: Total Objects: 1275 (sem o lote atrasado)
+$ parte-2/rodar-job.sh
+>> eda262-g05-raw-para-trusted ({"--MESES":"todos"}): run jr_0866aa88b956c9f409e7920e82cefdba297bf72796bbb8e72c3b7edd8500d001
+    "estado": "SUCCEEDED",
+    "segundos": 187,
+  "quarentena_total": 4993,
+  "linhas_na_tabela": 992276,
+    "estado": "SUCCEEDED",
+    "segundos": 68,
+$ parte-2/dados/carregar-raw.sh atrasado
+>> modo atrasado: 1 arquivo(s), 2731 linhas, para s3://eda262-g05-lake-raw/agendamentos/
+Total Objects: 1276
+   Total Size: 146145286
+esperado: o total anterior + 1 objeto (o lote em agendamentos/sistema=b/dt=2026-07-15/parte-0002-atrasado.csv)
+$ parte-2/rodar-job.sh MESES=2026-06
+>> eda262-g05-raw-para-trusted ({"--MESES":"2026-06"}): run jr_11e5f5641b8bd5b19112fae5f899707b1e1c23462dccda8769790d3fc58bb566
+    "estado": "SUCCEEDED",
+    "segundos": 167,
+  "linhas_gravadas_neste_run": 81767,
+  "linhas_na_tabela": 995007,
+    "estado": "SUCCEEDED",
+    "segundos": 73,
+# Observação: a linha '>> pronto: MESES=2026-06' não aparece acima porque o rodar-job.sh, nesta execução, colava a mensagem final no fim do JSON do relatório (corrigido depois com um echo). Os dois runs do backfill terminaram SUCCEEDED.

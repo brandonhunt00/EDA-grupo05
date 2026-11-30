@@ -1,0 +1,80 @@
+# Passo 14: permissões por camada via Lake Formation, por assume-role, com os dados carregados (29/11/2026 21:46 -03)
+# mapa: engenharia lê raw, trusted e refined; analista lê trusted (sem paciente_id) e refined; gestor lê só a refined
+
+## gestor
+
+-- como gestor: SELECT SUM(total_consultas) AS consultas, SUM(total_no_shows) AS no_shows, SUM(impacto_financeiro) AS impacto FROM eda262_g05_clinica_refined.no_show_mensal
+consultas	no_shows	impacto
+826791	109873	31459799.07
+Data scanned: 60262 bytes  (QueryExecutionId 306af272-3ada-4bce-a433-9a87208733e0)
+
+-- como gestor: SELECT COUNT(*) FROM eda262_g05_clinica_refined.no_show_comportamento_mensal
+_col0
+1075
+Data scanned: 0 bytes  (QueryExecutionId c20e73eb-5d2a-42de-a2c5-dea1dfc9de36)
+
+-- como gestor: SELECT COUNT(*) FROM eda262_g05_clinica_trusted.agendamentos
+RECUSADO: Insufficient permissions to execute the query. Insufficient Lake Formation permission(s): Required Describe on eda262_g05_clinica_trusted 
+Data scanned: 0 bytes  (QueryExecutionId 21137439-f906-4899-9706-2ea949fd45ac, FAILED)
+
+-- como gestor: SELECT COUNT(*) FROM eda262_g05_clinica_raw.sistema_a
+RECUSADO: Insufficient permissions to execute the query. Insufficient Lake Formation permission(s): Required Describe on eda262_g05_clinica_raw 
+Data scanned: 0 bytes  (QueryExecutionId 0481ec73-febc-47d8-b6ff-403d27ad0bb7, FAILED)
+
+-- como gestor: aws s3 ls s3://eda262-g05-lake-refined/
+
+aws: [ERROR]: An error occurred (AccessDenied) when calling the ListObjectsV2 operation: User: arn:aws:sts::<conta>:assumed-role/eda262-g05-gestor/eda262-g05-prova-gestor is not authorized to perform: s3:ListBucket on resource: "arn:aws:s3:::eda262-g05-lake-refined" because no identity-based policy allows the s3:ListBucket action
+
+-- como gestor: aws s3 ls s3://eda262-g05-lake-trusted/
+
+aws: [ERROR]: An error occurred (AccessDenied) when calling the ListObjectsV2 operation: User: arn:aws:sts::<conta>:assumed-role/eda262-g05-gestor/eda262-g05-prova-gestor is not authorized to perform: s3:ListBucket on resource: "arn:aws:s3:::eda262-g05-lake-trusted" because no identity-based policy allows the s3:ListBucket action
+
+## analista
+
+-- como analista: SELECT COUNT(*) AS linhas, COUNT(DISTINCT agendamento_id) AS distintos FROM eda262_g05_clinica_trusted.agendamentos
+linhas	distintos
+995007	995007
+Data scanned: 4495150 bytes  (QueryExecutionId 3684bc3e-ce6d-4e3b-bba6-e7214bcb4f5a)
+
+-- como analista: SELECT SUM(total_no_shows) FROM eda262_g05_clinica_refined.no_show_mensal
+_col0
+109873
+Data scanned: 7975 bytes  (QueryExecutionId ecb2b9a4-82b0-472d-bcad-28c9622b57d0)
+
+-- como analista: SELECT COUNT(*) FROM eda262_g05_clinica_raw.sistema_b
+RECUSADO: Insufficient permissions to execute the query. Insufficient Lake Formation permission(s): Required Describe on eda262_g05_clinica_raw 
+Data scanned: 0 bytes  (QueryExecutionId b52c0e41-46ba-4b3f-bf88-ac05bb73d0ec, FAILED)
+
+-- como analista: SELECT paciente_id FROM eda262_g05_clinica_trusted.agendamentos LIMIT 1
+RECUSADO: COLUMN_NOT_FOUND: Column 'paciente_id' cannot be resolved or requester is not authorized to access requested resources
+Data scanned: 0 bytes  (QueryExecutionId c1071b07-e240-4a64-a648-d75f7bf2fcc2, FAILED)
+
+-- como analista: SELECT * FROM eda262_g05_clinica_trusted.agendamentos LIMIT 1
+agendamento_id	unidade_id	estado_unidade	regiao_unidade	sexo	faixa_etaria	especialidade	profissional_id	data_agendamento	data_consulta	hora_consulta	status	canal_agendamento	tipo_consulta	valor_consulta	dias_antecedencia	sistema_origem	chegada	ano	mes
+A0246682	U010	DF	Centro-Oeste	FEMININO	61+	Neurologia	M0279	2026-02-21	2026-03-01	07:00	CONFIRMADO	PRESENCIAL	ROTINA	421.39	8	SISTEMA_A	2026-03-02	2026	03
+Data scanned: 3515553 bytes  (QueryExecutionId fdba336a-d588-4af0-a115-967cc50c6c58)
+
+-- como analista: aws s3 ls s3://eda262-g05-lake-trusted/
+
+aws: [ERROR]: An error occurred (AccessDenied) when calling the ListObjectsV2 operation: User: arn:aws:sts::<conta>:assumed-role/eda262-g05-analista/eda262-g05-prova-analista is not authorized to perform: s3:ListBucket on resource: "arn:aws:s3:::eda262-g05-lake-trusted" because no identity-based policy allows the s3:ListBucket action
+
+## engenharia
+
+-- como engenharia: SELECT COUNT(*) FROM eda262_g05_clinica_raw.sistema_c
+_col0
+275402
+Data scanned: 37980835 bytes  (QueryExecutionId fdbdfe62-495b-40eb-8a69-c8b196318fe0)
+
+-- como engenharia: SELECT COUNT(DISTINCT paciente_id) AS pacientes FROM eda262_g05_clinica_trusted.agendamentos
+pacientes
+245386
+Data scanned: 5783477 bytes  (QueryExecutionId 9fbac705-ce30-4299-a264-a5299dfb2026)
+
+-- como engenharia: SELECT COUNT(*) FROM eda262_g05_clinica_refined.no_show_mensal
+_col0
+7200
+Data scanned: 0 bytes  (QueryExecutionId 403e135e-1887-4b9c-b381-46a7d1c908b9)
+
+-- como engenharia: aws s3 ls s3://eda262-g05-lake-raw/
+
+aws: [ERROR]: An error occurred (AccessDenied) when calling the ListObjectsV2 operation: User: arn:aws:sts::<conta>:assumed-role/eda262-g05-engenharia/eda262-g05-prova-engenharia is not authorized to perform: s3:ListBucket on resource: "arn:aws:s3:::eda262-g05-lake-raw" because no identity-based policy allows the s3:ListBucket action

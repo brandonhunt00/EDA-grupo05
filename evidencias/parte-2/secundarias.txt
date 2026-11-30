@@ -1,0 +1,61 @@
+# Passo 13: perguntas secundárias (29/11/2026 21:41 -03)
+
+-- taxa por faixa de reincidência (faltas anteriores do paciente) (perfil analista)
+-- SQL: parte-2/consultas/secundaria_reincidencia.sql
+faixa_reincidencia	consultas	no_shows	taxa_no_show_pct
+0	667693	85654	12.83
+1	133745	19728	14.75
+2	21626	3752	17.35
+3+	3727	739	19.83
+Data scanned: 10711 bytes  (QueryExecutionId ffda3c45-6689-452b-97a2-d566630a2ebb)
+
+-- taxa por canal de agendamento (perfil analista)
+-- SQL: parte-2/consultas/secundaria_canal.sql
+canal_agendamento	consultas	no_shows	taxa_no_show_pct
+APP	209242	30299	14.48
+PRESENCIAL	206453	26471	12.82
+SITE	205905	26480	12.86
+TELEFONE	205191	26623	12.97
+Data scanned: 11054 bytes  (QueryExecutionId 5ab7a042-9f8b-4291-bbc9-5f75683c87c5)
+
+-- taxa por faixa de antecedência (perfil analista)
+-- SQL: parte-2/consultas/secundaria_antecedencia.sql
+faixa_antecedencia	consultas	no_shows	taxa_no_show_pct
+0	65955	8607	13.05
+1-3	123554	15953	12.91
+15-30	197883	25697	12.99
+31+	117933	17740	15.04
+4-7	140033	18218	13.01
+8-14	181433	23658	13.04
+Data scanned: 11111 bytes  (QueryExecutionId 2b7d118f-56da-4845-ac00-df75546ef7f3)
+
+-- concentração das faltas por paciente (só a engenharia lê paciente_id) (perfil engenharia)
+-- SQL: parte-2/consultas/concentracao_faltas.sql
+pacientes_com_falta	faltas	pct_pacientes_para_50pct	pct_pacientes_para_80pct	pct_faltas_nos_10pct_mais_faltosos
+85654	109873	35.8629	74.3456	19.6782
+Data scanned: 6119060 bytes  (QueryExecutionId f98c1f1d-1145-4c38-a12e-202cda9d0b1e)
+
+-- picos mensais e distribuição (refined, gestor)
+ano	mes	taxa_pct	impacto
+2026	07	16.7	3488680.89
+2025	12	16.34	3413332.37
+2026	11	12.93	2501280.80
+Data scanned: 60262 bytes  (QueryExecutionId a9fec415-3276-4292-a32e-5a134830e84b)
+especialidade	consultas	no_shows	taxa_pct	impacto
+Neurologia	165615	22032	13.3	8168295.00
+Cardiologia	165341	22032	13.33	7056242.38
+Ortopedia	165609	21858	13.2	6345207.39
+Dermatologia	165010	22000	13.33	5279117.96
+Pediatria	165216	21951	13.29	4610936.34
+Data scanned: 64494 bytes  (QueryExecutionId c8b49ac5-0316-4b02-a442-d972fed0de2f)
+faixa_etaria	sexo	consultas	taxa_pct	impacto
+22-30	MASCULINO	46452	18.6	2485704.50
+22-30	FEMININO	46340	17.42	2306730.62
+61+	MASCULINO	115863	13.67	4515554.71
+18-21	MASCULINO	19510	13.64	764030.52
+Data scanned: 66206 bytes  (QueryExecutionId 7cae17f6-a65e-43f9-866d-0ff2404e4760)
+unidade_id	especialidade	consultas	taxa_pct	impacto
+U002	Neurologia	16671	13.56	842717.70
+U003	Neurologia	16550	13.67	841167.46
+U004	Neurologia	16546	13.7	838252.07
+Data scanned: 69435 bytes  (QueryExecutionId 1091ee1d-31ac-4367-8eab-8f647e8c763b)

@@ -1,0 +1,52 @@
+# Passo 12: a mesma pergunta em cada camada, e filtro por partição x filtro por data (29/11/2026 21:38 -03)
+
+-- refined (perfil engenharia)
+-- SQL: parte-2/consultas/pergunta_principal.sql
+ano	mes	consultas	no_shows	taxa_no_show_pct	impacto_financeiro
+2025	12	73032	11933	16.34	3413332.37
+2026	01	69343	8498	12.26	2437272.55
+2026	02	62542	7788	12.45	2223993.11
+2026	03	69118	8647	12.51	2465483.78
+2026	04	67629	8358	12.36	2389319.85
+2026	05	70238	8822	12.56	2524110.00
+2026	06	67284	8484	12.61	2437069.03
+2026	07	72839	12166	16.7	3488680.89
+2026	08	69987	8861	12.66	2543927.47
+2026	09	67261	8552	12.71	2454285.00
+2026	10	69790	9009	12.91	2581044.22
+2026	11	67728	8755	12.93	2501280.80
+Data scanned: 60262 bytes  (QueryExecutionId bf2c710a-a87b-4b2f-bcea-fce2a1ce9a6a)
+
+-- trusted (perfil engenharia)
+-- SQL: parte-2/consultas/pergunta_principal_trusted.sql
+ano	mes	consultas	no_shows	taxa_no_show_pct	impacto_financeiro
+2025	12	73032	11933	16.34	3413332.37
+2026	01	69343	8498	12.26	2437272.55
+2026	02	62542	7788	12.45	2223993.11
+2026	03	69118	8647	12.51	2465483.78
+2026	04	67629	8358	12.36	2389319.85
+2026	05	70238	8822	12.56	2524110.00
+2026	06	67284	8484	12.61	2437069.03
+2026	07	72839	12166	16.7	3488680.89
+2026	08	69987	8861	12.66	2543927.47
+2026	09	67261	8552	12.71	2454285.00
+2026	10	69790	9009	12.91	2581044.22
+2026	11	67728	8755	12.93	2501280.80
+Data scanned: 3554006 bytes  (QueryExecutionId 1f5df514-56e3-4e77-bd02-21551aa5a873)
+
+-- raw (todas as colunas da raw inteira, deduplicada e normalizada em SQL) (perfil engenharia)
+-- SQL: parte-2/consultas/pergunta_principal_raw.sql
+RECUSADO: Bytes scanned limit was exceeded
+(primeira execução: o como.sh ainda não imprimia os bytes do corte; ver a repetição no fim do arquivo)
+
+-- trusted, um mês: filtro pela partição (ano/mes) x filtro por data_consulta (engenharia)
+linhas	no_shows	impacto
+84172	12166	3488680.89
+Data scanned: 293057 bytes  (QueryExecutionId 3d6374ae-a151-4a49-8a7e-ee9fea9d8726)
+linhas	no_shows	impacto
+84172	12166	3488680.89
+Data scanned: 293777 bytes  (QueryExecutionId fa9753f9-18ac-4d08-93de-313eeaac99ba)
+
+-- raw, de novo com os bytes do corte (perfil engenharia)
+RECUSADO: Bytes scanned limit was exceeded
+Data scanned: 67108864 bytes  (QueryExecutionId 4e79bed1-2ceb-4ce5-a6a6-c15b575d4940, CANCELLED)

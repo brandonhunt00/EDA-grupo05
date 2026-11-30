@@ -1,0 +1,55 @@
+# Teste manual da revogação do IAMAllowedPrincipals, 29/11/2026 23:19 -03
+
+## 0. antes: IAMAllowedPrincipals em trusted.agendamentos = []
+RECUSADO: COLUMN_NOT_FOUND: Column 'paciente_id' cannot be resolved or requester is not authorized to access requested resources
+Data scanned: 0 bytes  (QueryExecutionId 10bd959e-b953-48c4-bb78-d5232448d421, FAILED)
+
+## 1. grant-permissions IAM_ALLOWED_PRINCIPALS ALL em eda262_g05_clinica_trusted.agendamentos (só nela)
+grant feito
+
+## 2. o grant existe: [ALL ]; a analista agora lê paciente_id (o furo que o teste quer fechar)
+paciente_id
+P199282
+Data scanned: 2380465 bytes  (QueryExecutionId cf245637-8b54-4e27-a58e-c5c4fdcbf998)
+
+## 3a. terraform plan comum: o gatilho são só os ids, então não vê o grant (comportamento aceito na D20)
+Plan: 2 to add, 0 to change, 2 to destroy.
+código 2
+
+## 3b. terraform apply -replace=module.governanca.terraform_data.revoga_iam_allowed
+module.governanca.terraform_data.revoga_iam_allowed (local-exec): IAMAllowedPrincipals em eda262_g05_clinica_raw: nada a revogar
+module.governanca.terraform_data.revoga_iam_allowed (local-exec): IAMAllowedPrincipals em eda262_g05_clinica_refined: nada a revogar
+module.governanca.terraform_data.revoga_iam_allowed (local-exec): IAMAllowedPrincipals em eda262_g05_clinica_trusted: nada a revogar
+module.governanca.terraform_data.revoga_iam_allowed (local-exec): IAMAllowedPrincipals em eda262_g05_clinica_raw.sistema_a: nada a revogar
+module.governanca.terraform_data.revoga_iam_allowed (local-exec): IAMAllowedPrincipals em eda262_g05_clinica_raw.sistema_b: nada a revogar
+module.governanca.terraform_data.revoga_iam_allowed (local-exec): IAMAllowedPrincipals em eda262_g05_clinica_raw.sistema_c: nada a revogar
+module.governanca.terraform_data.revoga_iam_allowed (local-exec): IAMAllowedPrincipals em eda262_g05_clinica_trusted.agendamentos: revogado (ALL)
+module.governanca.terraform_data.revoga_iam_allowed (local-exec): IAMAllowedPrincipals em eda262_g05_clinica_refined.no_show_mensal: nada a revogar
+module.governanca.terraform_data.revoga_iam_allowed (local-exec): IAMAllowedPrincipals em eda262_g05_clinica_refined.no_show_comportamento_mensal: nada a revogar
+Apply complete! Resources: 3 added, 0 changed, 3 destroyed.
+
+## 4. o grant sumiu: []; a analista volta a ser recusada
+RECUSADO: COLUMN_NOT_FOUND: Column 'paciente_id' cannot be resolved or requester is not authorized to access requested resources
+Data scanned: 0 bytes  (QueryExecutionId b7b09b09-8976-438a-98fd-25b8979b13c8, FAILED)
+
+## 5. terraform plan -detailed-exitcode
+No changes. Your infrastructure matches the configuration.
+código 0
+
+## 6. repetição só para identificar os 2 recursos do plan comum do passo 3a
+grant feito de novo
+# module.governanca.aws_lakeformation_permissions.analista_trusted must be replaced
+~ permissions                   = [ # forces replacement
++ table_with_columns { # forces replacement
++ database_name         = "eda262_g05_clinica_trusted" # forces replacement
++ excluded_column_names = [ # forces replacement
++ name                  = "agendamentos" # forces replacement
++ wildcard              = true # forces replacement
+# module.governanca.aws_lakeformation_permissions.ler_tabela["engenharia-eda262_g05_clinica_trusted.agendamentos"] must be replaced
+~ permissions                   = [ # forces replacement
+Plan: 2 to add, 0 to change, 2 to destroy.
+module.governanca.terraform_data.revoga_iam_allowed (local-exec): IAMAllowedPrincipals em eda262_g05_clinica_trusted.agendamentos: revogado (ALL)
+Apply complete! Resources: 3 added, 0 changed, 3 destroyed.
+IAMAllowedPrincipals em trusted.agendamentos agora: []
+No changes. Your infrastructure matches the configuration.
+código 0

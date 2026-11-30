@@ -1,0 +1,33 @@
+# Passo 11: a pergunta de negócio na refined, com o lote carregado e o backfill feito (29/11/2026 21:37 -03)
+-- Pergunta de negócio (PLANO-PARTE-2.md, seção 8): impacto financeiro mensal dos no-shows.
+-- Taxa = NO_SHOW / (REALIZADO + NO_SHOW); impacto = soma do valor das consultas NO_SHOW.
+-- Lê só a refined: a meta (meta_custo_bytes = 524288) vale para esta consulta.
+SELECT ano, mes,
+       SUM(total_consultas)                                         AS consultas,
+       SUM(total_no_shows)                                          AS no_shows,
+       ROUND(100.0 * SUM(total_no_shows) / SUM(total_consultas), 2) AS taxa_no_show_pct,
+       SUM(impacto_financeiro)                                      AS impacto_financeiro
+FROM eda262_g05_clinica_refined.no_show_mensal
+GROUP BY ano, mes
+ORDER BY ano, mes
+
+-- resultado (perfil gestor)
+-- SQL: parte-2/consultas/pergunta_principal.sql
+ano	mes	consultas	no_shows	taxa_no_show_pct	impacto_financeiro
+2025	12	73032	11933	16.34	3413332.37
+2026	01	69343	8498	12.26	2437272.55
+2026	02	62542	7788	12.45	2223993.11
+2026	03	69118	8647	12.51	2465483.78
+2026	04	67629	8358	12.36	2389319.85
+2026	05	70238	8822	12.56	2524110.00
+2026	06	67284	8484	12.61	2437069.03
+2026	07	72839	12166	16.7	3488680.89
+2026	08	69987	8861	12.66	2543927.47
+2026	09	67261	8552	12.71	2454285.00
+2026	10	69790	9009	12.91	2581044.22
+2026	11	67728	8755	12.93	2501280.80
+Data scanned: 60262 bytes  (QueryExecutionId 9231ed5a-10ec-4a91-a520-dd3c44f9c3a9)
+
+bytes lidos: 60.262 | meta: 524.288 | 11.49% da meta | folga 464.026 bytes (88.51%)
+custo pelos bytes lidos a US$ 5/TB: US$ 0.0000002740; faturado com o mínimo de 10 MB por consulta: US$ 0.00004768
+total dos 12 meses: 826791 consultas, 109873 no-shows, taxa 13.29%, impacto R$ 31459799.07 (gabarito: 826791, 109873, 13,29%, R$ 31459799.07)

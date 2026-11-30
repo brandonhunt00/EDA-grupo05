@@ -1,0 +1,32 @@
+# Ensaio de conta limpa com o código final: deploy seguindo só o README, 29/11/2026 23:39 -03
+$ cp backend.hcl.example backend.hcl
+$ ./bootstrap-backend.sh
+bucket eda262-g05-tfstate já existe nesta conta: não recria
+bucket eda262-g05-tfstate: versionamento=Enabled, tags ok
+tabela eda262-g05-tflock já existe: não recria
+tabela eda262-g05-tflock: tags ok
+$ cp terraform.tfvars.example terraform.tfvars  (já preenchido localmente; não sobrescrito)
+meta_custo_bytes     = 524288
+teto_workgroup_bytes = 67108864
+$ ./bootstrap-lakeformation.sh
+arn:aws:iam::<conta>:user/eda-grupo05 já é administrador do Lake Formation: nada a fazer
+$ terraform init -backend-config=backend.hcl
+Successfully configured the backend "s3"! Terraform will automatically
+$ terraform workspace select dev
+Switched to workspace "dev".
+$ terraform plan
+Plan: 63 to add, 0 to change, 0 to destroy.
+$ terraform apply
+module.governanca.terraform_data.revoga_iam_allowed (local-exec): IAMAllowedPrincipals em eda262_g05_clinica_raw: nada a revogar
+module.governanca.terraform_data.revoga_iam_allowed (local-exec): IAMAllowedPrincipals em eda262_g05_clinica_refined: nada a revogar
+module.governanca.terraform_data.revoga_iam_allowed (local-exec): IAMAllowedPrincipals em eda262_g05_clinica_trusted: nada a revogar
+module.governanca.terraform_data.revoga_iam_allowed (local-exec): IAMAllowedPrincipals em eda262_g05_clinica_raw.sistema_a: nada a revogar
+module.governanca.terraform_data.revoga_iam_allowed (local-exec): IAMAllowedPrincipals em eda262_g05_clinica_raw.sistema_b: nada a revogar
+module.governanca.terraform_data.revoga_iam_allowed (local-exec): IAMAllowedPrincipals em eda262_g05_clinica_raw.sistema_c: nada a revogar
+module.governanca.terraform_data.revoga_iam_allowed (local-exec): IAMAllowedPrincipals em eda262_g05_clinica_trusted.agendamentos: nada a revogar
+module.governanca.terraform_data.revoga_iam_allowed (local-exec): IAMAllowedPrincipals em eda262_g05_clinica_refined.no_show_mensal: nada a revogar
+module.governanca.terraform_data.revoga_iam_allowed (local-exec): IAMAllowedPrincipals em eda262_g05_clinica_refined.no_show_comportamento_mensal: nada a revogar
+Apply complete! Resources: 63 added, 0 changed, 0 destroyed.
+$ terraform plan
+No changes. Your infrastructure matches the configuration.
+código 0

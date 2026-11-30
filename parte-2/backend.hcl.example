@@ -1,0 +1,10 @@
+# Copie para backend.hcl (NÃO vai para o repositório) e rode:
+#   ./bootstrap-backend.sh          cria o bucket e a tabela de lock, só se não existirem
+#   terraform init -backend-config=backend.hcl
+#   terraform workspace new dev     (ou: terraform workspace select dev)
+# Em outra conta, se o nome global do bucket estiver ocupado, acrescente um sufixo ao bucket.
+bucket         = "eda262-g05-tfstate"
+key            = "parte-2/terraform.tfstate"
+region         = "us-east-1"
+dynamodb_table = "eda262-g05-tflock"
+encrypt        = true
