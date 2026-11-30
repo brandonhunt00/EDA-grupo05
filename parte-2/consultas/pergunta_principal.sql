@@ -1,4 +1,4 @@
--- Pergunta de negócio (PLANO-PARTE-2.md, seção 8): impacto financeiro mensal dos no-shows.
+-- Pergunta de negócio (DECISOES.md, D07 e D08): impacto financeiro mensal dos no-shows.
 -- Taxa = NO_SHOW / (REALIZADO + NO_SHOW); impacto = soma do valor das consultas NO_SHOW.
 -- Lê só a refined: a meta (meta_custo_bytes = 524288) vale para esta consulta.
 SELECT ano, mes,

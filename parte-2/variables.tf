@@ -5,7 +5,7 @@ variable "aws_region" {
 }
 
 variable "prefixo" {
-  description = "Prefixo de todo recurso AWS da parte-2 (PLANO-PARTE-2.md, escolha 27)."
+  description = "Prefixo de todo recurso AWS da parte-2 (DECISOES.md, D22)."
   type        = string
   default     = "eda262-g05"
   validation {

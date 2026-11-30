@@ -3,7 +3,7 @@
 
 Parte de dados/gerar_agendamentos.py (Parte 1) e mantém as 10 unidades, as 5
 especialidades, a prob_no_show e as grafias de cada sistema. Corrige os quatro
-problemas do PLANO-PARTE-2.md (seção 6):
+problemas descritos no DECISOES.md (D02, D04, D12 e D24):
 
   1. escrita em fluxo: gera um dia de consulta por vez e grava os arquivos à medida
      que eles fecham; a memória fica limitada a um dia de consultas e ao buffer das
@@ -20,7 +20,7 @@ Saída (layout do bucket eda262-g05-lake-raw):
   <saida>/raw/agendamentos/sistema=<s>/dt=<dia>/parte-0002-reenvio.csv      (reenvio)
   <saida>/atrasado/agendamentos/sistema=b/dt=2026-07-15/parte-0002-atrasado.csv
 
-Problemas plantados (escolhas 10, 19, 20 e quarentena do plano):
+Problemas plantados (DECISOES.md: D02, D04 e D12):
 
   pré-exportação  --pct-pre-exportacao dos agendamentos chega também em
                   dt = data_agendamento, com AGENDADO ou CONFIRMADO; o status final

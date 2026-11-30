@@ -1,5 +1,5 @@
 # Módulo pipeline: o papel dos jobs, os scripts, o grupo de logs e os dois jobs Glue.
-# Adaptado de LAB06/terraform/main.tf (seção 3), com os nomes da seção 14 do plano.
+# Adaptado de LAB06/terraform/main.tf (seção 3), com o prefixo eda262-g05- (DECISOES.md, D22).
 
 locals {
   scripts = ["pipeline_trusted.py", "pipeline_refined.py", "regras.py"]

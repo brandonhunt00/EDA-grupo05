@@ -1,7 +1,7 @@
 provider "aws" {
   region = var.aws_region
 
-  # As três tags do guia em todo recurso que aceita tag (PLANO-PARTE-2.md, seção 15).
+  # As três tags do guia em todo recurso que aceita tag (DECISOES.md, D22).
   default_tags {
     tags = {
       turma   = "eda262"

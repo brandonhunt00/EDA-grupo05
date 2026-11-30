@@ -41,7 +41,7 @@ resource "aws_glue_catalog_database" "camada" {
   # create_table_default_permission fica omitido: no provider 5.100.0 não há como enviar a
   # lista vazia (o bloco só é enviado com pelo menos um item). A revogação do
   # IAMAllowedPrincipals nas tabelas e nos databases fica no terraform_data do módulo
-  # governanca (PLANO-PARTE-2.md, escolha 18).
+  # governanca (DECISOES.md, D20).
 }
 
 # Escolha 32: o teto vale para todo mundo que consulta por aqui (enforce).

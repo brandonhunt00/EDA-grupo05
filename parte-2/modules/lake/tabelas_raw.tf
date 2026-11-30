@@ -1,6 +1,6 @@
 # A raw: uma tabela por sistema, CSV como veio, todas as colunas string (escolha 28).
 # dt = dia de CHEGADA do arquivo. A projeção cobre o intervalo de chegada medido na
-# etapa 1 (2025-10-02 a 2026-12-01; PLANO-PARTE-2.md, seção 6 e D24), maior que o das consultas.
+# etapa 1 (2025-10-02 a 2026-12-01; DECISOES.md, D24), maior que o das consultas.
 
 locals {
   colunas_raw = {

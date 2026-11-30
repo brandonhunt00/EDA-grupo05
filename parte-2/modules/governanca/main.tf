@@ -11,7 +11,7 @@ locals {
   conta   = data.aws_caller_identity.eu.account_id
   regiao  = data.aws_region.aqui.name
 
-  # Mapa de permissões (PLANO-PARTE-2.md, seção 2): DESCRIBE no database de cada camada vista.
+  # Mapa de permissões (DECISOES.md, D13 a D15): DESCRIBE no database de cada camada vista.
   ver_banco = {
     "engenharia-raw"     = ["engenharia", "raw"]
     "engenharia-trusted" = ["engenharia", "trusted"]

@@ -4,7 +4,7 @@ Decisões do Grupo 05 nas Partes 1 (AV1) e 2 (AV2). Cada decisão traz a **escol
 aceitamos perder** e o **número medido, com a origem**. Os números vêm de
 [parte-2/MEDICOES-PARTE-2.md](parte-2/MEDICOES-PARTE-2.md), que aponta para o arquivo de
 `evidencias/parte-2/` ou o `QueryExecutionId` do Athena; os marcados **gabarito** vêm de
-`parte-2/dados/relatorio-geracao.json`. A coluna **Dono** é preenchida pelo grupo.
+`parte-2/dados/relatorio-geracao.json`. A coluna **Dono** diz quem do grupo responde por cada decisão.
 
 ## Cenário, pergunta e regra da taxa
 
@@ -47,7 +47,7 @@ R$ 31.459.799,07 sobre 1.000.000. Duas coisas mudaram:
 2. **O erro de datas da AV1 foi corrigido.** O `parse_date` da Parte 1 tentava `dd/MM/yyyy` antes de
    `MM/dd/yyyy`, e lia as datas do sistema C com dia e mês trocados sempre que o dia era até 12. Nos CSVs
    do main isso atingia 1.122 das 2.460 linhas do C (449 na data da consulta), gerava 408 antecedências
-   negativas e jogava 255 consultas em 31/12 (`PLANO-PARTE-2.md`, seção 1). Os valores mensais da AV1
+   negativas e jogava 255 consultas em 31/12 (`parte-2/MEDICOES-PARTE-2.md`, seção 10). Os valores mensais da AV1
    estão errados por isso. O professor apontou que uma checagem de faixa teria pego o erro; a Parte 2
    tem essa checagem (D25 e índice abaixo).
 
@@ -55,32 +55,32 @@ R$ 31.459.799,07 sobre 1.000.000. Duas coisas mudaram:
 
 | # | Decisão | Número principal | Dono |
 |---|---|---|---|
-| **D01** | **Grão e chave** da trusted e da refined | trusted = 995.007 linhas = 995.007 `agendamento_id` distintos | |
-| **D02** | **Chave de dedup:** vence a última chegada | 101.161 duplicatas removidas, 99.291 de conteúdo diferente, 9 regressões aceitas | |
-| D03 | Formato de data decidido pelo sistema | a regra antiga trocaria 179.612 linhas do C (90.086 mudariam de mês) | |
-| D04 | Quarentena depois da dedup, sem voltar para a pré-exportação | 4.943 plantadas, 530 pré-exportações válidas perdidas | |
-| **D05** | **Partição** `ano`/`mes` da consulta, com projection | 12 partições, 1 arquivo cada; backfill regrava 1 de 12 | |
-| **D06** | **Formato** Parquet + Snappy na trusted e na refined | raw 146.145.286 bytes → trusted 19.786.028 (13,5%) | |
-| D07 | Grão e colunas da `no_show_mensal` | 7.200 linhas, 97.951 bytes, 12 de 12 meses reconciliados | |
-| **D08** | **Custo:** meta da pergunta de negócio | 60.262 bytes lidos, 11,49% da meta de 524.288 | |
-| D09 | Teto do workgroup | 67.108.864 bytes; a pergunta na raw foi cortada nesse valor | |
-| D10 | Escrita idempotente (sobrescrita dinâmica de partição) | 2 runs: linhas, distintos e checksum iguais nas 12 partições | |
-| D11 | Faltas anteriores calculadas no job da refined | backfill × recomputação total: 0 divergências | |
-| D12 | Backfill de 2026-06 com o lote atrasado | 79.036 → 81.767 (+2.731); as outras 11 partições com o mesmo ETag | |
-| D13 | Gestor só nas tabelas nomeadas da refined | trusted e raw recusadas; S3 direto recusado | |
-| D14 | Analista sem `paciente_id` | `SELECT paciente_id` recusado; `SELECT *` responde sem a coluna | |
-| D15 | Um bucket por camada, registrado no Lake Formation | 3 localizações; `aws s3 ls` recusado para os três perfis | |
-| D16 | Faixas de antecedência e de reincidência; corte de dia da semana e turno | 12,83% → 19,83% pela reincidência; dia da semana entre 13,10% e 13,38% | |
-| D17 | Concentração de faltas medida uma vez, como engenharia | 35,86% dos pacientes com falta somam 50% das faltas | |
-| D18 | Bytes das secundárias | 10.711 a 11.111 bytes cada | |
-| D19 | Administrador do Lake Formation fora do Terraform | admins 0 → 1; nenhum outro campo mudou | |
-| D20 | `IAMAllowedPrincipals` revogado dentro do apply | 0 permissões nos 3 databases e 6 tabelas | |
-| D21 | Custo total da execução | 0,82 DPU-hora de Glue, cerca de US$ 0,36 a US$ 0,44 por DPU-hora | |
-| D22 | Recursos que não aceitam tag | 38 dos 63 recursos do Terraform não aceitam; os outros 25, mais o backend, têm as três tags | |
-| D23 | Quarentena em Parquet, sem tabela no catálogo | 4.993 linhas, 1 arquivo, 197.353 bytes | |
-| D24 | Raw com dias de chegada mais amplos que as consultas | `dt` de 2025-10-02 a 2026-12-01 | |
-| **D25** | **Checagem de faixa e o achado das 57 linhas** | 12 regras; 50 `idade_implausivel` achadas sem terem sido plantadas | |
-| D26 | Um workgroup e um prefixo de resultados por perfil (o furo do LAB06, corrigido como extra) | o gestor é recusado ao baixar o resultado da engenharia e ao usar o workgroup dela | |
+| **D01** | **Grão e chave** da trusted e da refined | trusted = 995.007 linhas = 995.007 `agendamento_id` distintos | Lucca Gomes |
+| **D02** | **Chave de dedup:** vence a última chegada | 101.161 duplicatas removidas, 99.291 de conteúdo diferente, 9 regressões aceitas | Isabela Spinelli |
+| D03 | Formato de data decidido pelo sistema | a regra antiga trocaria 179.612 linhas do C (90.086 mudariam de mês) | Isabela Spinelli |
+| D04 | Quarentena depois da dedup, sem voltar para a pré-exportação | 4.943 plantadas, 530 pré-exportações válidas perdidas | Isabela Spinelli |
+| **D05** | **Partição** `ano`/`mes` da consulta, com projection | 12 partições, 1 arquivo cada; backfill regrava 1 de 12 | Maria Luísa Arruda |
+| **D06** | **Formato** Parquet + Snappy na trusted e na refined | raw 146.145.286 bytes → trusted 19.786.028 (13,5%) | Roberto Almeida |
+| D07 | Grão e colunas da `no_show_mensal` | 7.200 linhas, 97.951 bytes, 12 de 12 meses reconciliados | Lucca Gomes |
+| **D08** | **Custo:** meta da pergunta de negócio | 60.262 bytes lidos, 11,49% da meta de 524.288 | Brandon Hunt |
+| D09 | Teto do workgroup | 67.108.864 bytes; a pergunta na raw foi cortada nesse valor | Brandon Hunt |
+| D10 | Escrita idempotente (sobrescrita dinâmica de partição) | 2 runs: linhas, distintos e checksum iguais nas 12 partições | Maria Luísa Arruda |
+| D11 | Faltas anteriores calculadas no job da refined | backfill × recomputação total: 0 divergências | Lucca Gomes |
+| D12 | Backfill de 2026-06 com o lote atrasado | 79.036 → 81.767 (+2.731); as outras 11 partições com o mesmo ETag | Maria Luísa Arruda |
+| D13 | Gestor só nas tabelas nomeadas da refined | trusted e raw recusadas; S3 direto recusado | Gabriel Reis |
+| D14 | Analista sem `paciente_id` | `SELECT paciente_id` recusado; `SELECT *` responde sem a coluna | Gabriel Reis |
+| D15 | Um bucket por camada, registrado no Lake Formation | 3 localizações; `aws s3 ls` recusado para os três perfis | Gabriel Reis |
+| D16 | Faixas de antecedência e de reincidência; corte de dia da semana e turno | 12,83% → 19,83% pela reincidência; dia da semana entre 13,10% e 13,38% | Lucca Gomes |
+| D17 | Concentração de faltas medida uma vez, como engenharia | 35,86% dos pacientes com falta somam 50% das faltas | Roberto Almeida |
+| D18 | Bytes das secundárias | 10.711 a 11.111 bytes cada | Roberto Almeida |
+| D19 | Administrador do Lake Formation fora do Terraform | admins 0 → 1; nenhum outro campo mudou | Brandon Hunt |
+| D20 | `IAMAllowedPrincipals` revogado dentro do apply | 0 permissões nos 3 databases e 6 tabelas | Brandon Hunt |
+| D21 | Custo total da execução | 0,82 DPU-hora de Glue, cerca de US$ 0,36 a US$ 0,44 por DPU-hora | Roberto Almeida |
+| D22 | Recursos que não aceitam tag | 38 dos 63 recursos do Terraform não aceitam; os outros 25, mais o backend, têm as três tags | Gabriel Reis |
+| D23 | Quarentena em Parquet, sem tabela no catálogo | 4.993 linhas, 1 arquivo, 197.353 bytes | Isabela Spinelli |
+| D24 | Raw com dias de chegada mais amplos que as consultas | `dt` de 2025-10-02 a 2026-12-01 | Maria Luísa Arruda |
+| **D25** | **Checagem de faixa e o achado das 57 linhas** | 12 regras; 50 `idade_implausivel` achadas sem terem sido plantadas | Isabela Spinelli |
+| D26 | Um workgroup e um prefixo de resultados por perfil (o furo do LAB06, corrigido como extra) | o gestor é recusado ao baixar o resultado da engenharia e ao usar o workgroup dela | Brandon Hunt |
 
 ## Decisões obrigatórias: grão, chaves, partição, formato e custo
 
@@ -327,7 +327,7 @@ R$ 31.459.799,07 sobre 1.000.000. Duas coisas mudaram:
 - **Número:**
   - reincidência de 12,83% a 19,83%; antecedência 31+ com 15,04% (`secundarias.txt`);
   - na primeira geração, o dia da semana ficou entre 13,10% e 13,38%, e o turno em 13,23% (manhã) e
-    13,33% (tarde) (`PLANO-PARTE-2.md`, seção 6).
+    13,33% (tarde) (`parte-2/MEDICOES-PARTE-2.md`, seção 10).
 
 ### D17 · Concentração de faltas por paciente, medida uma vez
 
@@ -466,7 +466,7 @@ R$ 31.459.799,07 sobre 1.000.000. Duas coisas mudaram:
   resultado de outro: o gestor poderia ler o resultado de uma consulta da engenharia com `paciente_id`,
   que é dado de saúde (LGPD, art. 46, segurança). O LAB06 tem o mesmo desenho e o mesmo furo. A Parte 2
   subiu primeiro assim, com a limitação declarada.
-- **Escolha (o último extra da seção 17 do plano, feito depois de todos os critérios de requisito em
+- **Escolha (o último extra da ordem de prioridade, feito depois de todos os critérios de requisito em
   PASSA):**
   - três workgroups, `eda262-g05-athena` (engenharia), `eda262-g05-athena-analista` e
     `eda262-g05-athena-gestor`, todos com o mesmo teto e `enforce`;

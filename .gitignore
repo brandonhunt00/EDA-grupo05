@@ -22,3 +22,7 @@ parte-2/dados/saida/
 
 # plano salvo do Terraform sem extensão (embute o state inteiro)
 tfplan
+
+# Documentos internos de trabalho (ficam só no disco)
+PLANO-PARTE-2.md
+RELATORIO-FINAL.md

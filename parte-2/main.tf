@@ -1,4 +1,4 @@
-# Raiz: só chama os três módulos (padrão LAB03). Nomes na seção 14 do PLANO-PARTE-2.md.
+# Raiz: só chama os três módulos (padrão LAB03). Nomes e tags: D22 do DECISOES.md.
 module "lake" {
   source               = "./modules/lake"
   prefixo              = var.prefixo

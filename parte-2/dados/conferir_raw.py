@@ -2,7 +2,7 @@
 """conferir_raw.py - confere a raw gerada contra o relatorio-geracao.json, lendo só o disco.
 
 É uma implementação independente da regra que o job raw -> trusted vai seguir
-(PLANO-PARTE-2.md, seções 5 e 6), feita em duas passadas com arrays, para caber
+(DECISOES.md, D01 a D04 e D25), feita em duas passadas com arrays, para caber
 em memória:
 
   passada 1  conta linhas por sistema e por arquivo, e acha a versão vencedora de

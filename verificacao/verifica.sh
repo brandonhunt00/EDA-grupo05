@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# verificacao/verifica.sh - aceite da Parte 2 (EDA262, Grupo 05). PLANO-PARTE-2.md, seção 7.
+# verificacao/verifica.sh - aceite da Parte 2 (EDA262, Grupo 05). Critérios descritos no README.md.
 #
 # Uso, da raiz do repositório, depois do terraform apply, da carga e dos jobs:
 #   verificacao/verifica.sh                completo: confere o estado e roda os jobs para provar
@@ -183,7 +183,7 @@ LOTE=$(estado_lote)
 esp() { py esperado "$GAB" "$LOTE" "$1"; }
 echo "estado da raw: $LOTE o lote atrasado ($LOTE_CHAVE); meta=$META bytes; teto=$TETO bytes"
 
-# Quem roda precisa ser admin do LF (risco 2 do plano: outro grupo pode ter zerado a lista).
+# Quem roda precisa ser admin do LF (D19 do DECISOES.md: outro grupo pode ter zerado a lista).
 EU=$(python3 -I -c "import re,sys;a=sys.argv[1];m=re.match(r'arn:aws:sts::(\d+):assumed-role/([^/]+)/',a);print(f'arn:aws:iam::{m[1]}:role/{m[2]}' if m else a)" "$CALLER")
 ADMINS=$(aws lakeformation get-data-lake-settings --query 'DataLakeSettings.DataLakeAdmins[].DataLakePrincipalIdentifier' --output text | tr '\t' '\n')
 if ! grep -qxF "$EU" <<< "$ADMINS"; then
@@ -222,7 +222,7 @@ c03() { local ok=0 n=0 falta=() b k d j r
   done
   chk "$LOGS" "$(aws logs list-tags-log-group --log-group-name "$LOGS" --output json 2>/dev/null)"
   chk "$PREFIXO-tflock" "$(aws dynamodb list-tags-of-resource --resource-arn "arn:aws:dynamodb:$AWS_DEFAULT_REGION:$CONTA:table/$PREFIXO-tflock" --output json 2>/dev/null)"
-  echo "$ok de $n recursos da lista explícita (seção 15 do plano) com turma=eda262, grupo=g05 e projeto=engenharia-de-dados${falta:+; sem as tags: ${falta[*]}}"
+  echo "$ok de $n recursos da lista explícita (D22 do DECISOES.md) com turma=eda262, grupo=g05 e projeto=engenharia-de-dados${falta:+; sem as tags: ${falta[*]}}"
   [[ $ok -eq $n ]]; }
 c04() { local d; for d in "$DB_RAW" "$DB_TRU" "$DB_REF"; do aws glue get-tables --database-name "$d" --output json > "$TMP/t-$d.json" || return 1; done
   python3 -I - "$TMP/t-$DB_RAW.json" "$TMP/t-$DB_TRU.json" "$TMP/t-$DB_REF.json" <<'EOF'

@@ -1,6 +1,6 @@
 # A trusted e as duas tabelas da refined, em Parquet + Snappy, partição ano/mes da data da
 # consulta. Projeção enum (2025-2026 e 01-12), com as colunas de partição em string, porque
-# o job grava as pastas como ano=2026/mes=06 (PLANO-PARTE-2.md, divergência registrada na etapa 2).
+# o job grava as pastas como ano=2026/mes=06 (DECISOES.md, D05).
 
 locals {
   parquet = {

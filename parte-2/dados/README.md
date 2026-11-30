@@ -1,6 +1,6 @@
 # parte-2/dados - a camada raw da Parte 2
 
-Gera, confere e carrega a raw do projeto (PLANO-PARTE-2.md, seção 6). Tudo local até o passo 3; a carga precisa do `terraform apply` de `parte-2/`.
+Gera, confere e carrega a raw do projeto (cenário e gabarito no `DECISOES.md`; números em `parte-2/MEDICOES-PARTE-2.md`). Tudo local até o passo 3; a carga precisa do `terraform apply` de `parte-2/`.
 
 | Arquivo | O que é | Versionado |
 |---|---|---|
@@ -16,7 +16,7 @@ Gera, confere e carrega a raw do projeto (PLANO-PARTE-2.md, seção 6). Tudo loc
 python3 parte-2/dados/gerar_raw.py
 ```
 
-Leva cerca de 20 s e 40 MB de memória. Os defaults são os do plano, e todos podem ser trocados na linha de comando (`python3 parte-2/dados/gerar_raw.py --help`):
+Leva cerca de 20 s e 40 MB de memória. Os defaults são os que geraram o gabarito (`relatorio-geracao.json`), e todos podem ser trocados na linha de comando (`python3 parte-2/dados/gerar_raw.py --help`):
 
 | Parâmetro | Default |
 |---|---|

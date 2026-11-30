@@ -12,7 +12,7 @@ recomputação total.
 
 | Medida | Valor | Origem |
 |---|---|---|
-| Recursos que aceitam tag / não aceitam | 25 / 38 dos 63; com o bucket de state e a tabela de lock, 27 recursos na lista do critério 3 | `PLANO-PARTE-2.md`, seção 15; `verifica-saida.txt`, critério 3 |
+| Recursos que aceitam tag / não aceitam | 25 / 38 dos 63; com o bucket de state e a tabela de lock, 27 recursos na lista do critério 3 | D22 do `DECISOES.md`; `verifica-saida.txt`, critério 3 |
 | Recursos criados pelo `terraform apply` (código final) | 63: 5 buckets, 5 public access blocks, 3 databases, 6 tabelas, 2 jobs, 3 scripts no S3, 5 papéis, 3 políticas de consumo (uma por perfil), 2 políticas inline, 4 anexos, 3 registros LF, 17 permissões LF, 3 workgroups (um por perfil), 1 grupo de logs, 1 `terraform_data`. Antes do extra 7 eram 59 | `ensaio-deploy.txt`; primeiro apply em `apply.txt` |
 | `terraform plan` depois do apply | `No changes` (código 0) | `verifica-saida.txt`, critério 27 |
 | Configuração do Lake Formation, antes → depois do bootstrap | `DataLakeAdmins` 0 → 1; nenhum outro campo mudou | `lf-settings-antes-20261129-231736.json`, `lf-settings-depois-20261129-231736.json` |
@@ -30,7 +30,7 @@ recomputação total.
 | Linhas na raw | 1.101.161 = 1.000.000 + 774 reenvios + 100.387 pré-exportações | **gabarito**; job `jr_5b1fef9a…` |
 | Linhas na raw sem o lote | 1.098.430 (a 440.612, b 382.416, c 275.402) | job `jr_f796c33b…`; Athena, critério 6 |
 | Arquivos e bytes da raw | 1.276 arquivos, 146.145.286 bytes (sem o lote: 1.275, 145.777.146) | `carga-jobs.txt`, `backfill-jobs.txt` |
-| Hash da raw | `sha256 c7a2f872…a3facc`, igual antes e depois da escolha 34 | `PLANO-PARTE-2.md`, escolha 34 |
+| Hash da raw | `sha256 c7a2f872…a3facc`, igual antes e depois da escolha 34 | D25 do `DECISOES.md` |
 | Dias de chegada | 2025-10-02 a 2026-12-01 | **gabarito** |
 | Teste local da regra (Python puro) | as 12 regras iguais ao gabarito; 12 de 12 meses iguais | `teste-regras-local.txt` |
 | Erro da AV1 injetado no teste local | +60.605 antecedências negativas, +9.866 consultas fora do período; 12 de 12 meses com contagem diferente | `teste-regras-local.txt` |
@@ -96,7 +96,7 @@ meses); `no_show_comportamento_mensal` 1.075 (de 1.152 combinações possíveis)
 
 | Medida | Valor | Origem |
 |---|---|---|
-| Meta da pergunta de negócio | 524.288 bytes (declarada em 28/11/2026 16:25, antes de medir) | `PLANO-PARTE-2.md`, escolha 32 |
+| Meta da pergunta de negócio | 524.288 bytes (declarada em 28/11/2026 16:25, antes de medir) | D08 do `DECISOES.md`; `parte-2/variables.tf` |
 | Bytes lidos pela pergunta na refined (gestor) | 60.262 bytes = 11,49% da meta; folga de 464.026 bytes | `pergunta-negocio.txt` (`9231ed5a…`) |
 | Custo a US$ 5/TB | US$ 0,000000274 pelos bytes; US$ 0,0000477 (cerca de US$ 0,00005) faturado, com o mínimo de 10 MB por consulta | idem |
 | A mesma pergunta na trusted | 3.554.006 bytes, mesmo resultado nos 12 meses | `comparacoes.txt` (`1f5df514…`) |
@@ -140,8 +140,8 @@ meses); `no_show_comportamento_mensal` 1.075 (de 1.152 combinações possíveis)
 | AV1: bytes da consulta principal | 729,61 KB | idem (captura `evidencias/CondultaPrincipalStats.png`) |
 | AV1: recursos destruídos | 8 | idem (captura `evidencias/terraformDestroy.png`) |
 | AV1: teto do workgroup | 117.455.962 bytes | `parte-1/variables.tf` (default de `teto_bytes`) |
-| Erro de datas da AV1, medido nos CSVs do main | 1.122 das 2.460 linhas do sistema C com alguma data trocada (449 na data da consulta, 444 na de marcação, 442 na de nascimento); 408 antecedências negativas; 255 consultas em 31/12 | `PLANO-PARTE-2.md`, seção 1 (leitura local de `dados/`, 28/11) |
-| Etapa 1: taxa por dia da semana e por turno na primeira geração | 13,10% a 13,38% por dia; 13,23% manhã e 13,33% tarde | `PLANO-PARTE-2.md`, seção 6 (o motivo do corte da escolha 29) |
+| Erro de datas da AV1, medido nos CSVs do main | 1.122 das 2.460 linhas do sistema C com alguma data trocada (449 na data da consulta, 444 na de marcação, 442 na de nascimento); 408 antecedências negativas; 255 consultas em 31/12 | leitura local dos CSVs de `dados/` do main, 28/11/2026 (D03 do `DECISOES.md`) |
+| Etapa 1: taxa por dia da semana e por turno na primeira geração | 13,10% a 13,38% por dia; 13,23% manhã e 13,33% tarde | primeira geração da etapa 1, 28/11/2026 (o motivo do corte, D16 do `DECISOES.md`) |
 | Etapa 1: geração e conferência | 20,3 s e 38,6 MB de pico na geração; 12,7 s e 52 MB na conferência | idem |
 
 ## 11. Ensaio de conta limpa (fase 4), com o código final
