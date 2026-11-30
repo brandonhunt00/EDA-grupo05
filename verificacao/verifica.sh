@@ -422,7 +422,7 @@ c25() { local v; v=$(git -C "$RAIZ" ls-files | grep -E '(^|/)tfplan$|\.tfplan$|\
   echo "arquivos de plan, state ou backend.hcl versionados: ${v:-nenhum}"; [[ -z "$v" ]]; }
 c26() { local f="$RAIZ/DECISOES.md" p i faltam=()
   [[ -f "$f" ]] || { echo "DECISOES.md não existe"; return 1; }
-  p=$(grep -niE 'a completar|pendente|pendência|TODO|TBD' "$f" | head -3 || true)
+  p=$( { grep -niE 'a completar|pendente|pendência' "$f"; grep -nE '\b(TODO|TBD|FIXME)\b' "$f"; } | head -3 || true)
   for i in $(seq -w 1 26); do grep -q "D$i" "$f" || faltam+=("D$i"); done
   echo "DECISOES.md: termos de pendência: ${p:-nenhum}; decisões D01-D26 ausentes: ${faltam[*]:-nenhuma}"; [[ -z "$p" && ${#faltam[@]} -eq 0 ]]; }
 c27() { local rc; tf plan -detailed-exitcode -input=false -lock-timeout=60s -no-color > "$TMP/plan.txt" 2>&1; rc=$?

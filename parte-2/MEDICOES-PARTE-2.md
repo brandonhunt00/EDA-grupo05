@@ -12,6 +12,7 @@ recomputação total.
 
 | Medida | Valor | Origem |
 |---|---|---|
+| Recursos que aceitam tag / não aceitam | 21 / 38 dos 59; com o bucket de state e a tabela de lock, 23 recursos na lista do critério 3 | `PLANO-PARTE-2.md`, seção 15; `verifica-saida.txt`, critério 3 |
 | Recursos criados pelo `terraform apply` | 59 (5 buckets, 5 public access blocks, 3 databases, 6 tabelas, 2 jobs, 3 scripts no S3, 5 papéis, 1 política gerenciada, 2 políticas inline, 4 anexos, 3 registros LF, 17 permissões LF, 1 workgroup, 1 grupo de logs, 1 `terraform_data`) | `apply.txt` |
 | `terraform plan` depois do apply | `No changes` (código 0) | `verifica-saida.txt`, critério 27 |
 | Configuração do Lake Formation, antes → depois do bootstrap | `DataLakeAdmins` 0 → 1; nenhum outro campo mudou | `lf-settings-antes-20261129-231736.json`, `lf-settings-depois-20261129-231736.json` |
@@ -99,7 +100,7 @@ meses); `no_show_comportamento_mensal` 1.075 (de 1.152 combinações possíveis)
 | A mesma pergunta na trusted | 3.554.006 bytes, mesmo resultado nos 12 meses | `comparacoes.txt` (`1f5df514…`) |
 | A mesma pergunta na raw | cortada pelo teto: "Bytes scanned limit was exceeded" com 67.108.864 bytes lidos | `comparacoes.txt` (`4e79bed1…`) |
 | Um mês na trusted, filtro por partição × por `data_consulta` | 293.057 × 293.777 bytes; o mesmo resultado (84.172 linhas, 12.166 no-shows, R$ 3.488.680,89) | `comparacoes.txt` (`3d6374ae…`, `fa9753f9…`) |
-| Glue, todos os runs da sessão | 11 runs, 2.962 DPU-segundos = 0,82 DPU-hora ≈ US$ 0,36 a US$ 0,44/DPU-hora | `aws glue get-job-runs`, 29/11 |
+| Glue, runs até a medição (antes do `verifica.sh`) | 11 runs (10 SUCCEEDED), 2.962 DPU-segundos = 0,82 DPU-hora, cerca de US$ 0,36 a US$ 0,44 por DPU-hora | `aws glue get-job-runs`, 29/11 |
 
 ## 8. Pergunta de negócio e secundárias
 
@@ -126,3 +127,16 @@ meses); `no_show_comportamento_mensal` 1.075 (de 1.152 combinações possíveis)
 | gestor | refined: 826.791 consultas, 109.873 no-shows, R$ 31.459.799,07 | trusted e raw ("Insufficient Lake Formation permission(s): Required Describe"); `aws s3 ls` na refined e na trusted (AccessDenied) | `lake-formation.txt` |
 | analista | trusted: 995.007 linhas; refined: 109.873 no-shows; `SELECT *` sem a coluna `paciente_id` | raw; `SELECT paciente_id` ("COLUMN_NOT_FOUND … not authorized"); `aws s3 ls` na trusted | idem |
 | engenharia | raw.sistema_c 275.402 linhas; trusted 245.386 pacientes distintos; refined 7.200 linhas | `aws s3 ls` na raw (o acesso é só pelo Lake Formation) | idem |
+
+## 10. Parte 1 (AV1) e etapa 1, para comparação
+
+| Medida | Valor | Origem |
+|---|---|---|
+| AV1: agendamentos na trusted | 10.000 linhas | README da Parte 1 (commit `adc7eca`), medido na AV1 |
+| AV1: taxa e impacto publicados | 14,51% (1.214 no-shows em 8.367 consultas), R$ 351.607,97 | idem |
+| AV1: bytes da consulta principal | 729,61 KB | idem (captura `evidencias/CondultaPrincipalStats.png`) |
+| AV1: recursos destruídos | 8 | idem (captura `evidencias/terraformDestroy.png`) |
+| AV1: teto do workgroup | 117.455.962 bytes | `parte-1/variables.tf` (default de `teto_bytes`) |
+| Erro de datas da AV1, medido nos CSVs do main | 1.122 das 2.460 linhas do sistema C com alguma data trocada (449 na data da consulta, 444 na de marcação, 442 na de nascimento); 408 antecedências negativas; 255 consultas em 31/12 | `PLANO-PARTE-2.md`, seção 1 (leitura local de `dados/`, 28/11) |
+| Etapa 1: taxa por dia da semana e por turno na primeira geração | 13,10% a 13,38% por dia; 13,23% manhã e 13,33% tarde | `PLANO-PARTE-2.md`, seção 6 (o motivo do corte da escolha 29) |
+| Etapa 1: geração e conferência | 20,3 s e 38,6 MB de pico na geração; 12,7 s e 52 MB na conferência | idem |
