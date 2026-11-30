@@ -76,7 +76,7 @@ assumir() {   # exporta credenciais do papel eda262-g05-<perfil> no shell corren
 athena() {
   ( assumir "$1" || exit 2
     rm -f "$TMP/q.id" "$TMP/q.bytes" "$TMP/q.motivo"
-    id=$(aws athena start-query-execution --work-group "$WG" --query-string "$2" \
+    id=$(aws athena start-query-execution --work-group "$(wg_de "$1")" --query-string "$2" \
          --query QueryExecutionId --output text 2>"$TMP/q.err") \
       || { tr '\n' ' ' < "$TMP/q.err" > "$TMP/q.motivo"; exit 3; }
     echo "$id" > "$TMP/q.id"
@@ -94,6 +94,7 @@ athena() {
     fi
     aws athena get-query-results --query-execution-id "$id" --output json | py tsv )
 }
+wg_de() { py out "$TMP/out.json" "workgroup_$1" 2>/dev/null || echo "$WG"; }   # um workgroup por perfil (escolha 35)
 qid() { echo "QueryExecutionId $(cat "$TMP/q.id" 2>/dev/null || echo -), $(cat "$TMP/q.bytes" 2>/dev/null || echo 0) bytes"; }
 motivo() { cut -c1-160 < "$TMP/q.motivo" 2>/dev/null; }
 
@@ -215,8 +216,10 @@ c03() { local ok=0 n=0 falta=() b k d j r
   for d in "$DB_RAW" "$DB_TRU" "$DB_REF"; do chk "$d" "$(aws glue get-tags --resource-arn "arn:aws:glue:$AWS_DEFAULT_REGION:$CONTA:database/$d" --output json 2>/dev/null)"; done
   for j in "$JOB_T" "$JOB_R"; do chk "$j" "$(aws glue get-tags --resource-arn "arn:aws:glue:$AWS_DEFAULT_REGION:$CONTA:job/$j" --output json 2>/dev/null)"; done
   for r in engenharia analista gestor lf glue-job; do chk "$PREFIXO-$r" "$(aws iam list-role-tags --role-name "$PREFIXO-$r" --output json 2>/dev/null)"; done
-  chk "$PREFIXO-consumo" "$(aws iam list-policy-tags --policy-arn "arn:aws:iam::$CONTA:policy/$PREFIXO-consumo" --output json 2>/dev/null)"
-  chk "$WG" "$(aws athena list-tags-for-resource --resource-arn "arn:aws:athena:$AWS_DEFAULT_REGION:$CONTA:workgroup/$WG" --output json 2>/dev/null)"
+  for r in engenharia analista gestor; do
+    chk "$PREFIXO-consumo-$r" "$(aws iam list-policy-tags --policy-arn "arn:aws:iam::$CONTA:policy/$PREFIXO-consumo-$r" --output json 2>/dev/null)"
+    chk "$(wg_de $r)" "$(aws athena list-tags-for-resource --resource-arn "arn:aws:athena:$AWS_DEFAULT_REGION:$CONTA:workgroup/$(wg_de $r)" --output json 2>/dev/null)"
+  done
   chk "$LOGS" "$(aws logs list-tags-log-group --log-group-name "$LOGS" --output json 2>/dev/null)"
   chk "$PREFIXO-tflock" "$(aws dynamodb list-tags-of-resource --resource-arn "arn:aws:dynamodb:$AWS_DEFAULT_REGION:$CONTA:table/$PREFIXO-tflock" --output json 2>/dev/null)"
   echo "$ok de $n recursos da lista explícita (seção 15 do plano) com turma=eda262, grupo=g05 e projeto=engenharia-de-dados${falta:+; sem as tags: ${falta[*]}}"
@@ -336,10 +339,14 @@ print(c, n, f'{i:.2f}')")
   echo "pergunta de negócio (parte-2/consultas/pergunta_principal.sql) como gestor: $b bytes, meta $META ($(python3 -I -c "print(f'{100*$b/$META:.2f}')")% da meta);" \
        "$c consultas, $n no-shows, R\$ $i (gabarito $(esp consultas), $(esp no_shows), R\$ $(esp impacto_financeiro)); $(qid)"
   [[ "$b" -le "$META" && "$c" == "$(esp consultas)" && "$n" == "$(esp no_shows)" && "$i" == "$(esp impacto_financeiro)" ]]; }
-c16() { local enf cut rc b
-  read -r enf cut < <(aws athena get-work-group --work-group "$WG" --query 'WorkGroup.Configuration.[EnforceWorkGroupConfiguration,BytesScannedCutoffPerQuery]' --output text)
+c16() { local enf cut rc b r e c
+  enf=True; cut=$TETO
+  for r in engenharia analista gestor; do
+    read -r e c < <(aws athena get-work-group --work-group "$(wg_de $r)" --query 'WorkGroup.Configuration.[EnforceWorkGroupConfiguration,BytesScannedCutoffPerQuery]' --output text)
+    [[ "$e" == True ]] || enf="$e ($(wg_de $r))"; [[ "$c" == "$TETO" ]] || cut="$c ($(wg_de $r))"
+  done
   athena engenharia "$(cat "$TF/consultas/pergunta_principal_raw.sql")" > /dev/null; rc=$?; b=$(cat "$TMP/q.bytes" 2>/dev/null || echo 0)
-  echo "workgroup $WG: enforce=$enf, teto=$cut (variável $TETO); a pergunta sobre a raw inteira foi $([[ $rc -eq 3 ]] && echo cortada || echo ACEITA) com $b bytes lidos: $(motivo | cut -c1-100); $(qid)"
+  echo "workgroups $(wg_de engenharia), $(wg_de analista), $(wg_de gestor): enforce=$enf, teto=$cut (variável $TETO); a pergunta sobre a raw inteira foi $([[ $rc -eq 3 ]] && echo cortada || echo ACEITA) com $b bytes lidos: $(motivo | cut -c1-100); $(qid)"
   [[ "$enf" == True && "$cut" == "$TETO" && $rc -eq 3 ]] && grep -qi 'limit' "$TMP/q.motivo"; }
 
 # ---- foto do estado para 17 a 19: contagens, checksums das linhas e número de arquivos
@@ -441,6 +448,15 @@ e3() { local ok vis
   vis=$(athena analista "SELECT * FROM $DB_TRU.agendamentos LIMIT 1" > /dev/null && echo "SELECT * responde, sem a coluna" || echo "SELECT * recusado")
   echo "analista: SELECT paciente_id $ok; $vis"; [[ $ok == recusado ]]; }
 e4() { reconciliar no_show_comportamento_mensal; }
+e6() { local id key s3 wgx
+  athena engenharia "SELECT COUNT(DISTINCT paciente_id) FROM $DB_TRU.agendamentos" > /dev/null || { motivo; return 1; }
+  id=$(cat "$TMP/q.id"); key="resultados/engenharia/$id.csv"
+  s3=$( ( assumir gestor && aws s3 cp "s3://$RES/$key" - 2>&1 >/dev/null ) || true )
+  [[ "$s3" == *403* || "$s3" == *AccessDenied* || "$s3" == *Forbidden* ]] && s3=recusado || s3=ACEITO
+  wgx=$( ( assumir gestor && aws athena start-query-execution --work-group "$(wg_de engenharia)" --query-string "SELECT 1" --output text 2>&1 ) || true )
+  [[ "$wgx" == *AccessDenied* || "$wgx" == *"not authorized"* ]] && wgx=recusado || wgx=ACEITO
+  echo "o gestor baixar pelo S3 o resultado de uma consulta da engenharia ($key): $s3; o gestor usar o workgroup $(wg_de engenharia): $wgx"
+  [[ $s3 == recusado && $wgx == recusado ]]; }
 e5() { local n; n=$(aws logs describe-log-streams --log-group-name "$LOGS" --query 'length(logStreams)' --output text 2>&1 | awk '{for(i=1;i<=NF;i++) s+=$i} END {print s+0}')
   echo "streams no grupo $LOGS: $n"; [[ "$n" =~ ^[0-9]+$ && "$n" -gt 0 ]]; }
 
@@ -487,6 +503,7 @@ criterio E2 E "Quarentena com motivo: trusted + quarentena = distintos" e2
 criterio E3 E "Analista: SELECT paciente_id recusado" e3
 criterio E4 E "Reconciliação da no_show_comportamento_mensal com a trusted" e4
 criterio E5 E "Streams dos jobs no grupo de logs próprio" e5
+criterio E6 E "Um workgroup por perfil: o gestor não lê o resultado da engenharia nem usa o workgroup dela" e6
 
 echo
 echo "RESULTADO: $PASSA_R/$TOTAL_R critérios [R]/[L] em PASSA; extras $PASSA_E/$TOTAL_E"

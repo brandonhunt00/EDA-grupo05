@@ -32,7 +32,9 @@ números medidos estão em [parte-2/MEDICOES-PARTE-2.md](parte-2/MEDICOES-PARTE-
 - **Lake Formation:** os três buckets das camadas registrados; três perfis assumíveis, com permissão por
   camada: `eda262-g05-engenharia` lê as três, `eda262-g05-analista` lê a trusted sem a coluna
   `paciente_id` e a refined, `eda262-g05-gestor` lê só as duas tabelas da refined.
-- **Athena:** workgroup `eda262-g05-athena`, com `enforce` e teto de bytes por consulta.
+- **Athena:** um workgroup por perfil (`eda262-g05-athena` para a engenharia, `eda262-g05-athena-analista`
+  e `eda262-g05-athena-gestor`), todos com `enforce` e o mesmo teto de bytes por consulta, cada um com o
+  próprio prefixo de resultados; um perfil não lê o resultado de outro.
 - **Apoio:** `eda262-g05-athena-results` (resultados do Athena), `eda262-g05-pipeline` (scripts e
   relatórios dos jobs), grupo de logs `eda262-g05-glue-jobs`.
 - **Schema declarado no Terraform**, com partition projection; não há Crawler.
@@ -45,9 +47,9 @@ parte-2/
 ├── backend.hcl.example, terraform.tfvars.example                  modelos (os reais ficam fora do git)
 ├── bootstrap-backend.sh        cria o bucket de state e a tabela de lock, só se não existirem
 ├── bootstrap-lakeformation.sh  acrescenta quem roda como admin do Lake Formation, sem tirar ninguém
-├── modules/lake/               5 buckets, 3 databases, 6 tabelas, workgroup
+├── modules/lake/               5 buckets, 3 databases, 6 tabelas, 3 workgroups
 ├── modules/pipeline/           papel dos jobs, scripts no S3, 2 jobs, grupo de logs
-├── modules/governanca/         papel do LF, 3 registros, 3 perfis, política de consumo, permissões,
+├── modules/governanca/         papel do LF, 3 registros, 3 perfis e as políticas de consumo, permissões,
 │                               revogação do IAMAllowedPrincipals dentro do apply
 ├── scripts/                    pipeline_trusted.py, pipeline_refined.py e regras.py (as regras num lugar só)
 ├── dados/                      gerar_raw.py, conferir_raw.py, carregar-raw.sh e o gabarito relatorio-geracao.json
@@ -94,7 +96,7 @@ cp terraform.tfvars.example terraform.tfvars   # o example tem 0 e falha de prop
 eval "$(aws configure export-credentials --format env)"   # só se a credencial vier de `aws login`
 terraform init -backend-config=backend.hcl
 terraform workspace new dev               # ou: terraform workspace select dev
-terraform plan                            # 59 recursos a criar
+terraform plan                            # 63 recursos a criar
 terraform apply                           # o apply já revoga IAMAllowedPrincipals nos nossos recursos
 terraform plan                            # deve responder "No changes"
 cd ..
@@ -151,7 +153,7 @@ parte-2/como.sh gestor "SELECT COUNT(*) FROM eda262_g05_clinica_trusted.agendame
 ```bash
 cd parte-2
 eval "$(aws configure export-credentials --format env)"   # só se a credencial vier de `aws login`
-terraform destroy                           # 59 recursos; os buckets têm force_destroy
+terraform destroy                           # 63 recursos; os buckets têm force_destroy
 cd ..
 verificacao/verifica.sh --pos-destroy       # grava evidencias/parte-2/verifica-pos-destroy.txt
 ```

@@ -16,12 +16,12 @@ module "pipeline" {
 }
 
 module "governanca" {
-  source        = "./modules/governanca"
-  prefixo       = var.prefixo
-  bucket_arns   = module.lake.bucket_arns
-  workgroup_arn = module.lake.workgroup_arn
-  databases     = module.lake.databases
-  database_ids  = module.lake.database_ids
-  tabelas       = module.lake.tabelas
-  tabela_ids    = module.lake.tabela_ids
+  source         = "./modules/governanca"
+  prefixo        = var.prefixo
+  bucket_arns    = module.lake.bucket_arns
+  workgroup_arns = module.lake.workgroup_arns
+  databases      = module.lake.databases
+  database_ids   = module.lake.database_ids
+  tabelas        = module.lake.tabelas
+  tabela_ids     = module.lake.tabela_ids
 }

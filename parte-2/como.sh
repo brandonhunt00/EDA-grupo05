@@ -12,7 +12,7 @@ mascarar() { python3 -I -c 'import re,sys; print(re.sub(r"\b\d{12}\b", "<account
 # terraform com as credenciais da sessão corrente (funciona também com `aws login`, que o terraform não lê).
 tf() { ( eval "$(aws configure export-credentials --format env 2>/dev/null)"; terraform "$@" ); }
 ARN="$(tf output -raw "papel_$PERFIL" 2>/dev/null)" || { echo "perfil desconhecido: $PERFIL" >&2; exit 2; }
-WG="$(tf output -raw workgroup)"
+WG="$(tf output -raw "workgroup_$PERFIL")"   # um workgroup por perfil (escolha 35)
 read -r AK SK ST < <(aws sts assume-role --role-arn "$ARN" --role-session-name "eda262-g05-$PERFIL" \
   --duration-seconds 900 --query 'Credentials.[AccessKeyId,SecretAccessKey,SessionToken]' --output text) || exit 1
 export AWS_ACCESS_KEY_ID="$AK" AWS_SECRET_ACCESS_KEY="$SK" AWS_SESSION_TOKEN="$ST"; unset AWS_PROFILE

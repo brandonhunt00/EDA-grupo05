@@ -45,8 +45,24 @@ resource "aws_glue_catalog_database" "camada" {
 }
 
 # Escolha 32: o teto vale para todo mundo que consulta por aqui (enforce).
+# Escolha 35 (D26), extra: um workgroup e um prefixo de resultados por perfil, para um perfil não
+# ler pelo S3 o resultado de outro. O da engenharia mantém o nome eda262-g05-athena.
+locals {
+  workgroups = {
+    engenharia = "${var.prefixo}-athena"
+    analista   = "${var.prefixo}-athena-analista"
+    gestor     = "${var.prefixo}-athena-gestor"
+  }
+}
+
+moved {
+  from = aws_athena_workgroup.wg
+  to   = aws_athena_workgroup.wg["engenharia"]
+}
+
 resource "aws_athena_workgroup" "wg" {
-  name          = "${var.prefixo}-athena"
+  for_each      = local.workgroups
+  name          = each.value
   state         = "ENABLED"
   force_destroy = true
 
@@ -56,7 +72,7 @@ resource "aws_athena_workgroup" "wg" {
     bytes_scanned_cutoff_per_query     = var.teto_workgroup_bytes
 
     result_configuration {
-      output_location = "s3://${aws_s3_bucket.b["athena_results"].bucket}/resultados/"
+      output_location = "s3://${aws_s3_bucket.b["athena_results"].bucket}/resultados/${each.key}/"
       encryption_configuration {
         encryption_option = "SSE_S3"
       }

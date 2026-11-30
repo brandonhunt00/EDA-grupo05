@@ -69,15 +69,17 @@ resource "aws_iam_role" "perfil" {
   })
 }
 
-# O IAM dá: o workgroup, ler o catálogo dos nossos databases e pedir credencial ao LF.
-# Nenhum S3 nas camadas. GetBucketLocation numa instrução própria (correção do LAB06).
+# O IAM dá: o workgroup do próprio perfil, ler o catálogo dos nossos databases e pedir credencial ao
+# LF. Nenhum S3 nas camadas. Resultados do Athena só no prefixo do próprio perfil (escolha 35, D26).
+# GetBucketLocation numa instrução própria (correção do LAB06).
 resource "aws_iam_policy" "consumo" {
-  name = "${var.prefixo}-consumo"
+  for_each = toset(local.perfis)
+  name     = "${var.prefixo}-consumo-${each.key}"
   policy = jsonencode({
     Version = "2012-10-17"
     Statement = [
       { Effect = "Allow", Action = ["athena:StartQueryExecution", "athena:GetQueryExecution", "athena:GetQueryResults",
-      "athena:StopQueryExecution", "athena:GetWorkGroup"], Resource = [var.workgroup_arn] },
+      "athena:StopQueryExecution", "athena:GetWorkGroup"], Resource = [var.workgroup_arns[each.key]] },
       { Effect = "Allow", Action = ["glue:GetDatabase", "glue:GetDatabases", "glue:GetTable", "glue:GetTables",
         "glue:GetPartition", "glue:GetPartitions"],
         Resource = concat(["arn:aws:glue:${local.regiao}:${local.conta}:catalog"],
@@ -85,9 +87,9 @@ resource "aws_iam_policy" "consumo" {
       [for d in values(var.databases) : "arn:aws:glue:${local.regiao}:${local.conta}:table/${d}/*"]) },
       { Effect = "Allow", Action = ["lakeformation:GetDataAccess"], Resource = ["*"] },
       { Effect = "Allow", Action = ["s3:GetObject", "s3:PutObject", "s3:AbortMultipartUpload"],
-      Resource = ["${var.bucket_arns["athena_results"]}/resultados/*"] },
+      Resource = ["${var.bucket_arns["athena_results"]}/resultados/${each.key}/*"] },
       { Effect = "Allow", Action = ["s3:ListBucket"], Resource = [var.bucket_arns["athena_results"]],
-      Condition = { StringLike = { "s3:prefix" = ["resultados/*", "resultados"] } } },
+      Condition = { StringLike = { "s3:prefix" = ["resultados/${each.key}/*", "resultados/${each.key}"] } } },
       { Effect = "Allow", Action = ["s3:GetBucketLocation"], Resource = [var.bucket_arns["athena_results"]] },
     ]
   })
@@ -96,7 +98,7 @@ resource "aws_iam_policy" "consumo" {
 resource "aws_iam_role_policy_attachment" "perfil" {
   for_each   = aws_iam_role.perfil
   role       = each.value.name
-  policy_arn = aws_iam_policy.consumo.arn
+  policy_arn = aws_iam_policy.consumo[each.key].arn
 }
 
 # ------------------------------------------------------------- permissão por camada

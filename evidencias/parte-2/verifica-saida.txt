@@ -1,13 +1,13 @@
-verifica.sh (rapido)  2026-11-29 23:26 -03  conta <conta>  quem roda arn:aws:iam::<conta>:user/eda-grupo05
+verifica.sh (rapido)  2026-11-29 23:32 -03  conta <conta>  quem roda arn:aws:iam::<conta>:user/eda-grupo05
 estado da raw: com o lote atrasado (agendamentos/sistema=b/dt=2026-07-15/parte-0002-atrasado.csv); meta=524288 bytes; teto=67108864 bytes
 
 == requisitos [R] e lições da AV1 [L]
 PASSA  [R] 1   Backend S3 com lock DynamoDB, state remoto existe, workspace dev (eliminatório)
-       backend=s3 bucket=eda262-g05-tfstate (versionamento Enabled), lock=eda262-g05-tflock (ACTIVE), state=env:/dev/parte-2/terraform.tfstate (120118 bytes), workspace=dev
+       backend=s3 bucket=eda262-g05-tfstate (versionamento Enabled), lock=eda262-g05-tflock (ACTIVE), state=env:/dev/parte-2/terraform.tfstate (129721 bytes), workspace=dev
 PASSA  [R] 2   Os 5 buckets existem com public access block
        5 de 5 buckets com public access block completo: eda262-g05-lake-raw, eda262-g05-lake-trusted, eda262-g05-lake-refined, eda262-g05-athena-results, eda262-g05-pipeline
 PASSA  [R] 3   As três tags em todo recurso que aceita tag (lista explícita)
-       23 de 23 recursos da lista explícita (seção 15 do plano) com turma=eda262, grupo=g05 e projeto=engenharia-de-dados
+       27 de 27 recursos da lista explícita (seção 15 do plano) com turma=eda262, grupo=g05 e projeto=engenharia-de-dados
 PASSA  [R] 4   Schema no IaC: 3 tabelas raw string; trusted e 2 refined Parquet com projeção ano/mes
        raw ['sistema_a', 'sistema_b', 'sistema_c']: string, OpenCSVSerde, projeção dt 2025-10-01..2026-12-01; trusted ['agendamentos'] e refined ['no_show_comportamento_mensal', 'no_show_mensal']: Parquet, projeção ano 2025-2026 e mes 01-12
 PASSA  [R] 5   Nenhum Crawler; nenhum aws_glue_crawler nem aws_lakeformation_data_lake_settings no IaC
@@ -15,25 +15,25 @@ PASSA  [R] 5   Nenhum Crawler; nenhum aws_glue_crawler nem aws_lakeformation_dat
 PASSA  [R] 6   Contagens da raw iguais ao gabarito (Athena, por sistema)
        raw por Athena: sistema_a=440612 (gabarito 440612) sistema_b=385147 (gabarito 385147) sistema_c=275402 (gabarito 275402); total 1101161 (gabarito 1101161 = distintos + reenvios + pré-exportações, com o lote)
 PASSA  [R] 7   Grão da trusted: count(*) = distintos = gabarito
-       count(*)=995007, distintos=995007, gabarito=995007 (com o lote); QueryExecutionId 4068f308-81a3-44ba-b44b-38cbe475106f, 4495150 bytes
+       count(*)=995007, distintos=995007, gabarito=995007 (com o lote); QueryExecutionId f8c8c27d-f3e6-4402-81ba-bc3fb1bae720, 4495150 bytes
 PASSA  [L] 8   Domínio fechado na trusted
-       fora do domínio: status=0 sexo=0 canal=0 especialidade=0 unidade=0 faixa_etaria=0; QueryExecutionId cacc347e-2a20-4dbd-86f0-68f568948563, 1979005 bytes
+       fora do domínio: status=0 sexo=0 canal=0 especialidade=0 unidade=0 faixa_etaria=0; QueryExecutionId f6a1fdc9-d5af-4e55-be27-79cd3c3a6c3a, 1979005 bytes
 PASSA  [L] 9   Checagem de faixa na trusted: 0 violações em cada regra
-       violações: antecedência negativa=0, marcação depois da consulta=0, consulta fora de 2025-12-01..2026-11-30=0, valor fora da faixa=0, data ou valor nulo=0 (idade: faixa_etaria no critério 8); QueryExecutionId dd1ba253-773d-41c3-aef5-281fdd4aca67, 5240309 bytes
+       violações: antecedência negativa=0, marcação depois da consulta=0, consulta fora de 2025-12-01..2026-11-30=0, valor fora da faixa=0, data ou valor nulo=0 (idade: faixa_etaria no critério 8); QueryExecutionId 12aeda8b-b52b-4c56-8b63-7ac03bf6a992, 5240309 bytes
 PASSA  [L] 10  Relatório do job com a contagem de cada regra, inclusive zero, igual ao gabarito
        relatório raw-para-trusted (MESES=todos): 12 regras no relatório, 8 com zero; data_invalida=1642, valor_invalido=1672, status_desconhecido=1629, idade_implausivel=50
 PASSA  [L] 11  Contagem por ano e mês da trusted igual ao gabarito (a checagem que pegaria o erro da AV1)
-       12 meses × (linhas, consultas, no-shows, impacto) da trusted contra o gabarito (com o lote): 12 meses lidos, 0 diferente(s); QueryExecutionId 34073a13-7abf-42aa-bf78-73bbabf5513d, 3554006 bytes
+       12 meses × (linhas, consultas, no-shows, impacto) da trusted contra o gabarito (com o lote): 12 meses lidos, 0 diferente(s); QueryExecutionId 20d08259-386b-4695-810e-c7652b3e8046, 3554006 bytes
 PASSA  [R] 12  Trusted com as 12 partições ano/mes, Parquet Snappy, no máximo 2 arquivos por pasta
        12 partições (ano=2025/mes=12 a ano=2026/mes=11), no máximo 1 arquivo(s) por pasta, 12 arquivos Parquet Snappy, 19786028 bytes
 PASSA  [R] 13  Reconciliação da no_show_mensal com a trusted, mês a mês
-       no_show_mensal contra a trusted: 12 de 12 meses iguais em consultas, no-shows e impacto (total 109873 no-shows, R$ 31459799.07); QueryExecutionId 763cdc3f-f36b-4da3-89dc-0c31441ebcc7, 3614268 bytes
+       no_show_mensal contra a trusted: 12 de 12 meses iguais em consultas, no-shows e impacto (total 109873 no-shows, R$ 31459799.07); QueryExecutionId ff9ace85-4eeb-4b0d-aec7-e081a67aefc8, 3614268 bytes
 PASSA  [R] 14  Nenhuma coluna por paciente na refined
        colunas da refined (Glue): ano canal_agendamento especialidade faixa_antecedencia faixa_etaria faixa_reincidencia impacto_financeiro mes sexo total_consultas total_no_shows unidade_id - colunas por paciente: nenhuma
 PASSA  [R] 15  Meta de custo: a pergunta de negócio na refined lê no máximo meta_custo_bytes e dá o total esperado
-       pergunta de negócio (parte-2/consultas/pergunta_principal.sql) como gestor: 60262 bytes, meta 524288 (11.49% da meta); 826791 consultas, 109873 no-shows, R$ 31459799.07 (gabarito 826791, 109873, R$ 31459799.07); QueryExecutionId 65372016-af08-49b2-a62c-f04ed18d79f8, 60262 bytes
+       pergunta de negócio (parte-2/consultas/pergunta_principal.sql) como gestor: 60262 bytes, meta 524288 (11.49% da meta); 826791 consultas, 109873 no-shows, R$ 31459799.07 (gabarito 826791, 109873, R$ 31459799.07); QueryExecutionId 21c7c899-24d1-4289-a44f-d2cca591b935, 60262 bytes
 PASSA  [R] 16  Teto do workgroup com enforce barra a consulta larga
-       workgroup eda262-g05-athena: enforce=True, teto=67108864 (variável 67108864); a pergunta sobre a raw inteira foi cortada com 67108864 bytes lidos: Bytes scanned limit was exceeded; QueryExecutionId 4b36031d-b013-4a58-943d-f93c51856952, 67108864 bytes
+       workgroups eda262-g05-athena, eda262-g05-athena-analista, eda262-g05-athena-gestor: enforce=True, teto=67108864 (variável 67108864); a pergunta sobre a raw inteira foi cortada com 67108864 bytes lidos: Bytes scanned limit was exceeded; QueryExecutionId 357d3297-7414-4caf-a5eb-b9867a723ece, 67108864 bytes
 PASSA  [R] 20  IAMAllowedPrincipals sem permissão nos nossos databases e tabelas
        permissões de IAM_ALLOWED_PRINCIPALS nos 3 databases e nas 6 tabelas: 0
 PASSA  [R] 21  Gestor: refined responde; trusted, raw e S3 direto recusados
@@ -65,11 +65,13 @@ PASSA  [E] E2  Quarentena com motivo: trusted + quarentena = distintos
 PASSA  [E] E3  Analista: SELECT paciente_id recusado
        analista: SELECT paciente_id recusado; SELECT * responde, sem a coluna
 PASSA  [E] E4  Reconciliação da no_show_comportamento_mensal com a trusted
-       no_show_comportamento_mensal contra a trusted: 12 de 12 meses iguais em consultas, no-shows e impacto (total 109873 no-shows, R$ 31459799.07); QueryExecutionId 3ba0ad49-b9ca-4567-8ef8-b2a8ce2342ae, 3570016 bytes
+       no_show_comportamento_mensal contra a trusted: 12 de 12 meses iguais em consultas, no-shows e impacto (total 109873 no-shows, R$ 31459799.07); QueryExecutionId 85d4a0c3-5d8a-4af5-9162-43295c64774c, 3570016 bytes
 PASSA  [E] E5  Streams dos jobs no grupo de logs próprio
        streams no grupo eda262-g05-glue-jobs: 36
+PASSA  [E] E6  Um workgroup por perfil: o gestor não lê o resultado da engenharia nem usa o workgroup dela
+       o gestor baixar pelo S3 o resultado de uma consulta da engenharia (resultados/engenharia/eec1abf2-6126-40e4-9de6-ffd32480addb.csv): recusado; o gestor usar o workgroup eda262-g05-athena: recusado
 
-RESULTADO: 24/24 critérios [R]/[L] em PASSA; extras 5/5
+RESULTADO: 24/24 critérios [R]/[L] em PASSA; extras 6/6
 AVISO: --rapido pulou os critérios 17, 18 e 19 (disparam jobs)
 saída gravada em evidencias/parte-2/verifica-saida.txt
 código de saída 0

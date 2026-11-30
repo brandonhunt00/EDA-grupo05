@@ -76,11 +76,11 @@ R$ 31.459.799,07 sobre 1.000.000. Duas coisas mudaram:
 | D19 | Administrador do Lake Formation fora do Terraform | admins 0 → 1; nenhum outro campo mudou | |
 | D20 | `IAMAllowedPrincipals` revogado dentro do apply | 0 permissões nos 3 databases e 6 tabelas | |
 | D21 | Custo total da execução | 0,82 DPU-hora de Glue, cerca de US$ 0,36 a US$ 0,44 por DPU-hora | |
-| D22 | Recursos que não aceitam tag | 38 dos 59 recursos do Terraform não aceitam; os outros 21, mais o backend, têm as três tags | |
+| D22 | Recursos que não aceitam tag | 38 dos 63 recursos do Terraform não aceitam; os outros 25, mais o backend, têm as três tags | |
 | D23 | Quarentena em Parquet, sem tabela no catálogo | 4.993 linhas, 1 arquivo, 197.353 bytes | |
 | D24 | Raw com dias de chegada mais amplos que as consultas | `dt` de 2025-10-02 a 2026-12-01 | |
 | **D25** | **Checagem de faixa e o achado das 57 linhas** | 12 regras; 50 `idade_implausivel` achadas sem terem sido plantadas | |
-| D26 | Um workgroup só: resultados do Athena compartilhados (limitação) | 1 workgroup, 1 prefixo de resultados para os 3 perfis | |
+| D26 | Um workgroup e um prefixo de resultados por perfil (o furo do LAB06, corrigido como extra) | o gestor é recusado ao baixar o resultado da engenharia e ao usar o workgroup dela | |
 
 ## Decisões obrigatórias: grão, chaves, partição, formato e custo
 
@@ -400,14 +400,14 @@ R$ 31.459.799,07 sobre 1.000.000. Duas coisas mudaram:
 - **Escolha:** o `default_tags` do provider põe as três tags em todo recurso que aceita tag. O
   `bootstrap-backend.sh` faz o mesmo no bucket de state e na tabela de lock.
 - **Por quê:** é o requisito do guia.
-- **O que aceitamos perder:** 38 dos 59 recursos do Terraform não aceitam tag e ficam fora do critério 3:
+- **O que aceitamos perder:** 38 dos 63 recursos do Terraform não aceitam tag e ficam fora do critério 3:
   - 6 tabelas Glue, 3 registros e 17 permissões do Lake Formation;
   - 2 políticas inline, 4 anexos de política, 5 public access blocks;
   - o `terraform_data`.
-- **Número:** 23 de 23 recursos da lista explícita com as três tags (critério 3):
+- **Número:** 27 de 27 recursos da lista explícita com as três tags (critério 3):
   - 5 buckets de camada e de apoio, mais o de state;
   - 3 scripts, 3 databases, 2 jobs;
-  - 5 papéis, 1 política, o workgroup, o grupo de logs e a tabela de lock.
+  - 5 papéis, 3 políticas de consumo, 3 workgroups, o grupo de logs e a tabela de lock.
 
 ### D23 · Quarentena em Parquet, sem tabela no catálogo
 
@@ -459,20 +459,26 @@ R$ 31.459.799,07 sobre 1.000.000. Duas coisas mudaram:
     - a mesma checagem acusa 60.605 antecedências negativas e 9.866 consultas fora do período;
     - a contagem por mês diverge nos 12 meses.
 
-### D26 · Um workgroup só: resultados do Athena compartilhados entre os perfis (limitação declarada)
+### D26 · Um workgroup e um prefixo de resultados por perfil
 
-- **Escolha:** um workgroup, `eda262-g05-athena`, com um prefixo de resultados
-  (`s3://eda262-g05-athena-results/resultados/`) e a mesma política de consumo para os três perfis, com
-  leitura e escrita nesse prefixo.
-- **Por quê:** é o desenho do LAB06, e o teto e a meta valem num lugar só.
-- **O que aceitamos perder:** um perfil consegue baixar pelo S3 o CSV de resultado de outro. O gestor
-  poderia ler o resultado de uma consulta da engenharia com `paciente_id`, que é dado de saúde (LGPD,
-  art. 46, segurança). O LAB06 tem o mesmo furo.
-  - **Correção:** um workgroup e um prefixo de resultados por perfil (`eda262-g05-athena` para a
-    engenharia, `-athena-analista` e `-athena-gestor`), cada um com o mesmo teto, e a política de cada
-    perfil restrita ao próprio workgroup e prefixo. É o último extra da lista do plano (seção 17).
-- **Número:** 1 workgroup e 1 prefixo de resultados para 3 perfis (`parte-2/modules/governanca/main.tf`,
-  política `eda262-g05-consumo`).
+- **O problema (o desenho do LAB06):** com um workgroup só e um prefixo de resultados para os três perfis,
+  a política de consumo dava a todos leitura nesse prefixo. Um perfil conseguia baixar pelo S3 o CSV de
+  resultado de outro: o gestor poderia ler o resultado de uma consulta da engenharia com `paciente_id`,
+  que é dado de saúde (LGPD, art. 46, segurança). O LAB06 tem o mesmo desenho e o mesmo furo. A Parte 2
+  subiu primeiro assim, com a limitação declarada.
+- **Escolha (o último extra da seção 17 do plano, feito depois de todos os critérios de requisito em
+  PASSA):**
+  - três workgroups, `eda262-g05-athena` (engenharia), `eda262-g05-athena-analista` e
+    `eda262-g05-athena-gestor`, todos com o mesmo teto e `enforce`;
+  - cada um grava em `s3://eda262-g05-athena-results/resultados/<perfil>/`;
+  - uma política de consumo por perfil (`eda262-g05-consumo-<perfil>`), restrita ao próprio workgroup e
+    ao próprio prefixo.
+- **Por quê:** o mínimo privilégio vale também para o resultado da consulta, não só para a tabela.
+- **O que aceitamos perder:** três workgroups para manter em vez de um. O teto continua igual nos três,
+  conferido pelo critério 16.
+- **Número:** o gestor foi recusado ao baixar pelo S3 o resultado de uma consulta da engenharia
+  (`resultados/engenharia/<id>.csv`) e ao usar o workgroup `eda262-g05-athena` (extra E6 do
+  `verifica.sh`).
 
 ## Parte 1 (AV1)
 
@@ -480,13 +486,12 @@ R$ 31.459.799,07 sobre 1.000.000. Duas coisas mudaram:
 |---|---|---|
 | Trusted única em CSV, normalizada localmente, 1 bucket | 10.000 linhas; consulta principal com 729,61 KB lidos | raw, trusted e refined em buckets próprios; normalização num job Glue (D03, D06, D15) |
 | Grão: 1 linha = 1 agendamento, chave `agendamento_id` | 10.000 agendamentos | mantido (D01); a dedup passa a ser pela última chegada (D02) |
-| Schema declarado no Terraform, sem Crawler; módulo, backend S3 + DynamoDB, workspace `dev` | 8 recursos criados e destruídos | mantido; 59 recursos em 3 módulos |
+| Schema declarado no Terraform, sem Crawler; módulo, backend S3 + DynamoDB, workspace `dev` | 8 recursos criados e destruídos | mantido; 63 recursos em 3 módulos |
 | Teto do workgroup sem medição que o justificasse | 117.455.962 bytes | meta e teto declarados com origem antes de medir (D08, D09) |
 | `parse_date` tentando formatos em sequência | 1.122 linhas do C com data trocada, 449 consultas, 408 antecedências negativas | formato por sistema e checagem de faixa (D03, D25) |
 
 ## Limitações declaradas
 
-- **Resultados do Athena compartilhados entre os perfis** (D26).
 - **A quarentena não é consultável pelo Athena** (D23).
 - **Revogação do `IAMAllowedPrincipals`:**
   - não é refeita por um apply comum depois de um grant manual; é preciso o `-replace`;

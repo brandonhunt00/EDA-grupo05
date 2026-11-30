@@ -2,8 +2,9 @@ output "buckets" { value = { for k, b in aws_s3_bucket.b : k => b.bucket } }
 output "bucket_arns" { value = { for k, b in aws_s3_bucket.b : k => b.arn } }
 output "databases" { value = { for k, d in aws_glue_catalog_database.camada : k => d.name } }
 output "database_ids" { value = { for k, d in aws_glue_catalog_database.camada : k => d.id } }
-output "workgroup" { value = aws_athena_workgroup.wg.name }
-output "workgroup_arn" { value = aws_athena_workgroup.wg.arn }
+output "workgroup" { value = aws_athena_workgroup.wg["engenharia"].name }
+output "workgroups" { value = { for k, w in aws_athena_workgroup.wg : k => w.name } }
+output "workgroup_arns" { value = { for k, w in aws_athena_workgroup.wg : k => w.arn } }
 
 # Tabelas por camada, como "database.tabela" (usado pelas permissões e pela revogação).
 output "tabelas" {

@@ -28,6 +28,13 @@ Escrito em 28/11/2026 (sábado) no worktree `~/EDA-grupo05-parte-2`, branch `par
 - **Ensaio:** o `gerar_raw.py` não roda de novo, porque a raw em disco é a da etapa 1, com o mesmo `sha256`. O ensaio apaga `parte-2/.terraform/` para simular um clone novo.
 - **Apresentação:** mantém a estrutura da AV1 (eyebrow, título, cards, KPIs, rodapé com página, controles), mas troca a paleta verde por cinza com acento laranja, sem sombra, em Arial, pela diretriz da CESAR. Onde as duas conflitam, vale a diretriz.
 - **Teste manual da revogação (extra 2), feito em 29/11:** o plan comum **não** respondeu "No changes", ao contrário do previsto na seção 2. Com o grant manual, o provider lê de outro jeito a permissão `table_with_columns` da analista e o SELECT da engenharia na mesma tabela, e propõe recriá-los (código 2). Recriá-los não revoga o grant; o `-replace` revoga. Ficou registrado na D20.
+- **Extra 7, workgroup por perfil, feito em 29/11 depois de 27/27 em PASSA:**
+  - três workgroups e três políticas de consumo, cada uma restrita ao próprio workgroup e prefixo;
+  - um bloco `moved` manteve o `eda262-g05-athena` sem recriar;
+  - o stack passou de 59 para 63 recursos;
+  - o `verifica.sh` ganhou o extra E6, e o critério 3 passou a 27 recursos.
+
+  Como o código mudou depois do primeiro ensaio, o ensaio de conta limpa foi refeito inteiro com o código final. As evidências do primeiro ficaram no commit `933a075`.
 - **D11:** a medida "linhas da `no_show_comportamento_mensal` que mudaram de faixa nos meses seguintes ao backfill" não foi tirada. Ficou só a prova de 0 divergências contra a recomputação total.
 
 Fontes lidas por inteiro:
